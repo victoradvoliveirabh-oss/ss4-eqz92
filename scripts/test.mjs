@@ -5,7 +5,8 @@ import * as S from '../js/storage.js';
 import { validarQuestao, montarReferencia } from './validar-questao.mjs';
 import { validarExplicacao } from './verificar-explicacoes.mjs';
 import { explicacaoAlternativaHTML, explicacaoGeralHTML } from '../js/explicacoes.js';
-import { alternativasHTML, itensValidos } from '../js/ui.js';
+import * as ui from '../js/ui.js';
+import * as estudo from '../js/estudo.js';
 import { CAMINHOS_DO_SITE } from './publicar.mjs';
 
 let ok = 0, falhas = 0;
@@ -348,16 +349,100 @@ await teste('HTML da explicação', () => {
 
 await teste('explicação só aparece com o gabarito revelado', () => {
   const x = q('X');
-  assert.doesNotMatch(alternativasHTML(x, { explicacao: E }), /alt-explica/);
-  assert.match(alternativasHTML(x, { explicacao: E, revelar: true }), /alt-explica/);
-  assert.equal(alternativasHTML(x, { revelar: true, explicacao: null }), alternativasHTML(x, { revelar: true }));
+  assert.doesNotMatch(ui.alternativasHTML(x, { explicacao: E }), /alt-explica/);
+  assert.match(ui.alternativasHTML(x, { explicacao: E, revelar: true }), /alt-explica/);
+  assert.equal(ui.alternativasHTML(x, { revelar: true, explicacao: null }), ui.alternativasHTML(x, { revelar: true }));
 });
 await teste('arquivo de explicações quebrado ou desatualizado não atrapalha', () => {
   const m = new Map([['X', q('X')]]);
-  assert.deepEqual(itensValidos({ itens: { X: E } }, m), { X: E });
-  assert.deepEqual(itensValidos({ itens: { X: { ...E, gabarito: 'B' }, Y: E, Z: null } }, m), {});
-  for (const ruim of [null, undefined, [], 'x', {}, { itens: null }]) assert.deepEqual(itensValidos(ruim, m), {});
+  assert.deepEqual(ui.itensValidos({ itens: { X: E } }, m), { X: E });
+  assert.deepEqual(ui.itensValidos({ itens: { X: { ...E, gabarito: 'B' }, Y: E, Z: null } }, m), {});
+  for (const ruim of [null, undefined, [], 'x', {}, { itens: null }]) assert.deepEqual(ui.itensValidos(ruim, m), {});
 });
+
+console.log('Sessão de estudo');
+{
+  // Página de mentira: só o que a tela de estudo usa. Os cliques passam pelo código de verdade.
+  const pagina = () => {
+    const ouvintes = {};
+    const no = {
+      innerHTML: '', textContent: '', dataset: {}, style: {}, contains: () => true, focus() {}, remove() {}, append() {}, scrollIntoView() {},
+      addEventListener: (t, f) => { ouvintes[t] = f; }, removeEventListener: (t) => { delete ouvintes[t]; },
+      querySelector: () => pagina(), querySelectorAll: () => [],
+      clicar: (dataset) => ouvintes.click({ target: { closest: () => ({ dataset }) } }),
+    };
+    return no;
+  };
+  let aberto = null;
+  const antes = { document: globalThis.document, location: globalThis.location, window: globalThis.window };
+  Object.assign(globalThis, {
+    document: { ...pagina(), querySelector: () => null, createElement: () => pagina(), body: { append: (n) => { aberto = n; } } },
+    location: { hash: '#/resolver' }, window: { dispatchEvent() {} },
+  });
+  globalThis.Element = globalThis.Element || class { };
+  globalThis.HashChangeEvent = globalThis.HashChangeEvent || class { };
+  const lista = [q('S1'), q('S2')];
+  ui.estado.questoes = lista;
+  ui.estado.porId = new Map(lista.map((x) => [x.id, x]));
+  ui.estado.explicacoes = {};
+  const abrir = async (idsSessao, op) => {
+    await ui.iniciarSessao(idsSessao, op);
+    const tela = pagina();
+    await estudo.renderizar(tela);
+    return tela;
+  };
+  const marcar = (letra) => tecla({ key: letra, target: null, preventDefault() {} });
+  let tecla = null;
+  globalThis.document.addEventListener = (t, f) => { if (t === 'keydown' && f.name === 'teclado') tecla = f; };
+
+  await teste('sessão nova não herda o gabarito aberto da anterior', async () => {
+    const t1 = await abrir(['S1'], { titulo: 'Um' });
+    marcar('b');
+    await t1.clicar({ e: 'responder' });
+    assert.match(t1.innerHTML, /gabarito-caixa/);
+    estudo.sair();
+    const t2 = await abrir(['S2'], { titulo: 'Dois' });
+    assert.doesNotMatch(t2.innerHTML, /gabarito-caixa/);
+    estudo.sair();
+  });
+
+  await teste('revisar os erros da prova abre em modo estudo', async () => {
+    const t = await abrir(['S1', 'S2'], { titulo: 'Prova', modo: 'prova' });
+    marcar('b');
+    const fim = t.clicar({ e: 'encerrar' });
+    await aberto.clicar({ i: 1 });
+    await fim;
+    assert.match(t.innerHTML, /Resultado da prova/);
+    await t.clicar({ e: 'erradas-prova' });
+    estudo.sair();
+    await ui.sincronizarProgresso();
+    assert.equal(ui.estado.prefs.sessao.modo, 'estudo');
+    assert.deepEqual(ui.estado.prefs.sessao.ids, ['S1']);
+    const revisao = pagina();
+    await estudo.renderizar(revisao);
+    assert.match(revisao.innerHTML, /Erros da prova/);
+    assert.match(revisao.innerHTML, /gabarito-caixa/);
+    estudo.sair();
+  });
+
+  await teste('prova finalizada e sessão encerrada não voltam como "você parou em"', async () => {
+    const t = await abrir(['S1'], { titulo: 'Prova', modo: 'prova' });
+    const fim = t.clicar({ e: 'encerrar' });
+    await aberto.clicar({ i: 1 });
+    await fim;
+    estudo.sair();
+    await ui.sincronizarProgresso();
+    assert.equal(ui.estado.prefs.sessao, null);
+    const t2 = await abrir(['S1'], { titulo: 'Estudo' });
+    const fim2 = t2.clicar({ e: 'encerrar' });
+    await aberto.clicar({ i: 1 });
+    await fim2;
+    estudo.sair();
+    await ui.sincronizarProgresso();
+    assert.equal(ui.estado.prefs.sessao, null);
+  });
+  Object.assign(globalThis, antes);
+}
 
 console.log('Publicação');
 await teste('publicação leva só os arquivos do site', () => {

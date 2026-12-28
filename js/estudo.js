@@ -45,18 +45,29 @@ export function sair() {
   if (sessao) salvarSessao();
   el = null;
   resultadoProva = null;
+  esquecerSessao();
+}
+
+/** Zera o estado da tela: a próxima sessão não herda nada, e uma sessão terminada não é regravada ao sair. */
+function esquecerSessao() {
+  clearInterval(cronometro);
+  sessao = null;
+  marcada = null;
+  revelado = false;
+  refazendo = false;
 }
 
 const tempoTotal = () => (sessao.tempoMs || 0) + (Date.now() - inicioTela);
 
-const questaoAtual = () => ui.estado.porId.get(sessao.ids[sessao.indice]);
+const questaoAtual = () => (sessao ? ui.estado.porId.get(sessao.ids[sessao.indice]) : null);
 
 async function salvarSessao(extra = {}) {
   const tempoMs = (sessao.tempoMs || 0) + (Date.now() - inicioTela);
   inicioTela = Date.now();
-  sessao = { ...sessao, ...extra, tempoMs };
-  await storage.salvarPreferencias({ sessao });
-  if (sessao.cadernoId) await storage.atualizarCaderno(sessao.cadernoId, { indice: sessao.indice });
+  const atual = { ...sessao, ...extra, tempoMs };
+  sessao = atual;
+  await storage.salvarPreferencias({ sessao: atual });
+  if (atual.cadernoId) await storage.atualizarCaderno(atual.cadernoId, { indice: atual.indice });
 }
 
 function iniciarCronometro() {
@@ -324,6 +335,7 @@ async function encerrar() {
   const ok = await ui.confirmar('Encerrar esta sessão de estudo? Seu progresso já está salvo.', { ok: 'Encerrar' });
   if (!ok) return;
   await salvarSessao();
+  esquecerSessao();
   await storage.salvarPreferencias({ sessao: null });
   ui.navegar('#/desempenho');
 }
@@ -356,14 +368,15 @@ async function finalizarProva() {
   await storage.salvarPreferencias({ sessao: null });
   await ui.sincronizarProgresso();
   clearInterval(cronometro);
-  resultadoProva = r;
+  resultadoProva = { ...r, titulo: sessao.titulo };
+  esquecerSessao();
   desenharResultado();
 }
 
 function desenharResultado() {
   const r = resultadoProva;
   el.innerHTML = `
-    ${ui.cabecalhoHTML('Resultado da prova', esc(sessao.titulo))}
+    ${ui.cabecalhoHTML('Resultado da prova', esc(r.titulo))}
     <div class="cartao" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
       ${ui.anelHTML(r.nota, { rotulo: 'Nota', tamanho: 128 })}
       <div class="grade grade-4" style="flex:1">
