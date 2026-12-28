@@ -3,6 +3,7 @@
 import * as ui from './ui.js';
 import * as storage from './storage.js';
 import { corrigirSimulado, AREAS } from './nucleo.js';
+import { explicacaoGeralHTML } from './explicacoes.js';
 
 const { esc, num, pct } = ui;
 
@@ -109,6 +110,7 @@ function desenhar() {
           ${ui.imagensHTML(q)}
           <div id="alts">${ui.alternativasHTML(q, {
             selecionada: marcada, riscadas: ui.riscadasDe(q.id), revelar: revelado,
+            explicacao: ui.explicacaoDe(q.id),
           })}</div>
 
           <div class="resposta-acoes">
@@ -123,7 +125,7 @@ function desenhar() {
                    <span class="dica-teclado">A–E escolhe · Enter responde · toque longo risca</span>`}
           </div>
 
-          ${revelado ? caixaGabarito(q, ultima, tentativas) : ''}
+          ${revelado ? caixaGabarito(q, ultima, tentativas) + explicacaoGeralHTML(ui.explicacaoDe(q.id)) : ''}
 
           <div class="ferramentas">
             <button type="button" class="btn btn-p" data-e="favorito">${favorita ? '★ Favorita' : '☆ Favoritar'}</button>

@@ -2,10 +2,12 @@
 // por todas as telas (filtro, cadernos, player, desempenho).
 import * as storage from './storage.js';
 import { SEP, indiceStatus, prepararQuestoes } from './nucleo.js';
+import { explicacaoAlternativaHTML } from './explicacoes.js';
 
 export const estado = {
   questoes: [],     // lista completa, já preparada (campos _busca, _esp, _tema, _prova)
   porId: new Map(),
+  explicacoes: {},  // id da questão -> explicação (só as que existem)
   meta: null,
   progresso: null,  // documento do storage (não mutar)
   status: null,     // índice derivado: { ultima, resolvidas, favoritas, anotadas }
@@ -66,8 +68,32 @@ export async function carregarDados() {
   estado.questoes = prepararQuestoes(questoes);
   estado.porId = new Map(questoes.map((q) => [q.id, q]));
   estado.meta = meta;
+  estado.explicacoes = await carregarExplicacoes(estado.porId);
   await sincronizarProgresso();
 }
+
+/** Explicações são um extra: se o arquivo faltar ou vier quebrado, o banco abre sem elas. */
+async function carregarExplicacoes(porId) {
+  try {
+    const r = await fetch('data/explicacoes.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return itensValidos(await r.json(), porId);
+  } catch (e) {
+    console.warn('Sem explicações:', e);
+    return {};
+  }
+}
+
+/** Descarta explicação de questão que não existe ou escrita para outro gabarito. */
+export function itensValidos(doc, porId) {
+  const itens = (doc && doc.itens) || {};
+  return Object.fromEntries(Object.entries(itens).filter(([id, exp]) => {
+    const q = porId.get(id);
+    return exp && q && q.gabarito && exp.gabarito === q.gabarito;
+  }));
+}
+
+export const explicacaoDe = (id) => estado.explicacoes[id] || null;
 
 /** Relê o progresso do storage e recalcula o índice de status. */
 export async function sincronizarProgresso() {
@@ -261,8 +287,8 @@ export function imagensHTML(q) {
     </button>`).join('')}</div>`;
 }
 
-/** Alternativas. opcoes: { selecionada, riscadas, revelar, desabilitar } */
-export function alternativasHTML(q, { selecionada = null, riscadas = [], revelar = false, desabilitar = false } = {}) {
+/** Alternativas. opcoes: { selecionada, riscadas, revelar, desabilitar, explicacao } */
+export function alternativasHTML(q, { selecionada = null, riscadas = [], revelar = false, desabilitar = false, explicacao = null } = {}) {
   const r = new Set(riscadas);
   return `<ol class="alternativas" role="list">${q.alternativas.map((a) => {
     const cl = ['alt'];
@@ -278,7 +304,7 @@ export function alternativasHTML(q, { selecionada = null, riscadas = [], revelar
       </button>
       <button type="button" class="alt-riscar" data-acao="riscar" ${desabilitar ? 'disabled' : ''} aria-pressed="${r.has(a.letra)}" aria-label="${r.has(a.letra) ? 'Desfazer risco da' : 'Riscar'} alternativa ${a.letra}" title="Riscar (ou toque longo na alternativa)">
         <span aria-hidden="true">${r.has(a.letra) ? '↺' : '⊘'}</span>
-      </button>
+      </button>${revelar ? explicacaoAlternativaHTML(explicacao, a.letra) : ''}
     </li>`;
   }).join('')}</ol>`;
 }

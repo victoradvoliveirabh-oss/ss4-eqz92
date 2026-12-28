@@ -493,6 +493,24 @@ body.escuro .arvore mark { background: #5a4a12; color: #ffe9a8; }
 .alt.riscada .alt-texto { text-decoration: line-through; opacity: .5; }
 .alt.riscada .alt-letra { opacity: .5; }
 
+/* Explicações: aparecem só depois de responder */
+.alt { flex-wrap: wrap; }
+.alt-corpo { min-width: 0; }
+.alt-explica { flex: 0 0 100%; padding: 10px 14px 12px; border-top: 1px solid var(--linha); background: var(--papel); color: var(--tinta-2); font-size: .92rem; line-height: 1.55; overflow-wrap: anywhere; }
+.alt-explica-certa { color: var(--marca-forte); margin-right: 4px; }
+.explicacao { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; font-size: .94rem; line-height: 1.6; }
+.explicacao p { margin: 4px 0 0; }
+.explica-guardar, .explica-aviso, .explica-tema { border: 1px solid var(--linha); border-radius: var(--r-m); padding: 12px 16px; background: var(--papel); }
+.explica-guardar { border-left: 4px solid var(--marca); }
+.explica-aviso { border-left: 4px solid var(--ambar); background: var(--ambar-claro); }
+.explica-tema { padding: 0 16px; }
+.explica-tema summary { min-height: 44px; display: list-item; line-height: 44px; font-weight: 700; cursor: pointer; }
+.explica-tema p { padding-bottom: 14px; }
+.explica-fontes { display: flex; flex-direction: column; }
+.explica-fontes a { min-height: 44px; display: flex; align-items: center; color: var(--azul); overflow-wrap: anywhere; }
+.explica-selo { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--ambar-claro); color: var(--tinta-2); font-size: .8rem; font-weight: 600; }
+.explica-selo.conferida { background: var(--marca-clara); }
+
 .resposta-acoes { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
 .dica-teclado { font-size: .76rem; color: var(--tinta-3); margin-left: auto; }
 

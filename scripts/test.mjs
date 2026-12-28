@@ -5,6 +5,7 @@ import * as S from '../js/storage.js';
 import { validarQuestao, montarReferencia } from './validar-questao.mjs';
 import { validarExplicacao } from './verificar-explicacoes.mjs';
 import { explicacaoAlternativaHTML, explicacaoGeralHTML } from '../js/explicacoes.js';
+import { alternativasHTML, itensValidos } from '../js/ui.js';
 import { CAMINHOS_DO_SITE } from './publicar.mjs';
 
 let ok = 0, falhas = 0;
@@ -343,6 +344,19 @@ await teste('HTML da explicação', () => {
   assert.match(explicacaoGeralHTML({ ...E, conferencia: { nome: 'Dra. Teste', data: '2027-01-10' } }), /Conferida por Dra\. Teste em 10\/01\/2027/);
   assert.match(explicacaoGeralHTML({ ...E, divergencia: 'motivo' }), /Há divergência/);
   assert.match(explicacaoGeralHTML({ ...E, mudanca: { na_prova: 'antes', hoje: 'agora' } }), /Na época da prova[\s\S]*Hoje/);
+});
+
+await teste('explicação só aparece com o gabarito revelado', () => {
+  const x = q('X');
+  assert.doesNotMatch(alternativasHTML(x, { explicacao: E }), /alt-explica/);
+  assert.match(alternativasHTML(x, { explicacao: E, revelar: true }), /alt-explica/);
+  assert.equal(alternativasHTML(x, { revelar: true, explicacao: null }), alternativasHTML(x, { revelar: true }));
+});
+await teste('arquivo de explicações quebrado ou desatualizado não atrapalha', () => {
+  const m = new Map([['X', q('X')]]);
+  assert.deepEqual(itensValidos({ itens: { X: E } }, m), { X: E });
+  assert.deepEqual(itensValidos({ itens: { X: { ...E, gabarito: 'B' }, Y: E, Z: null } }, m), {});
+  for (const ruim of [null, undefined, [], 'x', {}, { itens: null }]) assert.deepEqual(itensValidos(ruim, m), {});
 });
 
 console.log('Publicação');
