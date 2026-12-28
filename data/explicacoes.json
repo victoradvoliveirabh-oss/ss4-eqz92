@@ -7,7 +7,7 @@
         "A": "Com fração de ejeção de 38% e sintomas, trata-se de insuficiência cardíaca com fração de ejeção reduzida. A espironolactona, somada ao tratamento de base, diminui mortes e novas internações, além de ajudar no controle da pressão.",
         "B": "Errada. A clortalidona é um diurético tiazídico: baixa a pressão e ajuda na congestão, mas nenhum diurético desse tipo mostrou aumentar a sobrevida na insuficiência cardíaca.",
         "C": "Errada. A hidralazina só tem benefício comprovado quando associada a um nitrato, e fica para quem não tolera IECA ou BRA ou continua muito sintomático apesar do tratamento completo. Sozinha, não é a escolha para melhorar o prognóstico.",
-        "D": "Errada. A clonidina é um anti-hipertensivo de ação central. Ela não está entre os remédios que as diretrizes indicam para aumentar a sobrevida na insuficiência cardíaca."
+        "D": "Errada. A clonidina é um anti-hipertensivo de ação central, reservado para a pressão que não cede aos remédios iniciais. Ela não está entre os remédios que as diretrizes indicam para aumentar a sobrevida na insuficiência cardíaca."
       },
       "guardar": "Na insuficiência cardíaca com fração de ejeção reduzida, diurético alivia sintoma; espironolactona, junto do tratamento de base, reduz mortalidade.",
       "tema": "Na insuficiência cardíaca com fração de ejeção reduzida, separe dois grupos de remédios. Os que mudam o prognóstico são IECA ou BRA (ou sacubitril/valsartana), betabloqueador, antagonista da aldosterona e inibidor de SGLT2, como a dapagliflozina. Os que aliviam a congestão são os diuréticos de alça e tiazídicos. A espironolactona entra em pacientes com sintomas (classe II a IV da NYHA) e exige acompanhar potássio e função renal, porque pode causar hipercalemia, sobretudo junto de IECA.",
@@ -22,6 +22,12 @@
           "tipo": "medica",
           "titulo": "PCDT resumido de Insuficiência Cardíaca com Fração de Ejeção Reduzida (Ministério da Saúde)",
           "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/resumidos/PCDTResumidoInsuficinciaCardacafinal.pdf/@@display-file/file",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Diretriz Brasileira de Hipertensão Arterial (SBC, SBH e SBN, 2025)",
+          "url": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt",
           "lida_em": "2026-12-28"
         }
       ],
@@ -78,13 +84,13 @@
     "PSU-MG-2025-003": {
       "gabarito": "C",
       "alternativas": {
-        "A": "Medida correta, por isso não é a resposta. A pressão de 152/94 mmHg está acima da meta, e a hipertensão é um dos principais fatores de risco para AVC que se pode corrigir.",
+        "A": "Medida correta, por isso não é a resposta. A pressão de 152/94 mmHg está acima da meta, que é ficar abaixo de 130/80 mmHg, e a hipertensão é um dos principais fatores de risco para AVC que se pode corrigir.",
         "B": "Medida correta, por isso não é a resposta. Duas crises incapacitantes por semana justificam tratamento preventivo, que diminui as crises e a necessidade de remédios na hora da dor.",
         "C": "É a alternativa ERRADA que a questão pede. Os triptanos contraem vasos e são contraindicados na migrânea hemiplégica, pelo risco de isquemia. A hipertensão mal controlada é mais um motivo para evitar.",
         "D": "Medida correta, por isso não é a resposta. O etinilestradiol aumenta o risco de AVC isquêmico em quem tem migrânea com aura, e aqui ainda há hipertensão. Prefere-se método sem hormônio ou só com progestagênio."
       },
       "guardar": "Migrânea com aura não combina com estrogênio; migrânea hemiplégica não combina com triptano.",
-      "tema": "A migrânea com aura mais que dobra o risco de AVC isquêmico, embora ele continue baixo em mulheres jovens: cerca de 6 casos por 100 mil por ano. Com anticoncepcional hormonal, sobe para cerca de 37 por 100 mil. Hipertensão e tabagismo somam. Por isso, o consenso europeu sugere trocar o método combinado por DIU de cobre, preservativo ou opções só com progestagênio. Na forma hemiplégica, em que a aura causa fraqueza de um lado do corpo, as crises são tratadas com analgésicos e anti-inflamatórios, evitando triptanos e ergotamina. Nesta paciente, o anti-inflamatório pede cautela, porque pode subir a pressão e prejudicar o rim, ainda mais junto da losartana. Na prevenção, usam-se remédios como flunarizina, verapamil, topiramato e lamotrigina.",
+      "tema": "A migrânea com aura mais que dobra o risco de AVC isquêmico, embora ele continue baixo em mulheres jovens: cerca de 6 casos por 100 mil por ano. Com anticoncepcional hormonal, sobe para cerca de 37 por 100 mil. Hipertensão e tabagismo somam. Por isso, o consenso europeu sugere trocar o método combinado por DIU de cobre, preservativo ou opções só com progestagênio. Na forma hemiplégica, em que a aura causa fraqueza de um lado do corpo, as crises são tratadas com analgésicos e anti-inflamatórios, evitando triptanos e ergotamina. Nesta paciente, o anti-inflamatório pede cautela, porque pode subir a pressão. Para o rim, o risco aumenta quando ele se soma à losartana e a um diurético ao mesmo tempo. Na prevenção, usam-se remédios como flunarizina, verapamil, topiramato e lamotrigina.",
       "fontes": [
         {
           "tipo": "medica",
@@ -97,6 +103,18 @@
           "titulo": "Relato e revisão sobre migrânea hemiplégica (em inglês)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12812022/",
           "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Diretriz Brasileira de Hipertensão Arterial (SBC, SBH e SBN, 2025)",
+          "url": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Anti-inflamatórios junto de anti-hipertensivos e risco de lesão renal aguda (BMJ, 2013, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3541472/",
+          "lida_em": "2026-12-28"
         }
       ],
       "divergencia": null,
@@ -107,7 +125,7 @@
       "gabarito": "A",
       "alternativas": {
         "A": "É a conduta INADEQUADA que a questão pede. Falta ferro (ferritina baixa e saturação de 6%), e sem ferro a eritropoietina não funciona bem. Primeiro se começa a repor o ferro; ela pode entrar depois, conforme a resposta.",
-        "B": "Conduta adequada, por isso não é a resposta. A falta de ferro é clara, a anemia é grave e a doença renal é avançada: a via venosa repõe mais rápido e não depende da absorção intestinal.",
+        "B": "Conduta adequada, por isso não é a resposta. Com ferritina abaixo de 100 ng/mL e saturação abaixo de 20%, a falta de ferro é absoluta, e para esse caso o protocolo sugere ferro na veia.",
         "C": "Conduta adequada, por isso não é a resposta. Homem adulto com anemia por falta de ferro precisa de investigação do tubo digestivo, porque a causa pode ser sangramento oculto, inclusive por câncer.",
         "D": "Conduta adequada, por isso não é a resposta. Hemoglobina de 6,4 g/dL com dispneia e dor torácica aos esforços indica falta de oxigênio nos tecidos, e a transfusão está indicada."
       },
@@ -143,9 +161,9 @@
     "ENAMED-2025-004": {
       "gabarito": "D",
       "alternativas": {
-        "A": "Errada. A dor ao mexer o colo aparece na doença inflamatória pélvica, mas ela costuma ser um quadro mais agudo, com corrimento ou febre. Aqui a história é de cólica menstrual que piora com o tempo.",
+        "A": "Errada. A dor ao mexer o colo aparece na doença inflamatória pélvica, mas ela costuma vir com febre, corrimento e dor pélvica. Aqui a história é de cólica menstrual que piora com o tempo.",
         "B": "Errada. Muitos miomas não dão sintomas; quando dão, o mais típico é sangramento menstrual intenso e aumento do útero. O útero desta paciente tem volume normal.",
-        "C": "Errada. O cisto hemorrágico costuma dar dor súbita, de um lado só, e se resolve. Não explica cólica progressiva com dor profunda na relação.",
+        "C": "Errada. O cisto que sangra ou se rompe costuma dar dor pélvica aguda e forte, e muitas vezes se resolve sozinho. Não explica cólica progressiva com dor profunda na relação.",
         "D": "Cólica menstrual progressiva, dor profunda na relação e fadiga formam o quadro típico. O útero retrovertido e a dor ao toque reforçam a suspeita, porque a doença pode prender os órgãos da pelve."
       },
       "guardar": "Cólica que piora com o tempo + dor profunda na relação = pense em endometriose.",
@@ -162,6 +180,12 @@
           "titulo": "Mioma uterino (Biblioteca Virtual em Saúde, Ministério da Saúde)",
           "url": "https://bvsms.saude.gov.br/mioma/",
           "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Causas ginecológicas de dor pélvica aguda (Sociedade Europeia de Radiologia de Emergência, 2025, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12559156/",
+          "lida_em": "2026-12-28"
         }
       ],
       "divergencia": null,
@@ -174,7 +198,7 @@
         "A": "Errada. A má higiene é causa comum de vulvovaginite na infância e pode dar corrimento, mas não forma massa na entrada da vagina.",
         "B": "Massa gelatinosa em “cachos de uva” saindo pela vagina, com corrimento sanguinolento, em menina pequena é a descrição clássica do sarcoma botrioide, um tipo de rabdomiossarcoma embrionário.",
         "C": "Errada. O corpo estranho é uma causa frequente de sangramento e corrimento nessa idade, muitas vezes com mau cheiro, mas não explica a massa em cachos.",
-        "D": "Errada. O contato com hormônio da mãe pode causar sinais de puberdade, como aumento das mamas, e até sangramento, mas não uma massa vaginal.",
+        "D": "Errada. O contato da pele com gel hormonal de um familiar pode causar aumento das mamas e corrimento, e o estrogênio de fora também é causa de sangramento. Mas isso não forma massa vaginal.",
         "E": "Errada. O efeito dos hormônios maternos recebidos na gestação aparece nos primeiros dias de vida e passa logo. Não se aplica aos 2 anos."
       },
       "guardar": "Menina pequena com sangramento vaginal e massa em “cachos de uva”: sarcoma botrioide até prova em contrário.",
@@ -190,6 +214,18 @@
           "tipo": "medica",
           "titulo": "Vaginoscopia para sangramento e corrimento em meninas antes da puberdade (2025, em inglês)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11924145/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Sangramento genital antes da puberdade (GLOWM, 2024, em inglês)",
+          "url": "https://www.glowm.com/article/heading/vol-2--adolescent-gynecology--prepubertal-genital-bleeding/id/421013",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Puberdade precoce por contato com gel de estradiol, relato de caso em congresso (ESPE, 2023, em inglês)",
+          "url": "https://abstracts.eurospe.org/hrp/0097/hrp0097p2-91",
           "lida_em": "2026-12-28"
         }
       ],
@@ -251,13 +287,13 @@
     "PSU-MG-2025-060": {
       "gabarito": "A",
       "alternativas": {
-        "A": "O defeito está nas paredes anterior e posterior, e as duas cirurgias corrigem justamente esses pontos. O prolapso pode dobrar a uretra e esconder uma perda de urina, que aparece depois da correção.",
+        "A": "O defeito está nas paredes anterior e posterior, e as duas cirurgias corrigem justamente esses pontos. O prolapso pode esconder uma perda de urina, que só aparece quando ele é corrigido.",
         "B": "Errada. A fisioterapia melhora os sintomas e ajuda nos graus leves, mas não consegue recolocar no lugar um prolapso que já passa 3 cm do hímen.",
         "C": "Errada. O estrogênio tópico melhora o trofismo da mucosa, mas não devolve a sustentação da pelve nem reverte o prolapso.",
         "D": "Errada segundo a banca. O pessário é uma opção válida, principalmente para quem não quer ou não pode operar. O erro é dizer que deve ser a primeira escolha para esta paciente, hígida e com prolapso avançado."
       },
       "guardar": "Prolapso que ultrapassa o hímen não regride com fisioterapia nem com estrogênio; e a cirurgia pode revelar incontinência urinária escondida.",
-      "tema": "No sistema POP-Q, o hímen é o ponto zero: números positivos indicam que a parede passou dele. Com +3 cm, o prolapso é avançado. As opções são observar, usar pessário, fazer fisioterapia ou operar, conforme os sintomas e o desejo da mulher. A cirurgia corrige cada compartimento afetado: colporrafia anterior na frente e colpoperineoplastia atrás. Antes de operar, vale procurar a incontinência oculta, já que uma revisão de ensaios clínicos mostrou que ela pode surgir depois da correção e que associar um sling retropúbico reduz esse risco; as outras técnicas não mostraram o mesmo benefício.",
+      "tema": "No sistema POP-Q, o hímen é o ponto zero: números positivos indicam que a parede passou dele. Com +3 cm, o prolapso é avançado. As opções são observar, usar pessário, fazer fisioterapia ou operar, conforme os sintomas e o desejo da mulher. A cirurgia corrige cada compartimento afetado: colporrafia anterior na frente e colpoperineoplastia atrás. Antes de operar, vale procurar a incontinência oculta, recolocando o prolapso no lugar durante o exame. Se ela aparecer, um consenso internacional indica benefício em tratar a incontinência na mesma cirurgia; se o teste for negativo, isso não é necessário de rotina.",
       "fontes": [
         {
           "tipo": "medica",
@@ -267,8 +303,8 @@
         },
         {
           "tipo": "medica",
-          "titulo": "Revisão sistemática sobre cirurgia anti-incontinência junto da correção do prolapso (2015, resumo em inglês)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/25348932/",
+          "titulo": "Cirurgia do prolapso: resumo da Consulta Internacional sobre Incontinência de 2021 (2022, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9605527/",
           "lida_em": "2026-12-28"
         },
         {
@@ -433,12 +469,18 @@
         "D": "Errada. Não se espera até os dois anos: há curvas específicas também para a faixa de zero a dois anos."
       },
       "guardar": "Síndrome de Down: curva de crescimento específica desde o nascimento.",
-      "tema": "Crianças com síndrome de Down costumam nascer menores, crescer mais devagar e ter estatura final mais baixa. A Sociedade Brasileira de Pediatria recomenda acompanhar peso, comprimento, IMC e perímetro cefálico em curvas próprias, como as publicadas pelo CDC em 2015; há também curvas brasileiras. Se a criança sai do seu canal na curva específica, não atribua à síndrome: investigue cardiopatia, hipotireoidismo, doença celíaca e dificuldade para se alimentar, que são mais comuns nesse grupo.",
+      "tema": "Crianças com síndrome de Down costumam nascer menores, crescer mais devagar e ter estatura final mais baixa. A Sociedade Brasileira de Pediatria recomenda acompanhar peso, comprimento, IMC e perímetro cefálico em curvas próprias, como as publicadas pelo CDC em 2015; há também curvas brasileiras. Se a criança sai do seu canal na curva específica, não atribua logo à síndrome, porque a curva não mostra a causa: pense em cardiopatia, hipotireoidismo, doença celíaca e dificuldade para se alimentar.",
       "fontes": [
         {
           "tipo": "medica",
           "titulo": "Diretrizes de atenção à saúde de pessoas com síndrome de Down (Sociedade Brasileira de Pediatria)",
           "url": "https://www.sbp.com.br/fileadmin/user_upload/22400b-Diretrizes_de_atencao_a_saude_de_pessoas_com_Down.pdf",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Dificuldade alimentar e risco nutricional na síndrome de Down (Nutrients, 2026, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13666837/",
           "lida_em": "2026-12-28"
         }
       ],
@@ -449,7 +491,7 @@
     "ENARE-2024-043": {
       "gabarito": "E",
       "alternativas": {
-        "A": "Errada. A escarlatina dá dor de garganta intensa, pele áspera como lixa e língua em framboesa, e o exantema aparece ainda com febre. Também é rara nessa idade.",
+        "A": "Errada. A escarlatina dá dor de garganta intensa, pele áspera como lixa e língua em framboesa, e o exantema aparece ainda com febre. No primeiro ano de vida, os anticorpos da mãe costumam proteger contra ela.",
         "B": "Errada. No sarampo, a febre continua quando o exantema aparece. Ele começa no rosto e atrás das orelhas, junto de tosse, coriza e conjuntivite, e pode haver manchas de Koplik.",
         "C": "Errada. A varicela forma vesículas e crostas, com lesões em fases diferentes ao mesmo tempo, e não um exantema só maculopapular.",
         "D": "Errada. Na rubéola, a febre costuma ser baixa, o exantema começa no rosto e há gânglios aumentados atrás da orelha e na nuca.",
@@ -474,6 +516,12 @@
           "tipo": "medica",
           "titulo": "Sarampo (Ministério da Saúde)",
           "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Informe técnico sobre escarlatina (Centro de Vigilância Epidemiológica de São Paulo, 2024)",
+          "url": "https://www.saude.sp.gov.br/resources/cve-centro-de-vigilancia-epidemiologica/areas-de-vigilancia/doencas-de-transmissao-respiratoria/escarlatina/documentos/inftec_escarlatina_abril24.pdf",
           "lida_em": "2026-12-28"
         }
       ],
@@ -517,7 +565,7 @@
       "gabarito": "C",
       "alternativas": {
         "A": "Errada. A dermatomiosite juvenil é mais comum em meninas e começa, em média, entre 6 e 8 anos. A ligação com câncer é marcante na forma do adulto, não na da criança.",
-        "B": "Errada. A maioria não é descoberta por complicações da cirrose. Na criança, o quadro costuma ser icterícia, cansaço ou alteração dos exames do fígado; num registro europeu, 27% já tinham cirrose ao diagnóstico.",
+        "B": "Errada. A maioria não é descoberta por complicações da cirrose. Na hepatite autoimune da criança, o mais comum é um quadro agudo, parecido com hepatite viral; outras têm cansaço por meses ou só exames alterados. Num registro europeu de doença autoimune do fígado, 27% já tinham cirrose ao diagnóstico.",
         "C": "A tireoidite de Hashimoto é a principal causa de hipotireoidismo adquirido na infância. A falta de hormônio faz a criança crescer menos, atrasa a idade óssea e pode atrasar a puberdade.",
         "D": "Errada. É o contrário: o lúpus que começa na infância costuma ser mais grave, com mais acometimento dos rins e do sistema nervoso."
       },
@@ -544,8 +592,14 @@
         },
         {
           "tipo": "medica",
-          "titulo": "Doença hepática autoimune pediátrica, registro europeu (2026, resumo em inglês)",
+          "titulo": "Doença hepática autoimune pediátrica, registro europeu (2026, em inglês)",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13315192/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Hepatite autoimune pediátrica (Pediatric Reports, 2024, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10885090/",
           "lida_em": "2026-12-28"
         }
       ],
