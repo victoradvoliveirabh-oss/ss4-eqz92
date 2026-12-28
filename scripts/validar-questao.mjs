@@ -3,17 +3,22 @@ import fs from 'node:fs';
 
 export const BANCAS = ['ENAMED', 'ENARE', 'PSU-MG'];
 
-/** Grandes áreas e especialidades que existem nos dados publicados. */
-export const AREAS_PADRAO = {};
-for (const q of JSON.parse(fs.readFileSync(new URL('../data/questoes.json', import.meta.url), 'utf8'))) {
-  const lista = (AREAS_PADRAO[q.grande_area] ||= []);
-  if (!lista.includes(q.especialidade)) lista.push(q.especialidade);
+let areasLidas = null;
+/** Grandes áreas e especialidades que existem nos dados publicados (lidas só quando preciso). */
+function areasPadrao() {
+  if (areasLidas) return areasLidas;
+  const areas = {};
+  for (const q of JSON.parse(fs.readFileSync(new URL('../data/questoes.json', import.meta.url), 'utf8'))) {
+    const lista = (areas[q.grande_area] ||= []);
+    if (!lista.includes(q.especialidade)) lista.push(q.especialidade);
+  }
+  return (areasLidas = areas);
 }
 
 const ehTexto = (v) => typeof v === 'string' && v.trim() !== '';
 
 /** Valida uma questão. Retorna { erros: [], avisos: [] }. Erros tornam a questão inválida. */
-export function validarQuestao(q, imagensDisponiveis = null, { estrito = false, areas = AREAS_PADRAO } = {}) {
+export function validarQuestao(q, imagensDisponiveis = null, { estrito = false, areas = areasPadrao() } = {}) {
   const erros = [];
   const avisos = [];
   if (!q || typeof q !== 'object' || Array.isArray(q)) return { erros: ['não é um objeto'], avisos };

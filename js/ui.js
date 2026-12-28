@@ -89,12 +89,12 @@ async function carregarExplicacoes(porId, limiteMs) {
   } finally { clearTimeout(relogio); }
 }
 
-/** Descarta explicação de questão que não existe ou escrita para outro gabarito. */
+/** Descarta explicação sem lista de fontes, de questão que não existe ou escrita para outro gabarito. */
 export function itensValidos(doc, porId) {
   const itens = (doc && doc.itens) || {};
   return Object.fromEntries(Object.entries(itens).filter(([id, exp]) => {
     const q = porId.get(id);
-    return exp && q && q.gabarito && exp.gabarito === q.gabarito;
+    return exp && q && q.gabarito && exp.gabarito === q.gabarito && Array.isArray(exp.fontes);
   }));
 }
 

@@ -410,6 +410,7 @@ await teste('arquivo de explicações quebrado ou desatualizado não atrapalha',
   assert.deepEqual(ui.itensValidos({ itens: { X: E } }, m), { X: E });
   assert.deepEqual(ui.itensValidos({ itens: { X: { ...E, gabarito: 'B' }, Y: E, Z: null } }, m), {});
   for (const ruim of [null, undefined, [], 'x', {}, { itens: null }]) assert.deepEqual(ui.itensValidos(ruim, m), {});
+  for (const fontes of ['texto', {}, 1, null, undefined]) assert.deepEqual(ui.itensValidos({ itens: { X: { ...E, fontes } } }, m), {});
 });
 
 console.log('Sessão de estudo');
@@ -651,34 +652,112 @@ await teste('publicação leva só os arquivos do site', () => {
   assert.deepEqual(CAMINHOS_DO_SITE, ['.gitignore', '.nojekyll', 'artifact.html', 'css', 'data', 'img', 'index.html', 'js', 'package.json', 'provas', 'robots.txt', 'scripts']);
   assert.ok(!CAMINHOS_DO_SITE.includes('pesquisa'));
 });
-await teste('publicar só sai do main e não leva arquivo de fora da lista', () => {
+/** Monta um repositório temporário com remoto falso, já publicado uma vez, e o entrega ao teste. */
+function comRepositorio(fn) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'publicar-'));
   const app = path.join(base, 'app');
   const git = (...a) => execFileSync('git', a, { cwd: app, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
-  const publicar = () => spawnSync(process.execPath, ['scripts/publicar.mjs', 'teste'], { cwd: app, encoding: 'utf8' });
+  const publicar = (...a) => spawnSync(process.execPath, ['scripts/publicar.mjs', ...a], { cwd: app, encoding: 'utf8' });
+  const gravar = (nome, texto) => {
+    fs.mkdirSync(path.dirname(path.join(app, nome)), { recursive: true });
+    fs.writeFileSync(path.join(app, nome), texto);
+  };
+  const apagar = (nome) => fs.rmSync(path.join(app, nome));
   try {
-    fs.mkdirSync(path.join(app, 'scripts'), { recursive: true });
+    for (const s of ['test', 'verificar-explicacoes', 'carimbar-versao', 'build-artifact']) gravar(`scripts/${s}.mjs`, '');
     fs.copyFileSync(new URL('./publicar.mjs', import.meta.url), path.join(app, 'scripts', 'publicar.mjs'));
-    for (const s of ['test', 'verificar-explicacoes', 'carimbar-versao', 'build-artifact']) fs.writeFileSync(path.join(app, 'scripts', `${s}.mjs`), '');
-    fs.writeFileSync(path.join(app, 'index.html'), 'um');
+    gravar('index.html', 'um');
+    gravar('robots.txt', 'robos');
     execFileSync('git', ['init', '-q', '--bare', path.join(base, 'remoto.git')]);
     git('init', '-q', '-b', 'main');
     git('config', 'user.name', 'Teste'); git('config', 'user.email', 'teste@example.com'); git('config', 'core.autocrlf', 'false');
     git('add', '-A'); git('commit', '-q', '-m', 'inicio');
     git('remote', 'add', 'origin', path.join(base, 'remoto.git'));
     git('push', '-q', '-u', 'origin', 'main');
-    fs.writeFileSync(path.join(app, 'index.html'), 'dois');
-    fs.mkdirSync(path.join(app, 'pesquisa'));
-    fs.writeFileSync(path.join(app, 'pesquisa', 'nota.md'), 'particular');
-    git('add', 'pesquisa');
-    git('switch', '-q', '-c', 'outro');
-    assert.equal(publicar().status, 1);
-    assert.equal(git('rev-list', '--count', 'HEAD'), '1');
-    git('switch', '-q', 'main');
-    const r = publicar();
+    fn({ git, publicar, gravar, apagar, noRemoto: () => git('ls-tree', '-r', '--name-only', 'origin/main').split('\n') });
+  } finally { fs.rmSync(base, { recursive: true, force: true }); }
+}
+await teste('publicar só sai do main e não leva arquivo de fora da lista', () => comRepositorio(({ git, publicar, gravar, noRemoto }) => {
+  gravar('index.html', 'dois');
+  gravar('pesquisa/nota.md', 'particular');
+  git('add', 'pesquisa');
+  git('switch', '-q', '-c', 'outro');
+  assert.equal(publicar('teste').status, 1);
+  assert.equal(git('rev-list', '--count', 'HEAD'), '1');
+  git('switch', '-q', 'main');
+  const r = publicar('teste');
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(git('show', 'origin/main:index.html'), 'dois');
+  assert.doesNotMatch(noRemoto().join(), /pesquisa/);
+}));
+await teste('publicar para diante de arquivo novo e só o leva com --incluir-novos', () => comRepositorio(({ git, publicar, gravar, noRemoto }) => {
+  gravar('index.html', 'dois');
+  gravar('data/rascunho.json', '{}');
+  gravar('data/revisão.json', '{}');
+  const r = publicar('teste');
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /data\/rascunho\.json/);
+  assert.match(r.stderr, /data\/revisão\.json/);
+  assert.equal(git('rev-list', '--count', 'HEAD'), '1');
+  assert.equal(git('diff', '--cached', '--name-only'), '');
+  const r2 = publicar('--incluir-novos', 'minha', 'mensagem');
+  assert.equal(r2.status, 0, r2.stderr);
+  assert.equal(git('log', '-1', '--format=%s', 'origin/main'), 'minha mensagem');
+  assert.ok(noRemoto().includes('data/rascunho.json'));
+}));
+await teste('arquivos gerados pelo próprio publicar não contam como novos', () => comRepositorio(({ git, publicar, gravar, noRemoto }) => {
+  for (const s of ['carimbar-versao', 'build-artifact']) gravar(`scripts/${s}.mjs`, fs.readFileSync(new URL(`./${s}.mjs`, import.meta.url), 'utf8'));
+  gravar('index.html', '<title>T</title><link href="css/estilo.css"><body>oi<script type="module" src="js/app.js"></script></body>');
+  gravar('css/estilo.css', ''); gravar('js/app.js', ''); gravar('data/meta.json', '{}');
+  git('add', '-A'); git('commit', '-q', '-m', 'site');
+  for (const vez of ['primeira', 'segunda']) {
+    const r = publicar(vez);
     assert.equal(r.status, 0, r.stderr);
-    assert.equal(git('show', 'origin/main:index.html'), 'dois');
-    assert.doesNotMatch(git('ls-tree', '-r', '--name-only', 'origin/main'), /pesquisa/);
+    assert.equal(git('log', '-1', '--format=%s', 'origin/main'), vez);
+    assert.equal(git('status', '--porcelain'), '');
+  }
+  assert.ok(noRemoto().includes('artifact.html'));
+}));
+await teste('publicar para se um commit pendente tem arquivo de fora do site, mesmo já apagado', () => comRepositorio(({ git, publicar, gravar, apagar }) => {
+  const antes = git('rev-parse', 'origin/main');
+  gravar('pesquisa/nota.md', 'particular');
+  git('add', '-A'); git('commit', '-q', '-m', 'sem querer');
+  git('mv', 'pesquisa/nota.md', 'index2.html'); git('commit', '-q', '-m', 'move');
+  apagar('index2.html');
+  git('add', '-A'); git('commit', '-q', '-m', 'apaga');
+  gravar('index.html', 'dois');
+  const r = publicar('teste');
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /pesquisa\/nota\.md/);
+  assert.match(r.stderr, /index2\.html/);
+  assert.equal(git('ls-remote', 'origin', 'refs/heads/main').split(/\s/)[0], antes);
+}));
+await teste('publicar envia commit pendente que só mexe no site', () => comRepositorio(({ git, publicar, gravar }) => {
+  gravar('index.html', 'dois');
+  git('commit', '-q', '-am', 'pendente');
+  const r = publicar('teste');
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(git('show', 'origin/main:index.html'), 'dois');
+}));
+for (const [como, remover] of [['no disco', ({ apagar }) => apagar('robots.txt')], ['com git rm', ({ git }) => git('rm', '-q', 'robots.txt')]]) {
+  await teste(`item de primeiro nível apagado (${como}) sai do site`, () => comRepositorio((repo) => {
+    remover(repo);
+    const r = repo.publicar('teste');
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(!repo.noRemoto().includes('robots.txt'));
+    assert.ok(repo.noRemoto().includes('index.html'));
+  }));
+}
+await teste('npm run dados recria data/questoes.json quando ele sumiu', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'dados-'));
+  try {
+    for (const d of ['app/scripts', 'banco/tools', 'banco/questoes']) fs.mkdirSync(path.join(base, d), { recursive: true });
+    for (const s of ['build-data', 'validar-questao']) fs.copyFileSync(new URL(`./${s}.mjs`, import.meta.url), path.join(base, 'app', 'scripts', `${s}.mjs`));
+    fs.writeFileSync(path.join(base, 'banco', 'tools', 'dicionario.mjs'), "export const EIXOS = [], ESPECIALIDADES = { 'Clínica Médica': ['Cardiologia'] }, eixoDoSubtema = () => '';");
+    fs.writeFileSync(path.join(base, 'banco', 'questoes', 'a.json'), JSON.stringify([q('ENARE-2022-001')]));
+    const r = spawnSync(process.execPath, [path.join(base, 'app', 'scripts', 'build-data.mjs')], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(base, 'app', 'data', 'questoes.json'), 'utf8')).length, 1);
   } finally { fs.rmSync(base, { recursive: true, force: true }); }
 });
 
