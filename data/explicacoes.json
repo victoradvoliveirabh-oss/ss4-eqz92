@@ -1,4 +1,585 @@
 {
- "versao": 1,
- "itens": {}
+  "versao": 1,
+  "itens": {
+    "ENAMED-2025-001": {
+      "gabarito": "A",
+      "alternativas": {
+        "A": "Com fração de ejeção de 38% e sintomas, trata-se de insuficiência cardíaca com fração de ejeção reduzida. A espironolactona, somada ao tratamento de base, diminui mortes e novas internações, além de ajudar no controle da pressão.",
+        "B": "Errada. A clortalidona é um diurético tiazídico: baixa a pressão e ajuda na congestão, mas nenhum diurético desse tipo mostrou aumentar a sobrevida na insuficiência cardíaca.",
+        "C": "Errada. A hidralazina só tem benefício comprovado quando associada a um nitrato, e fica para quem não tolera IECA ou BRA ou continua muito sintomático apesar do tratamento completo. Sozinha, não é a escolha para melhorar o prognóstico.",
+        "D": "Errada. A clonidina é um anti-hipertensivo de ação central. Ela não está entre os remédios que as diretrizes indicam para aumentar a sobrevida na insuficiência cardíaca."
+      },
+      "guardar": "Na insuficiência cardíaca com fração de ejeção reduzida, diurético alivia sintoma; espironolactona, junto do tratamento de base, reduz mortalidade.",
+      "tema": "Na insuficiência cardíaca com fração de ejeção reduzida, separe dois grupos de remédios. Os que mudam o prognóstico são IECA ou BRA (ou sacubitril/valsartana), betabloqueador, antagonista da aldosterona e inibidor de SGLT2, como a dapagliflozina. Os que aliviam a congestão são os diuréticos de alça e tiazídicos. A espironolactona entra em pacientes com sintomas (classe II a IV da NYHA) e exige acompanhar potássio e função renal, porque pode causar hipercalemia, sobretudo junto de IECA.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Diretriz Brasileira de Insuficiência Cardíaca Crônica e Aguda (SBC, 2018)",
+          "url": "https://www.scielo.br/j/abc/a/XkVKFb4838qXrXSYbmCYM3K/?lang=pt",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "PCDT resumido de Insuficiência Cardíaca com Fração de Ejeção Reduzida (Ministério da Saúde)",
+          "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/resumidos/PCDTResumidoInsuficinciaCardacafinal.pdf/@@display-file/file",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2024-001": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Errada. A dose oral diária pode funcionar em alguns casos, mas passar para 1000 microgramas uma vez por mês por boca é muito pouco: sem o fator intrínseco, só cerca de 1% a 2% da dose oral é absorvida. Com sintomas neurológicos, prefere-se começar pela via injetável.",
+        "B": "Errada. O começo injetável está certo, mas a manutenção não: 1000 microgramas por mês funciona por injeção, não por via oral, que precisa ser diária.",
+        "C": "Há anemia macrocítica, B12 baixa e sintomas neurológicos. Começa-se com cianocobalamina intramuscular todos os dias, passa-se para semanal e depois se decide a manutenção conforme a melhora e a causa encontrada.",
+        "D": "Errada. A hidroxicobalamina também pode ser usada, mas o erro está em tratar como equivalentes a via oral e a injetável no ataque e em já determinar tratamento para a vida toda antes de saber a causa.",
+        "E": "Errada. Parar quando os sintomas diminuem deixa os estoques sem reposição completa e ignora a causa. Falta a fase de espaçamento e manutenção."
+      },
+      "guardar": "Deficiência de B12 com sintoma neurológico: comece com injeção diária, espace para semanal e só defina a duração depois de achar a causa.",
+      "tema": "A deficiência de vitamina B12 causa anemia macrocítica com poucos reticulócitos e pode atingir nervos periféricos, medula e cognição. Um esquema clássico é 1 mg intramuscular por dia durante uma semana, depois uma vez por semana durante um mês e, em seguida, uma vez por mês; quadros neurológicos mais graves pedem a fase diária por mais tempo. A manutenção depende da causa: na anemia perniciosa costuma ser para sempre, e em causas que podem ser corrigidas vai até a correção. Os esquemas variam entre países, então fixe a lógica: ataque, espaçamento e manutenção.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Revisão sobre o tratamento da deficiência de vitamina B12 (2022, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9559827/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2024-002": {
+      "gabarito": "E",
+      "alternativas": {
+        "A": "Errada. A piora veio cerca de um mês depois de começar a TARV, em alguém com CD4 muito baixo, o que sugere síndrome inflamatória da reconstituição imune. Nessa situação a TARV não deve ser interrompida.",
+        "B": "Errada. O linfoma é um diagnóstico a excluir, mas gânglios que fistulizam e têm centro necrótico, com infiltrado pulmonar e espessamento do íleo, apontam primeiro para tuberculose disseminada.",
+        "C": "Errada. Pensar em micobactéria faz sentido, mas a alternativa esquece a reação inflamatória, que é o que está piorando o paciente. Procinético e laxativo também são imprudentes com o íleo espessado e cólicas, sem afastar obstrução ou perfuração.",
+        "D": "Errada por um detalhe: a investigação proposta (biópsia, baciloscopia, teste molecular e cultura) é correta, mas suspender a TARV não é.",
+        "E": "Segundo a banca, o quadro é de síndrome inflamatória da reconstituição imune ligada à tuberculose: mantém-se a TARV e usa-se corticoide nos casos moderados a graves, como este, com hipoxemia."
+      },
+      "guardar": "Piora inflamatória semanas após iniciar TARV com CD4 muito baixo: pense em reconstituição imune, investigue tuberculose e não suspenda a TARV.",
+      "tema": "Quando a TARV recupera a imunidade, o corpo pode reagir com força a uma infecção que já estava lá. É a síndrome inflamatória da reconstituição imune. Na tuberculose, ela aparece com febre, aumento e fistulização de gânglios, piora pulmonar e até perfuração intestinal. O diagnóstico exige excluir má adesão, resistência e outras doenças. O PCDT orienta manter a TARV e o tratamento da tuberculose; nos casos moderados a graves, usa-se prednisona de 1 a 2 mg/kg por dia por duas semanas, com redução depois. A PPD negativa não afasta tuberculose com CD4 tão baixo.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "PCDT para Manejo da Infecção pelo HIV em Adultos, módulo 2 (Ministério da Saúde, 2024)",
+          "url": "https://saude.sp.gov.br/resources/crt/assistencia/pcdt/pcdt_hiv_modulo_2_2024_eletrnicoisbn.pdf",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": "O gabarito é a letra E, mas a frase da alternativa fica incompleta. Na prática, não basta manter a TARV e dar corticoide: é preciso colher exames para tuberculose e tratá-la, além de excluir outros diagnósticos, como o linfoma. A letra D acerta nessa investigação e erra ao suspender a TARV.",
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2025-003": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Medida correta, por isso não é a resposta. A pressão de 152/94 mmHg está acima da meta, e a hipertensão é um dos principais fatores de risco para AVC que se pode corrigir.",
+        "B": "Medida correta, por isso não é a resposta. Duas crises incapacitantes por semana justificam tratamento preventivo, que diminui as crises e a necessidade de remédios na hora da dor.",
+        "C": "É a alternativa ERRADA que a questão pede. Os triptanos contraem vasos e são contraindicados na migrânea hemiplégica, pelo risco de isquemia. A hipertensão mal controlada é mais um motivo para evitar.",
+        "D": "Medida correta, por isso não é a resposta. O etinilestradiol aumenta o risco de AVC isquêmico em quem tem migrânea com aura, e aqui ainda há hipertensão. Prefere-se método sem hormônio ou só com progestagênio."
+      },
+      "guardar": "Migrânea com aura não combina com estrogênio; migrânea hemiplégica não combina com triptano.",
+      "tema": "A migrânea com aura mais que dobra o risco de AVC isquêmico, embora ele continue baixo em mulheres jovens: cerca de 6 casos por 100 mil por ano. Com anticoncepcional hormonal, sobe para cerca de 37 por 100 mil. Hipertensão e tabagismo somam. Por isso, o consenso europeu sugere trocar o método combinado por DIU de cobre, preservativo ou opções só com progestagênio. Na forma hemiplégica, em que a aura causa fraqueza de um lado do corpo, as crises são tratadas com analgésicos e anti-inflamatórios, evitando triptanos e ergotamina. Nesta paciente, o anti-inflamatório pede cautela, porque pode subir a pressão e prejudicar o rim, ainda mais junto da losartana. Na prevenção, usam-se remédios como flunarizina, verapamil, topiramato e lamotrigina.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Consenso europeu sobre anticoncepcionais hormonais e AVC em mulheres com migrânea (EHF/ESC, 2017, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5662520/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Relato e revisão sobre migrânea hemiplégica (em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12812022/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2025-005": {
+      "gabarito": "A",
+      "alternativas": {
+        "A": "É a conduta INADEQUADA que a questão pede. Falta ferro (ferritina baixa e saturação de 6%), e sem ferro a eritropoietina não funciona bem. Primeiro se começa a repor o ferro; ela pode entrar depois, conforme a resposta.",
+        "B": "Conduta adequada, por isso não é a resposta. A falta de ferro é clara, a anemia é grave e a doença renal é avançada: a via venosa repõe mais rápido e não depende da absorção intestinal.",
+        "C": "Conduta adequada, por isso não é a resposta. Homem adulto com anemia por falta de ferro precisa de investigação do tubo digestivo, porque a causa pode ser sangramento oculto, inclusive por câncer.",
+        "D": "Conduta adequada, por isso não é a resposta. Hemoglobina de 6,4 g/dL com dispneia e dor torácica aos esforços indica falta de oxigênio nos tecidos, e a transfusão está indicada."
+      },
+      "guardar": "Na doença renal crônica, confira o ferro e comece a repor antes de pensar em eritropoietina.",
+      "tema": "A anemia da doença renal costuma ser normocítica e normocrômica. Aqui ela é microcítica e hipocrômica, com RDW alto, o que aponta para falta de ferro. Em quem não faz hemodiálise, o protocolo considera o estoque de ferro adequado com ferritina de 100 a 800 ng/mL e saturação da transferrina de 20% a 40%. Atenção à unidade: a ferritina de 20 pmol/L do enunciado equivale a cerca de 9 ng/mL, muito baixa. Sem ferro disponível, a eritropoietina responde mal. E a doença renal não dispensa procurar sangramento digestivo.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "PCDT da Anemia na Doença Renal Crônica, Portaria Conjunta nº 116/2026 (Ministério da Saúde)",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/pcdt/a/anemia-na-doenca-renal-cronica/@@download/file",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Diretriz britânica para investigação da anemia ferropriva em adultos (BSG, 2021, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Guia para uso de hemocomponentes, 2ª edição (Ministério da Saúde)",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_uso_hemocomponentes_2ed.pdf",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": {
+        "na_prova": "O protocolo de 2017 só indicava alfaepoetina com hemoglobina até 10 g/dL e reservas adequadas de ferro.",
+        "hoje": "O protocolo de dezembro de 2026 também permite alfaepoetina com hemoglobina até 9 g/dL e falta de ferro, desde que o paciente já esteja repondo ferro. Começar por ela, sem repor o ferro, continua inadequado."
+      },
+      "conferencia": null
+    },
+    "ENAMED-2025-004": {
+      "gabarito": "D",
+      "alternativas": {
+        "A": "Errada. A dor ao mexer o colo aparece na doença inflamatória pélvica, mas ela costuma ser um quadro mais agudo, com corrimento ou febre. Aqui a história é de cólica menstrual que piora com o tempo.",
+        "B": "Errada. Muitos miomas não dão sintomas; quando dão, o mais típico é sangramento menstrual intenso e aumento do útero. O útero desta paciente tem volume normal.",
+        "C": "Errada. O cisto hemorrágico costuma dar dor súbita, de um lado só, e se resolve. Não explica cólica progressiva com dor profunda na relação.",
+        "D": "Cólica menstrual progressiva, dor profunda na relação e fadiga formam o quadro típico. O útero retrovertido e a dor ao toque reforçam a suspeita, porque a doença pode prender os órgãos da pelve."
+      },
+      "guardar": "Cólica que piora com o tempo + dor profunda na relação = pense em endometriose.",
+      "tema": "A endometriose é a presença de tecido parecido com o endométrio fora do útero. Provoca cólica progressiva, dor pélvica crônica, dor profunda na relação, sintomas intestinais ou urinários no período menstrual, fadiga e infertilidade. O exame pode mostrar dor no fundo de saco e nos ligamentos uterossacros, nódulos ou útero fixo para trás, mas também pode ser normal. O diagnóstico costuma demorar anos; por isso, o protocolo atual valoriza a suspeita clínica, sem exigir cirurgia para começar o tratamento.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "PCDT da Endometriose, Portaria Conjunta nº 54/2026 (Ministério da Saúde)",
+          "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/portaria-conjunta-n-54-endometriose.pdf/@@display-file/file",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Mioma uterino (Biblioteca Virtual em Saúde, Ministério da Saúde)",
+          "url": "https://bvsms.saude.gov.br/mioma/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2024-065": {
+      "gabarito": "B",
+      "alternativas": {
+        "A": "Errada. A má higiene é causa comum de vulvovaginite na infância e pode dar corrimento, mas não forma massa na entrada da vagina.",
+        "B": "Massa gelatinosa em “cachos de uva” saindo pela vagina, com corrimento sanguinolento, em menina pequena é a descrição clássica do sarcoma botrioide, um tipo de rabdomiossarcoma embrionário.",
+        "C": "Errada. O corpo estranho é uma causa frequente de sangramento e corrimento nessa idade, muitas vezes com mau cheiro, mas não explica a massa em cachos.",
+        "D": "Errada. O contato com hormônio da mãe pode causar sinais de puberdade, como aumento das mamas, e até sangramento, mas não uma massa vaginal.",
+        "E": "Errada. O efeito dos hormônios maternos recebidos na gestação aparece nos primeiros dias de vida e passa logo. Não se aplica aos 2 anos."
+      },
+      "guardar": "Menina pequena com sangramento vaginal e massa em “cachos de uva”: sarcoma botrioide até prova em contrário.",
+      "tema": "Sangramento vaginal antes da puberdade sempre pede investigação. As causas mais comuns são benignas, como vulvovaginite, corpo estranho e trauma. O tumor é raro, mas não pode passar: o rabdomiossarcoma é o câncer ginecológico mais comum da infância e aparece nos primeiros anos de vida, com sangramento, corrimento ou massa. A confirmação é por exame sob anestesia com biópsia, e o tratamento combina quimioterapia com cirurgia ou radioterapia, buscando preservar os órgãos.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Relato e revisão sobre sarcoma botrioide (em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10000398/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Vaginoscopia para sangramento e corrimento em meninas antes da puberdade (2025, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11924145/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2024-067": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Errada. A artéria axilar também é dividida em três partes, e isso confunde. Mas quem serve de referência, tanto para as partes da artéria quanto para os níveis dos linfonodos, é o músculo peitoral menor.",
+        "B": "Errada. O peitoral maior forma a camada superficial da parede da frente da axila. Ele cobre a região, mas não separa os níveis.",
+        "C": "O nível I fica para o lado de fora do peitoral menor, o nível II fica atrás dele e o nível III fica para o lado de dentro, perto do ápice da axila.",
+        "D": "Errada. A artéria mamária interna corre junto ao esterno e orienta outra cadeia de linfonodos, a da mamária interna, fora da axila.",
+        "E": "Errada. O nervo intercostobraquial atravessa a axila e dá sensibilidade à parte interna do braço. Pode ser lesado na cirurgia, mas não define os níveis."
+      },
+      "guardar": "Níveis da axila em relação ao peitoral menor: I por fora, II atrás, III por dentro.",
+      "tema": "O esvaziamento axilar padrão no câncer de mama retira os níveis I e II. O nível III só costuma entrar quando há doença evidente nos níveis anteriores, porque aumenta complicações como linfedema e perda de sensibilidade. Um cuidado: linfonodo sentinela positivo nem sempre leva ao esvaziamento. Em casos selecionados de axila clinicamente livre, com poucos linfonodos comprometidos, estudos como o Z0011 mostraram que ele pode ser dispensado. A questão, porém, só pergunta sobre a anatomia.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Revisão sobre a dissecção do nível III da axila no câncer de mama (2021, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7924124/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Anatomia e níveis cirúrgicos da axila na ultrassonografia (2025, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11909697/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2025-046": {
+      "gabarito": "B",
+      "alternativas": {
+        "A": "Errada. O teste deve ser repetido: na primeira consulta, no início do terceiro trimestre (28 semanas) e no parto ou aborto. A gestante pode se infectar depois do primeiro exame.",
+        "B": "O FTA-Abs procura anticorpos contra o próprio treponema. Na maioria das pessoas continua positivo mesmo depois da cura, por isso não mostra se o tratamento funcionou.",
+        "C": "Errada. O teste rápido é treponêmico: serve para iniciar o diagnóstico, mas não para acompanhar, porque tende a continuar positivo após o tratamento.",
+        "D": "Errada. O VDRL é não treponêmico. Ele pode complementar um teste rápido positivo e é o exame usado para acompanhar a queda dos títulos."
+      },
+      "guardar": "Treponêmico (teste rápido, FTA-Abs) diagnostica e costuma ficar positivo; não treponêmico (VDRL) tem título e acompanha a cura.",
+      "tema": "O diagnóstico de sífilis combina os dois tipos de teste. O treponêmico positiva primeiro e, em cerca de 85% dos casos, fica reagente por toda a vida. O não treponêmico, como VDRL e RPR, dá um título (1:8, 1:16) que deve cair com o tratamento. Na gestação, o risco de passar a doença para o bebê justifica testar três vezes e tratar sem demora com benzilpenicilina benzatina, o tratamento de escolha para a gestante.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "PCDT para Prevenção da Transmissão Vertical de HIV, Sífilis e Hepatites Virais (Ministério da Saúde)",
+          "url": "https://www.gov.br/conitec/pt-br/midias/protocolos/20201113_pcdt_para_ptv_hiv_final.pdf/@@display-file/file",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2025-060": {
+      "gabarito": "A",
+      "alternativas": {
+        "A": "O defeito está nas paredes anterior e posterior, e as duas cirurgias corrigem justamente esses pontos. O prolapso pode dobrar a uretra e esconder uma perda de urina, que aparece depois da correção.",
+        "B": "Errada. A fisioterapia melhora os sintomas e ajuda nos graus leves, mas não consegue recolocar no lugar um prolapso que já passa 3 cm do hímen.",
+        "C": "Errada. O estrogênio tópico melhora o trofismo da mucosa, mas não devolve a sustentação da pelve nem reverte o prolapso.",
+        "D": "Errada segundo a banca. O pessário é uma opção válida, principalmente para quem não quer ou não pode operar. O erro é dizer que deve ser a primeira escolha para esta paciente, hígida e com prolapso avançado."
+      },
+      "guardar": "Prolapso que ultrapassa o hímen não regride com fisioterapia nem com estrogênio; e a cirurgia pode revelar incontinência urinária escondida.",
+      "tema": "No sistema POP-Q, o hímen é o ponto zero: números positivos indicam que a parede passou dele. Com +3 cm, o prolapso é avançado. As opções são observar, usar pessário, fazer fisioterapia ou operar, conforme os sintomas e o desejo da mulher. A cirurgia corrige cada compartimento afetado: colporrafia anterior na frente e colpoperineoplastia atrás. Antes de operar, vale procurar a incontinência oculta, já que uma revisão de ensaios clínicos mostrou que ela pode surgir depois da correção e que associar um sling retropúbico reduz esse risco; as outras técnicas não mostraram o mesmo benefício.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Prolapso dos órgãos pélvicos, protocolo Febrasgo (Femina, 2019)",
+          "url": "https://docs.bvsalud.org/biblioref/2019/12/1046488/femina-2019-471-42-45.pdf",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Revisão sistemática sobre cirurgia anti-incontinência junto da correção do prolapso (2015, resumo em inglês)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25348932/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Diretriz britânica sobre o uso de pessários no prolapso (2026, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13387979/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": "O gabarito é a letra A, mas há dois pontos discutíveis. O prolapso anterior avançado costuma vir junto com queda do ápice da vagina (útero ou cúpula); se ela existir, só as duas plastias podem não bastar, e o enunciado não informa esse exame. Além disso, o pessário é uma opção reconhecida, e a escolha entre ele e a cirurgia depende da vontade da paciente. Na prova, siga a letra A.",
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENAMED-2025-006": {
+      "gabarito": "B",
+      "alternativas": {
+        "A": "Errada. A prevenção é mesmo secundária, mas o atendimento primário é o do médico de família, que está encaminhando. O cardiologista atende em outro nível.",
+        "B": "O ambulatório de especialidade é atenção secundária. E, como o infarto já aconteceu, usar antiagregante para evitar outro é chamado de prevenção secundária.",
+        "C": "Errada. A atenção terciária é a de alta complexidade, em geral hospitalar. Uma consulta com o cardiologista para orientar o remédio não chega a esse nível.",
+        "D": "Errada. A banca não trabalha com nível de atenção quaternário. Prevenção quaternária é outra coisa: proteger o paciente do excesso de exames e tratamentos."
+      },
+      "guardar": "Não misture: nível de atenção é onde se atende; nível de prevenção é o que se quer evitar.",
+      "tema": "São duas classificações diferentes com nomes parecidos. Níveis de atenção: primária é a porta de entrada, na unidade básica; secundária é o ambulatório de especialidades; terciária é o hospital de alta complexidade. Níveis de prevenção: primária evita que a doença apareça; secundária detecta cedo ou evita um novo evento; terciária reduz sequelas e reabilita; quaternária evita dano por excesso de intervenção. Em cardiologia, “prevenção secundária” é o nome usual do tratamento depois do infarto.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Atenção especializada ambulatorial e hospitalar (Conass)",
+          "url": "https://www.conass.org.br/biblioteca/wp-content/uploads/2023/03/06-Atencao-Especializada-Ambulatorial-e-Hospitalar.pdf",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Antiagregantes após o infarto e os níveis clássicos de prevenção (Revista Eletrônica Acervo Saúde, 2026)",
+          "url": "https://acervomais.com.br/saude/es/article/view/24380",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Prevenção quaternária na atenção primária à saúde (Cadernos de Saúde Pública, 2009)",
+          "url": "https://www.scielo.br/j/csp/a/XcDF968JkS97DqmfD8RhqhF/?lang=pt",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": "O gabarito segue o uso da cardiologia, em que evitar um segundo infarto é prevenção secundária. Pela classificação clássica de Leavell e Clark, alguns autores aproximam esse cuidado da prevenção terciária, porque a doença já está instalada. Na prova, siga o uso da cardiologia.",
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2024-054": {
+      "gabarito": "A",
+      "alternativas": {
+        "A": "A pessoa começa a eliminar ovos viáveis cerca de 5 semanas depois da infecção e pode continuar por 6 a 10 anos, às vezes por mais de 20.",
+        "B": "Errada, porque troca as formas do parasita. O caramujo é infectado pelo miracídio e, depois de 4 a 7 semanas, elimina cercárias.",
+        "C": "Errada só no número. O caramujo infectado elimina cercárias por toda a vida, mas ela dura cerca de 1 ano, não 3.",
+        "D": "Errada. Uma semana é cedo demais: o verme ainda precisa amadurecer e se acasalar antes de pôr ovos. A eliminação também dura anos, não meses.",
+        "E": "Errada. Primatas, gambás, ruminantes, roedores e lebres podem se infectar e eliminar ovos; por isso são chamados de reservatórios."
+      },
+      "guardar": "Miracídio entra no caramujo; cercária sai do caramujo e entra na pessoa.",
+      "tema": "O ciclo tem dois hospedeiros. A pessoa infectada elimina ovos nas fezes; na água, cada ovo libera um miracídio, que entra no caramujo Biomphalaria. Dentro dele, o parasita se multiplica e sai como cercária, que penetra na pele de quem entra na água. No corpo, os vermes adultos se acasalam e põem ovos, fechando o ciclo. Como a pessoa transmite por anos se não for tratada, o controle junta diagnóstico e tratamento, saneamento e atenção às coleções de água com caramujos.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Esquistossomose mansoni, Guia de Vigilância em Saúde (Ministério da Saúde)",
+          "url": "https://web.arapiraca.al.gov.br/wp-content/uploads/2025/03/EsquistossomosemansoniInformaesGuiadeVigilnciaemSadeMinistriodaSade.pdf",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2021-081": {
+      "gabarito": "B",
+      "alternativas": {
+        "A": "Errada. A opinião de especialista é a base da hierarquia, por ser a mais sujeita a vieses.",
+        "B": "Segundo a banca, a revisão sistemática reúne e avalia todos os estudos sobre a pergunta, e a meta-análise combina os resultados, o que dá a visão mais completa e precisa.",
+        "C": "Errada para esta pergunta. O ensaio clínico randomizado é o melhor estudo individual para avaliar tratamentos, mas a banca coloca acima dele a síntese de vários estudos.",
+        "D": "Errada. A coorte é observacional. Sem sorteio, os grupos podem ser diferentes desde o início, o que aumenta o risco de viés.",
+        "E": "Errada segundo a banca. É verdade que o melhor desenho muda conforme a pergunta (tratamento, prognóstico, diagnóstico), mas o enunciado pede a hierarquia da pirâmide."
+      },
+      "guardar": "Nas provas, revisão sistemática com meta-análise costuma ocupar o topo; o ensaio randomizado é o melhor estudo individual de tratamento.",
+      "tema": "A pirâmide clássica sobe da opinião de especialista para relatos de caso, caso-controle, coorte, ensaio clínico randomizado e, no topo, revisão sistemática. A ideia central é o risco de viés, que diminui conforme se sobe. Mas o desenho não garante qualidade: um ensaio mal feito pode valer menos que uma boa coorte, e uma revisão de estudos ruins continua sendo fraca. Por isso, sistemas como o GRADE avaliam também a condução dos estudos, a coerência e a precisão dos resultados.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Nova pirâmide das evidências (Murad e colaboradores, 2016, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975798/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": "O artigo que propôs a “nova pirâmide” (Murad, 2016) faz duas mudanças: as linhas entre os desenhos ficam onduladas, porque a qualidade varia, e a revisão sistemática sai do topo e vira uma lente para enxergar os outros estudos. Lido ao pé da letra, ele não sustenta bem o gabarito, que combina mais com a pirâmide clássica. Na prova, a resposta oficial é a letra B.",
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2025-062": {
+      "gabarito": "D",
+      "alternativas": {
+        "A": "Errada. É o contrário: a RDC 406/2020 inclui, além das reações adversas, o abuso, o uso fora da bula, os erros de medicação, a falta de efeito e os eventos causados por desvio de qualidade.",
+        "B": "Errada. As vacinas também entram na farmacovigilância. A própria RDC cita vacinas entre os casos que a empresa deve notificar, e o VigiMed recebe esses eventos.",
+        "C": "Errada por causa da palavra “apenas”. O VigiMed recebe suspeitas de eventos adversos de medicamentos e também de vacinas.",
+        "D": "A notificação espontânea é barata, cobre toda a população e pode dar os primeiros sinais de um problema novo. Por isso é a base dos sistemas de farmacovigilância."
+      },
+      "guardar": "Notificação espontânea: barata, ampla e boa para dar o alerta, mas sofre com a subnotificação.",
+      "tema": "Os estudos antes do registro incluem poucas pessoas e por pouco tempo, então reações raras só aparecem depois que o remédio chega ao mercado. A farmacovigilância acompanha essa fase. Para notificar, basta a suspeita: não é preciso provar que o remédio causou o problema. A maior limitação é a subnotificação e os dados incompletos; por isso, a notificação levanta sinais, mas não mede a frequência real de uma reação. Profissionais de saúde e cidadãos podem notificar pelo VigiMed.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "RDC nº 406/2020 da Anvisa, texto com alterações (LegisWeb)",
+          "url": "https://www.legisweb.com.br/legislacao/?id=399132",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "VigiMed: perguntas e respostas (Anvisa)",
+          "url": "https://www.gov.br/anvisa/pt-br/assuntos/fiscalizacao-e-monitoramento/notificacoes/vigimed/arquivos/vigimed-perguntas-e-respostas.pdf/@@display-file/file",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Qualidade das notificações espontâneas de reações adversas (2022, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8998112/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2025-065": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Errada. A afirmativa I está certa, mas a II não: a participação privada é complementar e formalizada por contrato ou convênio, com pagamento. A lei não exige que seja voluntária.",
+        "B": "Errada. I e IV estão certas, mas a inclusão da II derruba a alternativa.",
+        "C": "A I descreve a universalidade, e a IV, a integralidade: cuidar da pessoa por inteiro, da prevenção ao tratamento, em todos os níveis.",
+        "D": "Errada. A IV está certa, mas a III descreve igualdade simples. Equidade é o contrário de tratar todos do mesmo jeito: é dar mais a quem precisa de mais."
+      },
+      "guardar": "Universalidade é para todos; integralidade é o cuidado por inteiro; equidade é dar mais a quem precisa mais.",
+      "tema": "Os princípios doutrinários do SUS são universalidade, integralidade e equidade. Os organizativos incluem descentralização, regionalização, hierarquização e participação da comunidade. A Lei 8.080/1990 fala em “igualdade da assistência à saúde, sem preconceitos ou privilégios de qualquer espécie”; a equidade completa essa ideia ao reconhecer que as necessidades são diferentes. A iniciativa privada pode participar quando a rede pública não basta, de forma complementar e seguindo as regras do SUS.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Lei nº 8.080/1990, texto atualizado (Câmara dos Deputados)",
+          "url": "https://www2.camara.leg.br/legin/fed/lei/1990/lei-8080-19-setembro-1990-365093-normaatualizada-pl.html",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Sistema Único de Saúde: estrutura e princípios (Ministério da Saúde)",
+          "url": "https://www.gov.br/saude/pt-br/sus",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENAMED-2025-016": {
+      "gabarito": "B",
+      "alternativas": {
+        "A": "Errada. As curvas da OMS foram feitas com crianças sem a síndrome. Usadas sozinhas, podem fazer um crescimento esperado para a criança com Down parecer um problema.",
+        "B": "A criança com Down tem um padrão próprio, com peso e comprimento menores desde o nascimento. Por isso, as curvas específicas são usadas desde o começo.",
+        "C": "Errada. Não existe um fator de correção para adaptar a curva da OMS à síndrome de Down. O que existe são curvas próprias.",
+        "D": "Errada. Não se espera até os dois anos: há curvas específicas também para a faixa de zero a dois anos."
+      },
+      "guardar": "Síndrome de Down: curva de crescimento específica desde o nascimento.",
+      "tema": "Crianças com síndrome de Down costumam nascer menores, crescer mais devagar e ter estatura final mais baixa. A Sociedade Brasileira de Pediatria recomenda acompanhar peso, comprimento, IMC e perímetro cefálico em curvas próprias, como as publicadas pelo CDC em 2015; há também curvas brasileiras. Se a criança sai do seu canal na curva específica, não atribua à síndrome: investigue cardiopatia, hipotireoidismo, doença celíaca e dificuldade para se alimentar, que são mais comuns nesse grupo.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Diretrizes de atenção à saúde de pessoas com síndrome de Down (Sociedade Brasileira de Pediatria)",
+          "url": "https://www.sbp.com.br/fileadmin/user_upload/22400b-Diretrizes_de_atencao_a_saude_de_pessoas_com_Down.pdf",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2024-043": {
+      "gabarito": "E",
+      "alternativas": {
+        "A": "Errada. A escarlatina dá dor de garganta intensa, pele áspera como lixa e língua em framboesa, e o exantema aparece ainda com febre. Também é rara nessa idade.",
+        "B": "Errada. No sarampo, a febre continua quando o exantema aparece. Ele começa no rosto e atrás das orelhas, junto de tosse, coriza e conjuntivite, e pode haver manchas de Koplik.",
+        "C": "Errada. A varicela forma vesículas e crostas, com lesões em fases diferentes ao mesmo tempo, e não um exantema só maculopapular.",
+        "D": "Errada. Na rubéola, a febre costuma ser baixa, o exantema começa no rosto e há gânglios aumentados atrás da orelha e na nuca.",
+        "E": "Lactente com febre alta por 3 dias que some e, logo depois, exantema que começa no tronco: é a sequência típica do exantema súbito (roséola), causado principalmente pelo herpesvírus humano 6."
+      },
+      "guardar": "Febre alta que acaba e aí aparece o exantema no tronco: exantema súbito.",
+      "tema": "Para diferenciar as doenças exantemáticas, pergunte três coisas: a febre já tinha passado quando o exantema surgiu? Onde ele começou? Que tipo de lesão é? No exantema súbito, a febre alta dura de 3 a 5 dias e some antes do exantema, que é passageiro. Quase todas as crianças têm a infecção antes dos 3 anos. O tratamento é só de suporte. A complicação mais lembrada é a convulsão febril, por causa da febre alta e de subida rápida.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Doenças exantemáticas na infância, quadro de diferenciação (Conselho Regional de Medicina de Alagoas)",
+          "url": "https://cremal.org.br/wp-content/uploads/2025/02/aula-Doencas-Exantematicas-na-Infancia-2.pdf",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Relato e revisão sobre roséola infantil (2024, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10874238/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Sarampo (Ministério da Saúde)",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2024-044": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Errada. Adiar seria perder a oportunidade por uma falsa contraindicação: corticoide nasal tem ação local e não impede a vacina.",
+        "B": "Errada. Não é preciso suspender o remédio, nem antes nem depois da vacina.",
+        "C": "O corticoide nasal não causa imunossupressão importante, e a vacina HPV é inativada. Vacina-se normalmente, com as orientações de rotina.",
+        "D": "Errada. Não existe dose dobrada para compensar o uso de corticoide.",
+        "E": "Errada. O corticoide nasal não torna as reações à vacina mais intensas. As orientações são as mesmas dadas a qualquer criança."
+      },
+      "guardar": "Corticoide nasal, inalatório ou tópico não contraindica vacina.",
+      "tema": "O que preocupa é o corticoide em dose que deprime a imunidade: na criança, 2 mg/kg por dia ou mais de prednisona, ou equivalente, por 14 dias ou mais. Mesmo aí, a maior restrição é às vacinas vivas, como tríplice viral, varicela e febre amarela. A vacina HPV contém apenas proteínas do vírus, sem vírus vivo. Outras falsas contraindicações comuns são resfriado leve, uso de antibiótico e recuperação de doença aguda.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Manual de Normas e Procedimentos para Vacinação (Ministério da Saúde, 2024)",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2024/manual-de-normas-e-procedimentos-para-vacinacao.pdf",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Atualização das indicações da vacina HPV (Prefeitura de São Paulo, 2026)",
+          "url": "https://prefeitura.sp.gov.br/documents/d/saude/atualizacao-das-indicacoes_hpv_02-10-2026-pdf",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": {
+        "na_prova": "O esquema anterior do HPV para 9 a 14 anos era de duas doses. A resposta da questão não depende disso.",
+        "hoje": "Desde a Nota Técnica nº 41/2024, a rotina para quem tem de 9 a 14 anos e imunidade normal é dose única. Imunossuprimidos e vítimas de violência sexual seguem outros esquemas."
+      },
+      "conferencia": null
+    },
+    "PSU-MG-2025-031": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Errada. A dermatomiosite juvenil é mais comum em meninas e começa, em média, entre 6 e 8 anos. A ligação com câncer é marcante na forma do adulto, não na da criança.",
+        "B": "Errada. A maioria não é descoberta por complicações da cirrose. Na criança, o quadro costuma ser icterícia, cansaço ou alteração dos exames do fígado; num registro europeu, 27% já tinham cirrose ao diagnóstico.",
+        "C": "A tireoidite de Hashimoto é a principal causa de hipotireoidismo adquirido na infância. A falta de hormônio faz a criança crescer menos, atrasa a idade óssea e pode atrasar a puberdade.",
+        "D": "Errada. É o contrário: o lúpus que começa na infância costuma ser mais grave, com mais acometimento dos rins e do sistema nervoso."
+      },
+      "guardar": "Criança que parou de crescer: peça TSH e T4 livre, porque pode ser Hashimoto.",
+      "tema": "Doença autoimune na criança nem sempre repete o padrão do adulto. O lúpus tende a ser mais agressivo, e a dermatomiosite traz fraqueza proximal e lesões de pele típicas, sem a busca de rotina por tumor. No hipotireoidismo, o sinal que chama atenção é a queda na velocidade de crescimento, muitas vezes com ganho de peso e idade óssea atrasada. Por isso, olhar a curva de crescimento em toda consulta ajuda a descobrir a doença antes dos sintomas clássicos.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Hipotireoidismo adquirido na infância (Frontiers in Endocrinology, 2025, em inglês)",
+          "url": "https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2025.1744280/full",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Dermatomiosite juvenil: revisão da literatura (2026, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13779680/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Lúpus de início na infância (2026, em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13613087/",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Doença hepática autoimune pediátrica, registro europeu (2026, resumo em inglês)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13315192/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2025-035": {
+      "gabarito": "D",
+      "alternativas": {
+        "A": "Errada. Alguns probióticos podem encurtar um pouco a diarreia, mas são só um complemento. Manter a mesma quantidade de lactose não resolve a causa provável dos sintomas.",
+        "B": "Errada. Sem sangue nas fezes, não se dá azitromicina de rotina. Atenção, porém: criança desnutrida pode ter infecção fora do intestino, e aí o antibiótico é escolhido para essa infecção, não para a diarreia.",
+        "C": "Errada neste momento. O hidrolisado serve para alergia à proteína do leite, que se considera quando a diarreia persiste mesmo sem lactose. Fezes explosivas e assadura apontam primeiro para a lactose.",
+        "D": "A infecção lesa a superfície do intestino e reduz a lactase por um tempo. A lactose que sobra fermenta e causa distensão, fezes explosivas e ácidas e assadura."
+      },
+      "guardar": "Diarreia com fezes explosivas, distensão e assadura perianal: pense em intolerância temporária à lactose.",
+      "tema": "A primeira medida nesta criança é hidratar: olhos fundos, sede, pouca urina e perfusão de 4 segundos mostram desidratação, e a perfusão lenta alerta para gravidade. O peso de 6 kg aos 12 meses também é muito baixo e sugere desnutrição, que piora a lesão do intestino. Na diarreia aguda comum, tratada em casa, não se retira a lactose de rotina. A retirada ajuda em crianças internadas, na diarreia persistente ou quando os sinais de intolerância são claros. É temporária, e a alimentação não deve ser suspensa.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Diarreia aguda: diagnóstico e tratamento (Sociedade Brasileira de Pediatria, 2017)",
+          "url": "https://www.sbp.com.br/fileadmin/user_upload/2017/03/Guia-Pratico-Diarreia-Aguda.pdf",
+          "lida_em": "2026-12-28"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Intolerância à lactose (Sociedade Brasileira de Pediatria)",
+          "url": "https://www.sbp.com.br/pediatria-para-familias/doencas/intolerancia-a-lactose/",
+          "lida_em": "2026-12-28"
+        }
+      ],
+      "divergencia": "Com 7 dias, a diarreia ainda é aguda, e a Sociedade Brasileira de Pediatria não recomenda retirar a lactose de rotina em quem se trata em casa. O gabarito se apoia nos sinais claros de intolerância e na gravidade do caso (desidratação e peso muito baixo), que pede tratamento no serviço de saúde. Na vida real, hidratar vem antes de mexer na dieta.",
+      "mudanca": null,
+      "conferencia": null
+    }
+  }
 }
