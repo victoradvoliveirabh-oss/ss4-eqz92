@@ -1,5 +1,9 @@
 // Testes dos módulos puros: node app/scripts/test.mjs
 import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import * as N from '../js/nucleo.js';
 import * as S from '../js/storage.js';
 import { validarQuestao, montarReferencia } from './validar-questao.mjs';
@@ -366,7 +370,7 @@ console.log('Sessão de estudo');
   const pagina = () => {
     const ouvintes = {};
     const no = {
-      innerHTML: '', textContent: '', dataset: {}, style: {}, contains: () => true, focus() {}, remove() {}, append() {}, scrollIntoView() {},
+      innerHTML: '', textContent: '', dataset: {}, style: {}, contains: () => true, focus() {}, remove() {}, append() {}, setAttribute() {}, scrollIntoView() {},
       addEventListener: (t, f) => { ouvintes[t] = f; }, removeEventListener: (t) => { delete ouvintes[t]; },
       querySelector: () => pagina(), querySelectorAll: () => [],
       clicar: (dataset) => ouvintes.click({ target: { closest: () => ({ dataset }) } }),
@@ -374,17 +378,19 @@ console.log('Sessão de estudo');
     return no;
   };
   let aberto = null;
+  const aoNavegar = {};
   const antes = { document: globalThis.document, location: globalThis.location, window: globalThis.window };
   Object.assign(globalThis, {
     document: { ...pagina(), querySelector: () => null, createElement: () => pagina(), body: { append: (n) => { aberto = n; } } },
-    location: { hash: '#/resolver' }, window: { dispatchEvent() {} },
+    location: { hash: '#/resolver' }, window: { dispatchEvent() {}, addEventListener: (t, f) => { aoNavegar[t] = f; }, removeEventListener: (t) => { delete aoNavegar[t]; } },
   });
   globalThis.Element = globalThis.Element || class { };
   globalThis.HashChangeEvent = globalThis.HashChangeEvent || class { };
   const lista = [q('S1'), q('S2')];
   ui.estado.questoes = lista;
   ui.estado.porId = new Map(lista.map((x) => [x.id, x]));
-  ui.estado.explicacoes = {};
+  ui.estado.explicacoes = { S1: E };
+  const comExplicacao = /alt-explica|Para guardar/;
   const abrir = async (idsSessao, op) => {
     await ui.iniciarSessao(idsSessao, op);
     const tela = pagina();
@@ -441,6 +447,87 @@ console.log('Sessão de estudo');
     await ui.sincronizarProgresso();
     assert.equal(ui.estado.prefs.sessao, null);
   });
+
+  await teste('na prova nada aparece antes de finalizar; no estudo, só depois de responder', async () => {
+    const prova = await abrir(['S1', 'S2'], { titulo: 'Prova', modo: 'prova' });
+    assert.doesNotMatch(prova.innerHTML, /alt-explica|Para guardar|gabarito-caixa/);
+    marcar('b');
+    assert.doesNotMatch(prova.innerHTML, /alt-explica|Para guardar|gabarito-caixa/);
+    estudo.sair();
+    const volta = pagina();
+    await ui.sincronizarProgresso();
+    await estudo.renderizar(volta);
+    assert.equal(ui.estado.prefs.sessao.respostas.S1, 'B', 'a marcação sobrevive a sair e voltar');
+    assert.doesNotMatch(volta.innerHTML, /alt-explica|Para guardar|gabarito-caixa/);
+    estudo.sair();
+    const treino = await abrir(['S1'], { titulo: 'Treino', treino: true });
+    assert.doesNotMatch(treino.innerHTML, comExplicacao);
+    marcar('b');
+    await treino.clicar({ e: 'responder' });
+    assert.match(treino.innerHTML, /alt-explica/);
+    assert.match(treino.innerHTML, /Para guardar/);
+    estudo.sair();
+  });
+
+  await teste('sessão de revisão deixa tentar de novo antes de mostrar a resposta', async () => {
+    await S.salvarResposta('S1', { marcada: 'B', correta: false, data: Date.now() - 86400000 });
+    await new Promise((f) => setTimeout(f, 5)); // as respostas dos testes acima ficam antes desta sessão
+    const t = await abrir(['S1', 'S2'], { titulo: 'Revisão de hoje', treino: true });
+    assert.doesNotMatch(t.innerHTML, /gabarito-caixa|alt-explica/);
+    marcar('a');
+    await t.clicar({ e: 'responder' });
+    assert.match(t.innerHTML, /Você acertou/);
+    await t.clicar({ e: 'seguinte' });
+    await t.clicar({ e: 'anterior' });
+    assert.match(t.innerHTML, /gabarito-caixa/, 'respondida nesta sessão continua aberta');
+    estudo.sair();
+  });
+
+  await teste('voltar com o aviso de finalizar aberto fecha o aviso e guarda a prova', async () => {
+    const t = await abrir(['S2'], { titulo: 'Prova', modo: 'prova' });
+    marcar('b');
+    const fim = t.clicar({ e: 'encerrar' });
+    estudo.sair();
+    aoNavegar.hashchange();
+    await fim;
+    await ui.sincronizarProgresso();
+    assert.equal(ui.estado.prefs.sessao.respostas.S2, 'B');
+  });
+
+  await teste('atalhos do navegador e Enter num link não respondem a questão', async () => {
+    const t = await abrir(['S2'], { titulo: 'Prova', modo: 'prova' });
+    let impedido = false;
+    const apertar = (o) => tecla({ target: null, preventDefault() { impedido = true; }, ...o });
+    apertar({ key: 'c', ctrlKey: true });
+    apertar({ key: 'c', metaKey: true });
+    const link = new globalThis.Element();
+    link.matches = () => false;
+    link.closest = (s) => (s.includes('summary') ? link : null);
+    apertar({ key: 'Enter', target: link });
+    assert.equal(impedido, false);
+    assert.deepEqual(ui.estado.prefs.sessao.respostas, {});
+    estudo.sair();
+    void t;
+  });
+
+  await teste('arquivo de explicações que falha ou não responde não segura o site', async () => {
+    const fetchAntes = globalThis.fetch;
+    const avisoAntes = console.warn;
+    console.warn = () => {};
+    const servir = (explicacoes) => { globalThis.fetch = async (url) => (url.includes('explicacoes') ? explicacoes() : { ok: true, json: async () => (url.includes('meta') ? {} : [q('S1')]) }); };
+    try {
+      for (const ruim of [() => new Promise(() => {}), () => { throw new Error('rede'); }, () => ({ ok: false, status: 404 }), () => ({ ok: true, json: () => new Promise(() => {}) })]) {
+        servir(ruim);
+        const r = await Promise.race([ui.carregarDados({ limiteMs: 20 }).then(() => 'abriu'), new Promise((f) => setTimeout(f, 1000, 'preso'))]);
+        assert.equal(r, 'abriu');
+        assert.deepEqual(ui.estado.explicacoes, {});
+        assert.equal(ui.estado.questoes.length, 1);
+      }
+      servir(() => ({ ok: true, json: async () => ({ itens: { S1: E } }) }));
+      await ui.carregarDados({ limiteMs: 20 });
+      assert.deepEqual(ui.explicacaoDe('S1'), E);
+    } finally { globalThis.fetch = fetchAntes; console.warn = avisoAntes; }
+  });
   Object.assign(globalThis, antes);
 }
 
@@ -448,6 +535,36 @@ console.log('Publicação');
 await teste('publicação leva só os arquivos do site', () => {
   assert.deepEqual(CAMINHOS_DO_SITE, ['.gitignore', '.nojekyll', 'artifact.html', 'css', 'data', 'img', 'index.html', 'js', 'package.json', 'provas', 'robots.txt', 'scripts']);
   assert.ok(!CAMINHOS_DO_SITE.includes('pesquisa'));
+});
+await teste('publicar só sai do main e não leva arquivo de fora da lista', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'publicar-'));
+  const app = path.join(base, 'app');
+  const git = (...a) => execFileSync('git', a, { cwd: app, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  const publicar = () => spawnSync(process.execPath, ['scripts/publicar.mjs', 'teste'], { cwd: app, encoding: 'utf8' });
+  try {
+    fs.mkdirSync(path.join(app, 'scripts'), { recursive: true });
+    fs.copyFileSync(new URL('./publicar.mjs', import.meta.url), path.join(app, 'scripts', 'publicar.mjs'));
+    for (const s of ['test', 'verificar-explicacoes', 'carimbar-versao', 'build-artifact']) fs.writeFileSync(path.join(app, 'scripts', `${s}.mjs`), '');
+    fs.writeFileSync(path.join(app, 'index.html'), 'um');
+    execFileSync('git', ['init', '-q', '--bare', path.join(base, 'remoto.git')]);
+    git('init', '-q', '-b', 'main');
+    git('config', 'user.name', 'Teste'); git('config', 'user.email', 'teste@example.com'); git('config', 'core.autocrlf', 'false');
+    git('add', '-A'); git('commit', '-q', '-m', 'inicio');
+    git('remote', 'add', 'origin', path.join(base, 'remoto.git'));
+    git('push', '-q', '-u', 'origin', 'main');
+    fs.writeFileSync(path.join(app, 'index.html'), 'dois');
+    fs.mkdirSync(path.join(app, 'pesquisa'));
+    fs.writeFileSync(path.join(app, 'pesquisa', 'nota.md'), 'particular');
+    git('add', 'pesquisa');
+    git('switch', '-q', '-c', 'outro');
+    assert.equal(publicar().status, 1);
+    assert.equal(git('rev-list', '--count', 'HEAD'), '1');
+    git('switch', '-q', 'main');
+    const r = publicar();
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(git('show', 'origin/main:index.html'), 'dois');
+    assert.doesNotMatch(git('ls-tree', '-r', '--name-only', 'origin/main'), /pesquisa/);
+  } finally { fs.rmSync(base, { recursive: true, force: true }); }
 });
 
 console.log(`\n${ok} ok, ${falhas} falha(s)`);

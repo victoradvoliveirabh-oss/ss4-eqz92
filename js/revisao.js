@@ -73,11 +73,11 @@ function onClique(e) {
   const idsValidos = new Set(ui.estado.porId.keys());
   const l = listasRevisao(ui.estado.progresso, Date.now(), idsValidos);
   const acao = b.dataset.r;
-  if (acao === 'devidas') ui.iniciarSessao(l.devidas.map((d) => d.id), { titulo: 'Revisão de hoje' });
-  else if (acao === 'erradas-ultima') ui.iniciarSessao(l.erradasUltima, { titulo: 'Erradas na última tentativa' });
-  else if (acao === 'ja-erradas') ui.iniciarSessao(l.jaErradas, { titulo: 'Tudo que já errei' });
+  if (acao === 'devidas') ui.iniciarSessao(l.devidas.map((d) => d.id), { titulo: 'Revisão de hoje', treino: true });
+  else if (acao === 'erradas-ultima') ui.iniciarSessao(l.erradasUltima, { titulo: 'Erradas na última tentativa', treino: true });
+  else if (acao === 'ja-erradas') ui.iniciarSessao(l.jaErradas, { titulo: 'Tudo que já errei', treino: true });
   else if (acao === 'abrir') {
     const ids = l.devidas.map((d) => d.id);
-    ui.iniciarSessao(ids, { titulo: 'Revisão de hoje', indice: ids.indexOf(b.dataset.id) });
+    ui.iniciarSessao(ids, { titulo: 'Revisão de hoje', treino: true, indice: ids.indexOf(b.dataset.id) });
   }
 }

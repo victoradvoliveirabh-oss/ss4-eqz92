@@ -80,6 +80,7 @@ function iniciarCronometro() {
 
 // ---------------- Desenho ----------------
 function desenhar() {
+  if (!el) return; // a pessoa já saiu desta tela
   if (desligarAlts) { desligarAlts(); desligarAlts = null; }
   if (resultadoProva) return desenharResultado();
   const q = questaoAtual();
@@ -92,7 +93,7 @@ function desenhar() {
   if (ehProva) {
     marcada = sessao.respostas[q.id] || null;
     revelado = false;
-  } else if (!refazendo && marcada === null && ultima) {
+  } else if (!refazendo && marcada === null && ultima && !(sessao.treino && ultima.d < sessao.criadaEm)) {
     marcada = ultima.m;
     revelado = true;
   }
@@ -423,6 +424,8 @@ function teclado(e) {
   if (document.querySelector('.modal-fundo')) return; // há um modal aberto
   const q = questaoAtual();
   if (!q) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Enter' && alvo instanceof Element && alvo.closest('a, summary')) return;
   const letra = e.key.toUpperCase();
   if (/^[A-E]$/.test(letra) && q.alternativas.some((a) => a.letra === letra)) {
     e.preventDefault(); selecionar(letra); return;

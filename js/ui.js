@@ -56,7 +56,7 @@ export const partesChave = (k) => String(k).split(SEP);
 
 // ---------------- Carregamento dos dados ----------------
 
-export async function carregarDados() {
+export async function carregarDados({ limiteMs = 5000 } = {}) {
   // O meta é sempre revalidado; as questões vêm com a data do build na URL.
   // Sem isso, o navegador (e o CDN do GitHub Pages) continuaria servindo o banco antigo
   // depois de uma publicação.
@@ -68,20 +68,25 @@ export async function carregarDados() {
   estado.questoes = prepararQuestoes(questoes);
   estado.porId = new Map(questoes.map((q) => [q.id, q]));
   estado.meta = meta;
-  estado.explicacoes = await carregarExplicacoes(estado.porId);
+  estado.explicacoes = await carregarExplicacoes(estado.porId, limiteMs);
   await sincronizarProgresso();
 }
 
-/** Explicações são um extra: se o arquivo faltar ou vier quebrado, o banco abre sem elas. */
-async function carregarExplicacoes(porId) {
-  try {
+/** Explicações são um extra: se o arquivo faltar, vier quebrado ou demorar demais, o banco abre sem elas. */
+async function carregarExplicacoes(porId, limiteMs) {
+  let relogio;
+  const limite = new Promise((_, falhar) => { relogio = setTimeout(() => falhar(new Error('demorou demais')), limiteMs); });
+  const baixar = async () => {
     const r = await fetch('data/explicacoes.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return itensValidos(await r.json(), porId);
+    return r.json();
+  };
+  try {
+    return itensValidos(await Promise.race([baixar(), limite]), porId);
   } catch (e) {
     console.warn('Sem explicações:', e);
     return {};
-  }
+  } finally { clearTimeout(relogio); }
 }
 
 /** Descarta explicação de questão que não existe ou escrita para outro gabarito. */
@@ -126,7 +131,7 @@ export function toast(msg, tipo = 'info', ms = 2600) {
 
 // ---------------- Modal ----------------
 /** Abre um modal. botoes: [{rotulo, valor, classe}]. Resolve com o valor do botão (ou null ao fechar). */
-export function modal({ titulo, corpo = '', botoes = [{ rotulo: 'OK', valor: true, classe: 'btn-primario' }], classe = '', aoAbrir }) {
+export function modal({ titulo, corpo = '', botoes = [{ rotulo: 'OK', valor: true, classe: 'btn-primario' }], classe = '', aoAbrir, fecharAoNavegar = false }) {
   return new Promise((resolve) => {
     const fundo = document.createElement('div');
     fundo.className = 'modal-fundo';
@@ -138,11 +143,14 @@ export function modal({ titulo, corpo = '', botoes = [{ rotulo: 'OK', valor: tru
     const anterior = document.activeElement;
     const fechar = (valor) => {
       document.removeEventListener('keydown', onTecla);
+      if (fecharAoNavegar) window.removeEventListener('hashchange', aoNavegar);
       fundo.remove();
       if (anterior && anterior.focus) anterior.focus();
       resolve(valor);
     };
     const onTecla = (e) => { if (e.key === 'Escape') { e.preventDefault(); fechar(null); } };
+    const aoNavegar = () => fechar(null);
+    if (fecharAoNavegar) window.addEventListener('hashchange', aoNavegar);
     fundo.addEventListener('click', (e) => {
       if (e.target === fundo) return fechar(null);
       const b = e.target.closest('[data-i]');
@@ -163,6 +171,7 @@ export async function confirmar(mensagem, { titulo = 'Confirmar', ok = 'Confirma
     titulo,
     corpo: `<p>${esc(mensagem)}</p>`,
     botoes: [{ rotulo: cancelar, valor: false }, { rotulo: ok, valor: true, classe: perigo ? 'btn-perigo' : 'btn-primario' }],
+    fecharAoNavegar: true,
   });
   return r === true;
 }
@@ -212,10 +221,11 @@ export function navegar(hash) {
  * Abre o player com uma lista de ids.
  * modo: 'estudo' (gabarito na hora) | 'prova' (sem gabarito, corrige no fim)
  */
-export async function iniciarSessao(ids, { titulo = 'Estudo', modo = 'estudo', indice = 0, cadernoId = null } = {}) {
+/** treino: true faz a questão já respondida antes abrir em branco, para tentar de novo. */
+export async function iniciarSessao(ids, { titulo = 'Estudo', modo = 'estudo', indice = 0, cadernoId = null, treino = false } = {}) {
   if (!ids || !ids.length) { toast('Nenhuma questão para resolver.', 'aviso'); return; }
   await storage.salvarPreferencias({
-    sessao: { ids, indice, titulo, modo, cadernoId, respostas: {}, criadaEm: Date.now(), tempoMs: 0 },
+    sessao: { ids, indice, titulo, modo, cadernoId, treino, respostas: {}, criadaEm: Date.now(), tempoMs: 0 },
   });
   await sincronizarProgresso();
   navegar('#/resolver');

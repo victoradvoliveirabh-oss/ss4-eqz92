@@ -501,6 +501,7 @@ async function resolverAgora(modo) {
   await ui.iniciarSessao(ids, {
     titulo: modo === 'prova' ? 'Modo prova' : 'Questões filtradas',
     modo,
+    treino: filtro.status.includes('erradas'),
   });
 }
 

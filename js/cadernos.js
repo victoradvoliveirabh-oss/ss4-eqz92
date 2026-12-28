@@ -83,7 +83,7 @@ async function onClique(e) {
   } else if (acao === 'pendentes') {
     await ui.iniciarSessao(ids.filter((id) => !st.resolvidas.has(id)), { titulo: `${c.nome} · pendentes` });
   } else if (acao === 'erradas') {
-    await ui.iniciarSessao(ids.filter((id) => st.ultima.get(id) === false), { titulo: `${c.nome} · erradas` });
+    await ui.iniciarSessao(ids.filter((id) => st.ultima.get(id) === false), { titulo: `${c.nome} · erradas`, treino: true });
   } else if (acao === 'renomear') {
     const nome = await ui.pedirTexto('Renomear caderno', { rotulo: 'Nome', valor: c.nome });
     if (nome) { await storage.atualizarCaderno(c.id, { nome }); await recarregar(); }
