@@ -16,6 +16,7 @@ let cronometro = null;
 let inicioTela = 0;
 let resultadoProva = null;
 let refazendo = false;   // usuário pediu para responder de novo uma questão já respondida
+let naTela = null;       // id da questão desenhada, para saber se é a mesma ao redesenhar
 
 export async function renderizar(raiz) {
   el = raiz;
@@ -55,6 +56,7 @@ function esquecerSessao() {
   marcada = null;
   revelado = false;
   refazendo = false;
+  naTela = null;
 }
 
 const tempoTotal = () => (sessao.tempoMs || 0) + (Date.now() - inicioTela);
@@ -102,6 +104,9 @@ function desenhar() {
   const andamento = (sessao.indice + 1) / total;
   const anotacao = ui.anotacaoDe(q.id);
   const favorita = ui.ehFavorita(q.id);
+  const temaAntes = naTela === q.id && ui.$('.explica-tema', el);
+  const temaAberto = !!temaAntes && temaAntes.open;
+  naTela = q.id;
 
   el.innerHTML = `
     <div class="player-topo">
@@ -169,6 +174,8 @@ function desenhar() {
         ${!ehProva ? resumoLateral() : ''}
       </aside>
     </div>`;
+  const tema = ui.$('.explica-tema', el);
+  if (tema && temaAberto) tema.open = true;
 
   desligarAlts = ui.ligarAlternativas(ui.$('#alts', el), {
     aoSelecionar: selecionar,

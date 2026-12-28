@@ -483,6 +483,56 @@ console.log('Sessão de estudo');
     estudo.sair();
   });
 
+  await teste('"Entenda o tema" continua aberto ao favoritar, riscar ou anotar, e fecha ao trocar de questão ou sessão', async () => {
+    const explicacoesAntes = ui.estado.explicacoes;
+    ui.estado.explicacoes = { S1: E, S2: E };
+    await S.salvarResposta('S1', { marcada: 'B', correta: false });
+    await S.salvarResposta('S2', { marcada: 'B', correta: false });
+    // Como no navegador: cada innerHTML novo cria outro <details>, fechado se o HTML não disser "open".
+    const t = pagina();
+    const alts = pagina();
+    let html = '', tema = null, desenhos = 0;
+    Object.defineProperty(t, 'innerHTML', { get: () => html, set: (v) => {
+      html = v; desenhos++;
+      const d = v.match(/<details class="explica-tema"([^>]*)>/);
+      tema = d && { open: /\bopen\b/.test(d[1]) };
+    } });
+    t.querySelector = (s) => (s === '.explica-tema' ? tema : s === '#alts' ? alts : pagina());
+    const sessaoNova = async () => { await ui.iniciarSessao(['S1', 'S2'], { titulo: 'Tema' }); await estudo.renderizar(t); };
+    const redesenha = async (acao) => {
+      const n = desenhos;
+      await acao();
+      await new Promise((f) => setTimeout(f, 5));
+      assert.equal(desenhos, n + 1);
+    };
+    const acoes = {
+      favoritar: () => t.clicar({ e: 'favorito' }),
+      riscar: () => alts.clicar({ acao: 'riscar', letra: 'C' }),
+      anotar: async () => { const fim = t.clicar({ e: 'anotar' }); await aberto.clicar({ i: 1 }); await fim; },
+    };
+    try {
+      await sessaoNova();
+      assert.equal(tema.open, false, 'começa fechado');
+      for (const [nome, acao] of Object.entries(acoes)) {
+        tema.open = true;
+        await redesenha(acao);
+        assert.equal(tema.open, true, `${nome}: aberto continua aberto`);
+        tema.open = false;
+        await redesenha(acao);
+        assert.equal(tema.open, false, `${nome}: fechado continua fechado`);
+      }
+      tema.open = true;
+      await t.clicar({ e: 'seguinte' });
+      assert.equal(tema.open, false, 'outra questão abre fechado');
+      await t.clicar({ e: 'anterior' });
+      assert.equal(tema.open, false, 'voltar à questão abre fechado');
+      tema.open = true;
+      estudo.sair();
+      await sessaoNova();
+      assert.equal(tema.open, false, 'outra sessão abre fechado');
+    } finally { estudo.sair(); ui.estado.explicacoes = explicacoesAntes; }
+  });
+
   await teste('voltar com o aviso de finalizar aberto fecha o aviso e guarda a prova', async () => {
     const t = await abrir(['S2'], { titulo: 'Prova', modo: 'prova' });
     marcar('b');
