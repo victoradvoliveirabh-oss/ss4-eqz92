@@ -226,6 +226,37 @@ await teste('funciona em memória se localStorage falhar', async () => {
   assert.equal((await S.carregarProgresso()).respostas.Q1.t.length, 1);
   assert.equal(S.statusArmazenamento().persistente, false);
 });
+/** Grava um progresso como o do navegador, com a sessão dada, e recarrega. */
+async function recarregarCom(sessao, simulados = [{ id: 's1', titulo: 'Prova', ids: ['Q1'], respostas: { Q1: 'A' }, iniciadoEm: 1000, finalizadoEm: 2000 }]) {
+  const antes = {
+    ...S.progressoVazio(), atualizadoEm: 3000, simulados,
+    respostas: { Q1: { t: [{ d: 2000, m: 'A', c: true, modo: 'simulado' }] } },
+    favoritos: { Q1: 5 }, anotacoes: { Q1: { texto: 'nota', d: 5 } }, riscadas: { Q1: ['B'] },
+    cadernos: [{ id: 'c1', nome: 'Cardio', ids: ['Q1'], indice: 0 }],
+    preferencias: { tema: 'escuro', sessao },
+  };
+  mockStorage().set('samanta-banco-questoes:progresso:v1', JSON.stringify(antes));
+  return { antes: JSON.parse(JSON.stringify(antes)), depois: await S.carregarProgresso() };
+}
+const sessaoDe = (o) => ({ ids: ['Q1'], indice: 0, titulo: 'Prova', modo: 'prova', respostas: { Q1: 'A' }, criadaEm: 1000, tempoMs: 9, ...o });
+await teste('sessão de prova já finalizada some ao carregar, e só ela', async () => {
+  const { antes, depois } = await recarregarCom(sessaoDe());
+  assert.equal(depois.preferencias.sessao, null);
+  antes.preferencias.sessao = null;
+  assert.deepEqual(depois, antes, 'o resto do progresso fica igual');
+});
+await teste('prova em andamento e sessão de estudo permanecem ao carregar', async () => {
+  for (const sessao of [sessaoDe({ criadaEm: 1500 }), sessaoDe({ modo: 'estudo' }), null]) {
+    const { antes, depois } = await recarregarCom(sessao);
+    assert.deepEqual(depois, antes);
+  }
+});
+await teste('sessão sem data ou histórico estragado não derruba o carregamento nem apaga nada', async () => {
+  for (const [sessao, simulados] of [[sessaoDe({ criadaEm: undefined }), [{ id: 'velho' }]], [sessaoDe(), [null, 'x']], ['x', []]]) {
+    const { antes, depois } = await recarregarCom(sessao, simulados);
+    assert.deepEqual(depois, antes);
+  }
+});
 
 console.log('Árvore de assuntos');
 const META = {

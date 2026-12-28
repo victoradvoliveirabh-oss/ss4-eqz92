@@ -76,6 +76,11 @@ function sanear(bruto) {
     const r = base.respostas[id];
     if (!ehObj(r) || !Array.isArray(r.t)) delete base.respostas[id];
   }
+  // Uma versão antiga regravava a sessão da prova depois de finalizada; finalizar de novo duplicaria as tentativas.
+  const { sessao } = base.preferencias;
+  if (sessao?.modo === 'prova' && sessao.criadaEm && base.simulados.some((x) => x?.iniciadoEm === sessao.criadaEm)) {
+    base.preferencias = { ...base.preferencias, sessao: null };
+  }
   return base;
 }
 
