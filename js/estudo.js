@@ -125,6 +125,7 @@ function desenhar() {
           ${avisoRevisaoHTML(q)}
           <div class="enunciado">${ui.enunciadoHTML(q.enunciado)}</div>
           ${ui.imagensHTML(q)}
+          ${revelado ? caixaGabarito(q, ultima, tentativas) : ''}
           <div id="alts">${ui.alternativasHTML(q, {
             selecionada: marcada, riscadas: ui.riscadasDe(q.id), revelar: revelado,
             explicacao: ui.explicacaoDe(q.id),
@@ -142,7 +143,7 @@ function desenhar() {
                    <span class="dica-teclado">A–E escolhe · Enter responde · toque longo risca</span>`}
           </div>
 
-          ${revelado ? caixaGabarito(q, ultima, tentativas) + explicacaoGeralHTML(ui.explicacaoDe(q.id)) : ''}
+          ${revelado ? explicacaoGeralHTML(ui.explicacaoDe(q.id)) : ''}
 
           <div class="ferramentas">
             <button type="button" class="btn btn-p" data-e="favorito">${favorita ? '★ Favorita' : '☆ Favoritar'}</button>
@@ -303,6 +304,9 @@ async function responder() {
   refazendo = false;
   revelado = true;
   desenhar();
+  // O resultado fica acima das alternativas: se estiver fora da tela, traz para a vista.
+  const caixa = ui.$('.gabarito-caixa', el);
+  if (caixa) caixa.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   if (correta === true) ui.toast('Acertou!', 'ok', 1400);
 }
 

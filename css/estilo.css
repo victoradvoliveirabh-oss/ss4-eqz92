@@ -497,6 +497,7 @@ body.escuro .arvore mark { background: #5a4a12; color: #ffe9a8; }
 .alt { flex-wrap: wrap; }
 .alt-corpo { min-width: 0; }
 .alt-explica { flex: 0 0 100%; padding: 10px 14px 12px; border-top: 1px solid var(--linha); background: var(--papel); color: var(--tinta-2); font-size: .92rem; line-height: 1.55; overflow-wrap: anywhere; }
+.alt-sua { flex: 0 0 100%; padding: 0 14px 9px 53px; color: var(--tinta); font-size: .85rem; font-weight: 700; }
 .alt-explica-certa { color: var(--marca-forte); margin-right: 4px; }
 .explicacao { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; font-size: .94rem; line-height: 1.6; }
 .explicacao p { margin: 4px 0 0; }
@@ -515,6 +516,8 @@ body.escuro .arvore mark { background: #5a4a12; color: #ffe9a8; }
 .dica-teclado { font-size: .76rem; color: var(--tinta-3); margin-left: auto; }
 
 .gabarito-caixa { margin-top: 18px; border-radius: var(--r-m); border: 1.5px solid var(--linha); padding: 14px 16px; background: var(--papel-2); }
+/* folga para as barras fixas do topo e de baixo quando a tela rola até o resultado */
+.gabarito-caixa { scroll-margin: 70px 0 80px; }
 .gabarito-caixa.certa  { border-color: var(--marca-borda); background: var(--marca-clara); }
 .gabarito-caixa.errada { border-color: #f0b6b0; background: var(--vermelho-claro); }
 .gabarito-caixa.anulada{ border-color: #e6c99a; background: var(--ambar-claro); }

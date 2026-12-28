@@ -308,13 +308,14 @@ export function alternativasHTML(q, { selecionada = null, riscadas = [], revelar
       if (a.letra === q.gabarito) cl.push('correta');
       else if (selecionada === a.letra) cl.push('errada');
     }
+    const sinal = cl.includes('correta') ? '✓ ' : cl.includes('errada') ? '✗ ' : '';
     return `<li class="${cl.join(' ')}" data-letra="${a.letra}">
       <button type="button" class="alt-corpo" data-acao="selecionar" ${desabilitar ? 'disabled' : ''} aria-pressed="${selecionada === a.letra}">
         <span class="alt-letra">${a.letra}</span><span class="alt-texto">${esc(a.texto)}</span>
       </button>
       <button type="button" class="alt-riscar" data-acao="riscar" ${desabilitar ? 'disabled' : ''} aria-pressed="${r.has(a.letra)}" aria-label="${r.has(a.letra) ? 'Desfazer risco da' : 'Riscar'} alternativa ${a.letra}" title="Riscar (ou toque longo na alternativa)">
         <span aria-hidden="true">${r.has(a.letra) ? '↺' : '⊘'}</span>
-      </button>${revelar ? explicacaoAlternativaHTML(explicacao, a.letra) : ''}
+      </button>${revelar && selecionada === a.letra ? `<div class="alt-sua">${sinal}Sua resposta</div>` : ''}${revelar ? explicacaoAlternativaHTML(explicacao, a.letra) : ''}
     </li>`;
   }).join('')}</ol>`;
 }

@@ -388,6 +388,23 @@ await teste('explicação só aparece com o gabarito revelado', () => {
   assert.match(ui.alternativasHTML(x, { explicacao: E, revelar: true }), /alt-explica/);
   assert.equal(ui.alternativasHTML(x, { revelar: true, explicacao: null }), ui.alternativasHTML(x, { revelar: true }));
 });
+await teste('"Sua resposta" aparece escrito só na alternativa marcada e só depois de responder', () => {
+  const x = q('X');
+  const da = (html, letra) => html.split('<li ').find((p) => p.includes(`data-letra="${letra}"`));
+  for (const explicacao of [null, E]) {
+    assert.doesNotMatch(ui.alternativasHTML(x, { selecionada: 'B', explicacao }), /Sua resposta/);
+    const errou = ui.alternativasHTML(x, { selecionada: 'B', revelar: true, explicacao });
+    assert.match(da(errou, 'B'), /✗ Sua resposta/);
+    assert.doesNotMatch(da(errou, 'A'), /Sua resposta/);
+    const acertou = ui.alternativasHTML(x, { selecionada: 'A', revelar: true, explicacao });
+    assert.match(da(acertou, 'A'), /✓ Sua resposta/);
+    assert.doesNotMatch(da(acertou, 'B'), /Sua resposta/);
+    assert.doesNotMatch(ui.alternativasHTML(x, { revelar: true, explicacao }), /Sua resposta/, 'em branco');
+  }
+  const anulada = da(ui.alternativasHTML(q('X', { anulada: true, gabarito: null }), { selecionada: 'B', revelar: true }), 'B');
+  assert.match(anulada, /Sua resposta/);
+  assert.doesNotMatch(anulada, /[✓✗]/);
+});
 await teste('arquivo de explicações quebrado ou desatualizado não atrapalha', () => {
   const m = new Map([['X', q('X')]]);
   assert.deepEqual(ui.itensValidos({ itens: { X: E } }, m), { X: E });
@@ -481,15 +498,15 @@ console.log('Sessão de estudo');
 
   await teste('na prova nada aparece antes de finalizar; no estudo, só depois de responder', async () => {
     const prova = await abrir(['S1', 'S2'], { titulo: 'Prova', modo: 'prova' });
-    assert.doesNotMatch(prova.innerHTML, /alt-explica|Para guardar|gabarito-caixa/);
+    assert.doesNotMatch(prova.innerHTML, /alt-explica|Para guardar|gabarito-caixa|Sua resposta/);
     marcar('b');
-    assert.doesNotMatch(prova.innerHTML, /alt-explica|Para guardar|gabarito-caixa/);
+    assert.doesNotMatch(prova.innerHTML, /alt-explica|Para guardar|gabarito-caixa|Sua resposta/);
     estudo.sair();
     const volta = pagina();
     await ui.sincronizarProgresso();
     await estudo.renderizar(volta);
     assert.equal(ui.estado.prefs.sessao.respostas.S1, 'B', 'a marcação sobrevive a sair e voltar');
-    assert.doesNotMatch(volta.innerHTML, /alt-explica|Para guardar|gabarito-caixa/);
+    assert.doesNotMatch(volta.innerHTML, /alt-explica|Para guardar|gabarito-caixa|Sua resposta/);
     estudo.sair();
     const treino = await abrir(['S1'], { titulo: 'Treino', treino: true });
     assert.doesNotMatch(treino.innerHTML, comExplicacao);
@@ -497,6 +514,23 @@ console.log('Sessão de estudo');
     await treino.clicar({ e: 'responder' });
     assert.match(treino.innerHTML, /alt-explica/);
     assert.match(treino.innerHTML, /Para guardar/);
+    estudo.sair();
+  });
+
+  await teste('resultado vem antes das alternativas, à vista, e a explicação geral depois', async () => {
+    await new Promise((f) => setTimeout(f, 5)); // a resposta anterior fica antes desta sessão
+    const t = await abrir(['S1'], { titulo: 'Ordem', treino: true });
+    const rolagens = [];
+    t.querySelector = (s) => ({ ...pagina(), scrollIntoView: (o) => rolagens.push([s, o.block]) });
+    marcar('b');
+    assert.doesNotMatch(t.innerHTML, /gabarito-caixa|Sua resposta/);
+    assert.deepEqual(rolagens, []);
+    await t.clicar({ e: 'responder' });
+    const ordem = ['class="enunciado"', 'gabarito-caixa', 'id="alts"', 'Para guardar'].map((s) => t.innerHTML.indexOf(s));
+    assert.ok(ordem[0] >= 0, 'tem enunciado');
+    assert.deepEqual(ordem, [...ordem].sort((x, y) => x - y));
+    assert.equal(t.innerHTML.split('gabarito-caixa').length, 2, 'uma caixa só');
+    assert.deepEqual(rolagens, [['.gabarito-caixa', 'nearest']]);
     estudo.sair();
   });
 
