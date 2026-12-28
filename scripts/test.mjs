@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import * as N from '../js/nucleo.js';
 import * as S from '../js/storage.js';
-import { validarQuestao, montarReferencia } from './build-data.mjs';
+import { validarQuestao, montarReferencia } from './validar-questao.mjs';
+import { CAMINHOS_DO_SITE } from './publicar.mjs';
 
 let ok = 0, falhas = 0;
 async function teste(nome, fn) {
@@ -302,6 +303,12 @@ await teste('questão válida sem erros; referência exigida', () => {
   assert.ok(validarQuestao(q('X', { gabarito: 'E' })).erros.length);
   assert.ok(validarQuestao(q('X', { grande_area: 'Outra' })).erros.length);
   assert.equal(montarReferencia(q('X')), 'ENARE 2022 (ciclo 2022-2023) · Acesso Direto · Tipo 1 · Questão 1');
+});
+
+console.log('Publicação');
+await teste('publicação leva só os arquivos do site', () => {
+  assert.deepEqual(CAMINHOS_DO_SITE, ['.gitignore', '.nojekyll', 'artifact.html', 'css', 'data', 'img', 'index.html', 'js', 'package.json', 'provas', 'robots.txt', 'scripts']);
+  assert.ok(!CAMINHOS_DO_SITE.includes('pesquisa'));
 });
 
 console.log(`\n${ok} ok, ${falhas} falha(s)`);
