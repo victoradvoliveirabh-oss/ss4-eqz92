@@ -30,6 +30,7 @@ function principal() {
 
   console.log('\n2/5 Conferindo…');
   rodar(process.execPath, ['scripts/test.mjs']);
+  rodar(process.execPath, ['scripts/verificar-explicacoes.mjs']);
 
   console.log('\n3/5 Carimbando a versão do build nos arquivos do site…');
   rodar(process.execPath, ['scripts/carimbar-versao.mjs', Date.now().toString(36)]);

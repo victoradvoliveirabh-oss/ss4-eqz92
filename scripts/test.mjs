@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import * as N from '../js/nucleo.js';
 import * as S from '../js/storage.js';
 import { validarQuestao, montarReferencia } from './validar-questao.mjs';
+import { validarExplicacao } from './verificar-explicacoes.mjs';
+import { explicacaoAlternativaHTML, explicacaoGeralHTML } from '../js/explicacoes.js';
 import { CAMINHOS_DO_SITE } from './publicar.mjs';
 
 let ok = 0, falhas = 0;
@@ -303,6 +305,44 @@ await teste('questão válida sem erros; referência exigida', () => {
   assert.ok(validarQuestao(q('X', { gabarito: 'E' })).erros.length);
   assert.ok(validarQuestao(q('X', { grande_area: 'Outra' })).erros.length);
   assert.equal(montarReferencia(q('X')), 'ENARE 2022 (ciclo 2022-2023) · Acesso Direto · Tipo 1 · Questão 1');
+});
+
+console.log('Explicações');
+const E = {
+  gabarito: 'A', alternativas: { A: 'porque sim', B: 'porque não' }, guardar: 'Ideia central.', tema: 'Contexto do assunto.',
+  fontes: [{ tipo: 'medica', titulo: 'Diretriz', url: 'https://www.gov.br/x', lida_em: '2026-12-28' }],
+  divergencia: null, mudanca: null, conferencia: null,
+};
+await teste('explicação válida passa', () => assert.deepEqual(validarExplicacao(E, q('X')), []));
+await teste('verificador barra conteúdo incompleto', () => {
+  const erro = (o, re, questao = q('X')) => assert.match(validarExplicacao({ ...E, ...o }, questao).join('; '), re);
+  erro({}, /questão não existe/, null);
+  erro({}, /anulada/, q('X', { anulada: true, gabarito: null }));
+  erro({ gabarito: 'B' }, /gabarito diferente/);
+  erro({ alternativas: { A: 'só uma' } }, /alternativa B sem texto/);
+  erro({ alternativas: { ...E.alternativas, Z: 'x' } }, /alternativa Z não existe/);
+  erro({ guardar: ' ' }, /guardar vazio/);
+  erro({ tema: '' }, /tema vazio/);
+  erro({ fontes: [] }, /sem fonte médica/);
+  erro({ fontes: [{ ...E.fontes[0], tipo: 'resolucao' }] }, /sem fonte médica/);
+  erro({ fontes: [{ ...E.fontes[0], tipo: 'outro' }] }, /tipo de fonte inválido/);
+  erro({ fontes: [{ ...E.fontes[0], url: 'javascript:alert(1)' }] }, /link inválido/);
+  erro({ fontes: [{ ...E.fontes[0], lida_em: '' }] }, /lida_em/);
+  erro({ fontes: [...E.fontes, { ...E.fontes[0], url: 'https://app.medway.com.br/x' }] }, /área paga/);
+  erro({ mudanca: { na_prova: 'x' } }, /mudança incompleta/);
+  erro({ conferencia: { nome: '', data: '' } }, /conferência sem nome ou data/);
+});
+await teste('HTML da explicação', () => {
+  assert.equal(explicacaoAlternativaHTML(null, 'A'), '');
+  assert.equal(explicacaoGeralHTML(null), '');
+  const a = explicacaoAlternativaHTML({ ...E, alternativas: { A: 'PA < 90 & "choque"', B: 'y' } }, 'A');
+  assert.match(a, /PA &lt; 90 &amp;/);
+  assert.match(a, /Resposta certa/);
+  assert.doesNotMatch(explicacaoAlternativaHTML(E, 'B'), /Resposta certa/);
+  assert.match(explicacaoGeralHTML(E), /Feita por IA, ainda não conferida/);
+  assert.match(explicacaoGeralHTML({ ...E, conferencia: { nome: 'Dra. Teste', data: '2027-01-10' } }), /Conferida por Dra\. Teste em 10\/01\/2027/);
+  assert.match(explicacaoGeralHTML({ ...E, divergencia: 'motivo' }), /Há divergência/);
+  assert.match(explicacaoGeralHTML({ ...E, mudanca: { na_prova: 'antes', hoje: 'agora' } }), /Na época da prova[\s\S]*Hoje/);
 });
 
 console.log('Publicação');

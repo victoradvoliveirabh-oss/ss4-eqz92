@@ -7,6 +7,7 @@
     "dados": "node scripts/build-data.mjs",
     "servir": "node scripts/serve.mjs",
     "teste": "node scripts/test.mjs",
+    "verificar": "node scripts/verificar-explicacoes.mjs",
     "artifact": "node scripts/build-artifact.mjs",
     "publicar": "node scripts/publicar.mjs"
   },
