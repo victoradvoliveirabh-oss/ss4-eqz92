@@ -2,7 +2,6 @@
 // por todas as telas (filtro, cadernos, player, desempenho).
 import * as storage from './storage.js';
 import { SEP, indiceStatus, prepararQuestoes } from './nucleo.js';
-import { explicacaoAlternativaHTML } from './explicacoes.js';
 
 export const estado = {
   questoes: [],     // lista completa, já preparada (campos _busca, _esp, _tema, _prova)
@@ -20,6 +19,9 @@ export const $$ = (sel, raiz = document) => [...raiz.querySelectorAll(sel)];
 export function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+
+/** Ícone do conjunto que fica no topo do index.html. */
+export const icone = (nome) => `<svg class="ic" aria-hidden="true"><use href="#ic-${nome}"/></svg>`;
 
 export const pct = (x) => `${Math.round((x || 0) * 100)}%`;
 export const num = (n) => Number(n || 0).toLocaleString('pt-BR');
@@ -239,20 +241,11 @@ export function enunciadoHTML(texto) {
     .join('');
 }
 
-export function referenciaHTML(q, { extra = '' } = {}) {
-  const selos = [];
-  if (q.anulada) selos.push('<span class="selo selo-anulada">Anulada</span>');
-  if (q.imagens && q.imagens.length) selos.push('<span class="selo">com imagem</span>');
-  const cod = q.fonte && q.fonte.caderno_codigo ? ` <span class="ref-cod">(cód. ${esc(q.fonte.caderno_codigo)})</span>` : '';
-  return `<div class="referencia">
-    <div class="ref-principal">${esc(q.referencia)}${cod}</div>
-    <div class="ref-detalhes">
-      <span class="ref-id">${esc(q.id)}</span>
-      ${q.fonte && q.fonte.pagina ? `<span>· pág. ${esc(q.fonte.pagina)} do PDF</span>` : ''}
-      ${selos.join(' ')} ${extra}
-    </div>
-    <div>${classificacaoHTML(q)}</div>
-  </div>`;
+/** Linha acima da questão: prova, número e assunto. */
+export function referenciaHTML(q) {
+  return `<span class="selo-prova">${esc(q.banca)} ${esc(q.ano)} · questão ${esc(q.numero)}</span>
+    ${q.anulada ? '<span class="selo selo-anulada">Anulada</span>' : ''}
+    <span class="classif"><b>${esc(q.grande_area)}</b> ${esc(q.especialidade)} › ${esc(q.tema)}${q.subtema ? ` (${esc(q.subtema)})` : ''}</span>`;
 }
 
 /**
@@ -284,10 +277,6 @@ export function linksFonteHTML(q) {
   return links.join(' · ');
 }
 
-export function classificacaoHTML(q) {
-  return `<span class="classif">${esc(q.grande_area)} › ${esc(q.especialidade)} › ${esc(q.tema)}${q.subtema ? ` <span class="subtema">(${esc(q.subtema)})</span>` : ''}</span>`;
-}
-
 export function imagensHTML(q) {
   if (!q.imagens || !q.imagens.length) return '';
   return `<div class="imagens">${q.imagens.map((nome, i) => `
@@ -297,8 +286,8 @@ export function imagensHTML(q) {
     </button>`).join('')}</div>`;
 }
 
-/** Alternativas. opcoes: { selecionada, riscadas, revelar, desabilitar, explicacao } */
-export function alternativasHTML(q, { selecionada = null, riscadas = [], revelar = false, desabilitar = false, explicacao = null } = {}) {
+/** Alternativas. opcoes: { selecionada, riscadas, revelar, desabilitar } */
+export function alternativasHTML(q, { selecionada = null, riscadas = [], revelar = false, desabilitar = false } = {}) {
   const r = new Set(riscadas);
   return `<ol class="alternativas" role="list">${q.alternativas.map((a) => {
     const cl = ['alt'];
@@ -308,14 +297,16 @@ export function alternativasHTML(q, { selecionada = null, riscadas = [], revelar
       if (a.letra === q.gabarito) cl.push('correta');
       else if (selecionada === a.letra) cl.push('errada');
     }
-    const sinal = cl.includes('correta') ? '✓ ' : cl.includes('errada') ? '✗ ' : '';
+    const sua = selecionada === a.letra;
+    const rotulo = !revelar ? '' : cl.includes('correta') ? `✓ Resposta certa${sua ? ' · sua resposta' : ''}`
+      : cl.includes('errada') ? '✗ Sua resposta' : sua ? 'Sua resposta' : '';
     return `<li class="${cl.join(' ')}" data-letra="${a.letra}">
       <button type="button" class="alt-corpo" data-acao="selecionar" ${desabilitar ? 'disabled' : ''} aria-pressed="${selecionada === a.letra}">
         <span class="alt-letra">${a.letra}</span><span class="alt-texto">${esc(a.texto)}</span>
       </button>
       <button type="button" class="alt-riscar" data-acao="riscar" ${desabilitar ? 'disabled' : ''} aria-pressed="${r.has(a.letra)}" aria-label="${r.has(a.letra) ? 'Desfazer risco da' : 'Riscar'} alternativa ${a.letra}" title="Riscar (ou toque longo na alternativa)">
         <span aria-hidden="true">${r.has(a.letra) ? '↺' : '⊘'}</span>
-      </button>${revelar && selecionada === a.letra ? `<div class="alt-sua">${sinal}Sua resposta</div>` : ''}${revelar ? explicacaoAlternativaHTML(explicacao, a.letra) : ''}
+      </button>${rotulo ? `<div class="alt-rotulo">${rotulo}</div>` : ''}
     </li>`;
   }).join('')}</ol>`;
 }
@@ -396,7 +387,7 @@ export function barraHTML(fracao, rotulo = '') {
 export function anelHTML(fracao, { rotulo = '', tamanho = 104 } = {}) {
   const p = Math.max(0, Math.min(1, fracao || 0));
   const raio = 44, circ = 2 * Math.PI * raio;
-  const nivel = p >= 0.7 ? 'var(--marca)' : p >= 0.5 ? '#d19a00' : 'var(--vermelho)';
+  const nivel = p >= 0.7 ? 'var(--certo)' : p >= 0.5 ? 'var(--medio)' : 'var(--vermelho)';
   return `<div class="anel" style="width:${tamanho}px;height:${tamanho}px" role="img" aria-label="${esc(rotulo)} ${Math.round(p * 100)}%">
     <svg viewBox="0 0 104 104" aria-hidden="true">
       <circle cx="52" cy="52" r="${raio}" fill="none" stroke="var(--linha)" stroke-width="11"></circle>

@@ -3,9 +3,10 @@
 import * as ui from './ui.js';
 import * as storage from './storage.js';
 import { corrigirSimulado, AREAS } from './nucleo.js';
-import { explicacaoGeralHTML } from './explicacoes.js';
+import { tutorHTML, tutorEsperaHTML } from './explicacoes.js';
 
 const { esc, num, pct } = ui;
+const ABREM = ['.explica-tema', '.explica-mudanca', '.sessao-painel']; // continuam abertos ao redesenhar a mesma questão
 
 let sessao = null;      // { ids, indice, titulo, modo, cadernoId, respostas, criadaEm, tempoMs }
 let el = null;
@@ -101,87 +102,78 @@ function desenhar() {
   }
 
   const total = sessao.ids.length;
-  const andamento = (sessao.indice + 1) / total;
+  const ultimaDaSessao = sessao.indice + 1 >= total;
   const anotacao = ui.anotacaoDe(q.id);
   const favorita = ui.ehFavorita(q.id);
-  const temaAntes = naTela === q.id && ui.$('.explica-tema', el);
-  const temaAberto = !!temaAntes && temaAntes.open;
+  const abertos = naTela === q.id ? ABREM.filter((s) => (ui.$(s, el) || {}).open) : [];
   naTela = q.id;
+  const exp = ehProva ? null : ui.explicacaoDe(q.id);
+  const caixa = revelado ? caixaGabarito(q, ultima, tentativas) : '';
 
   el.innerHTML = `
-    <div class="player-topo">
-      <span class="player-titulo">${esc(sessao.titulo)}</span>
-      <span class="selo">${ehProva ? 'modo prova' : 'modo estudo'}</span>
-      <span class="player-progresso">Questão ${sessao.indice + 1} de ${num(total)}</span>
-      <span class="relogio" id="relogio">${ui.fmtRelogio(tempoTotal())}</span>
+    <div class="sessao-info">
+      ${ui.referenciaHTML(q)}
+      ${painelSessao(ehProva)}
       <button type="button" class="btn btn-p" data-e="encerrar">${ehProva ? 'Finalizar prova' : 'Encerrar'}</button>
-      ${ui.barraHTML(andamento, 'Progresso da sessão')}
     </div>
 
-    <div class="player">
-      <div>
-        <article class="questao">
-          ${ui.referenciaHTML(q)}
-          ${avisoRevisaoHTML(q)}
-          <div class="enunciado">${ui.enunciadoHTML(q.enunciado)}</div>
-          ${ui.imagensHTML(q)}
-          ${revelado ? caixaGabarito(q, ultima, tentativas) : ''}
-          <div id="alts">${ui.alternativasHTML(q, {
-            selecionada: marcada, riscadas: ui.riscadasDe(q.id), revelar: revelado,
-            explicacao: ui.explicacaoDe(q.id),
-          })}</div>
+    <div class="player${exp ? ' com-tutor' : ''}">
+      <article class="questao">
+        ${avisoRevisaoHTML(q)}
+        <div class="enunciado">${ui.enunciadoHTML(q.enunciado)}</div>
+        ${ui.imagensHTML(q)}
+        ${exp ? '' : caixa}
+        <div id="alts">${ui.alternativasHTML(q, { selecionada: marcada, riscadas: ui.riscadasDe(q.id), revelar: revelado })}</div>
 
-          <div class="resposta-acoes">
-            ${ehProva
-              ? `<button type="button" class="btn" data-e="limpar-marca" ${marcada ? '' : 'disabled'}>Desmarcar</button>
-                 <span class="dica-teclado">A–E marca · ← → navega · o gabarito só aparece no fim</span>`
-              : revelado
-                ? `<button type="button" class="btn btn-primario btn-g" data-e="proxima">${sessao.indice + 1 < total ? 'Próxima questão' : 'Concluir sessão'}</button>
-                   <button type="button" class="btn" data-e="refazer">Responder de novo</button>
-                   <span class="dica-teclado">Enter vai para a próxima</span>`
-                : `<button type="button" class="btn btn-primario btn-g" data-e="responder" ${marcada ? '' : 'disabled'}>Responder</button>
-                   <span class="dica-teclado">A–E escolhe · Enter responde · toque longo risca</span>`}
-          </div>
-
-          ${revelado ? explicacaoGeralHTML(ui.explicacaoDe(q.id)) : ''}
-
-          <div class="ferramentas">
-            <button type="button" class="btn btn-p" data-e="favorito">${favorita ? '★ Favorita' : '☆ Favoritar'}</button>
-            <button type="button" class="btn btn-p" data-e="anotar">${anotacao ? '✎ Editar anotação' : '✎ Anotar'}</button>
-            <button type="button" class="btn btn-p" data-e="copiar">Copiar referência</button>
-            ${tentativas.length ? `<span class="selo" title="Tentativas registradas">${tentativas.length}ª vez</span>` : ''}
-          </div>
-          ${anotacao ? `<div class="anotacao-area"><label>Sua anotação</label>
-            <div class="cartao" style="padding:12px;box-shadow:none">${ui.enunciadoHTML(anotacao.texto)}
-            <small style="color:var(--tinta-3)">${ui.fmtData(anotacao.d, true)}</small></div></div>` : ''}
-
-          <div class="navegacao-q">
-            <button type="button" class="btn" data-e="anterior" ${sessao.indice ? '' : 'disabled'}>← Anterior</button>
-            <button type="button" class="btn" data-e="seguinte" ${sessao.indice + 1 < total ? '' : 'disabled'}>Seguinte →</button>
-          </div>
-        </article>
-      </div>
-
-      <aside class="player-lado">
-        <div class="cartao">
-          <div class="cartao-cabeca"><h3>Mapa</h3></div>
-          <div class="mapa" id="mapa">${mapaHTML()}</div>
-          <div class="legenda">
-            ${ehProva
-              ? '<span><i style="background:var(--azul-claro);border-color:var(--azul)"></i>marcada</span><span><i></i>em branco</span>'
-              : '<span><i style="background:var(--marca-clara);border-color:var(--marca)"></i>acertou</span><span><i style="background:var(--vermelho-claro);border-color:var(--vermelho)"></i>errou</span><span><i style="background:var(--ambar-claro);border-color:#e6c99a"></i>anulada</span><span><i></i>em branco</span>'}
-          </div>
+        <div class="resposta-acoes">
+          ${ehProva
+            ? `<button type="button" class="btn btn-g" data-e="limpar-marca" ${marcada ? '' : 'disabled'}>Desmarcar</button>
+               <button type="button" class="btn btn-g btn-primario" data-e="proxima">${ultimaDaSessao ? 'Finalizar prova' : 'Próxima questão'}</button>`
+            : revelado
+              ? `<button type="button" class="btn btn-g" data-e="refazer">Responder de novo</button>
+                 <button type="button" class="btn btn-g btn-primario" data-e="proxima">${ultimaDaSessao ? 'Concluir sessão' : 'Próxima questão'}</button>`
+              : `<button type="button" class="btn btn-g btn-primario" data-e="responder" ${marcada ? '' : 'disabled'}>Responder</button>`}
         </div>
-        ${!ehProva ? resumoLateral() : ''}
-      </aside>
+        <p class="dica-teclado">${ehProva ? 'Teclado: A a E marca, setas mudam de questão. O gabarito só aparece no fim.'
+          : revelado ? 'Teclado: Enter vai para a próxima.' : 'Teclado: A a E escolhe, Enter responde.'}</p>
+
+        <div class="ferramentas">
+          <button type="button" class="btn" data-e="favorito">${favorita ? '★ Favorita' : '☆ Favoritar'}</button>
+          <button type="button" class="btn" data-e="anotar">${anotacao ? '✎ Editar anotação' : '✎ Anotar'}</button>
+          <button type="button" class="btn" data-e="copiar">Copiar referência</button>
+          ${tentativas.length > 1 ? `<span class="selo" title="Tentativas registradas">${tentativas.length}ª vez</span>` : ''}
+        </div>
+        ${anotacao ? `<div class="anotacao-area"><b>Sua anotação</b>${ui.enunciadoHTML(anotacao.texto)}
+          <small>${ui.fmtData(anotacao.d, true)}</small></div>` : ''}
+
+        <div class="navegacao-q">
+          <button type="button" class="btn" data-e="anterior" ${sessao.indice ? '' : 'disabled'}>← Anterior</button>
+          <button type="button" class="btn" data-e="seguinte" ${ultimaDaSessao ? 'disabled' : ''}>Seguinte →</button>
+        </div>
+      </article>
+      ${exp ? `<aside class="tutor" aria-label="Tutor">${revelado ? caixa + tutorHTML(exp, marcada) : tutorEsperaHTML()}</aside>` : ''}
     </div>`;
-  const tema = ui.$('.explica-tema', el);
-  if (tema && temaAberto) tema.open = true;
+  for (const s of abertos) { const d = ui.$(s, el); if (d) d.open = true; }
 
   desligarAlts = ui.ligarAlternativas(ui.$('#alts', el), {
     aoSelecionar: selecionar,
     aoRiscar: riscar,
   });
+}
+
+/** "Questão 12 de 40": abre o relógio, o mapa e o resumo da sessão. */
+function painelSessao(ehProva) {
+  const total = sessao.ids.length;
+  return `<details class="sessao-painel"><summary>Questão ${sessao.indice + 1} de ${num(total)}</summary>
+    <div class="sessao-corpo cartao">
+      <div class="sessao-linha"><b>${esc(sessao.titulo)}</b><span class="relogio" id="relogio">${ui.fmtRelogio(tempoTotal())}</span></div>
+      <small>${ehProva ? 'Modo prova' : 'Modo estudo'}</small>
+      <div class="mapa" id="mapa">${mapaHTML()}</div>
+      <div class="legenda">${ehProva
+        ? '<span><i class="marcada"></i>marcada</span><span><i></i>em branco</span>'
+        : '<span><i class="certa"></i>acertou</span><span><i class="errada"></i>errou</span><span><i class="neutra"></i>anulada</span><span><i></i>em branco</span>'}</div>
+      ${ehProva ? '' : resumoSessao()}
+    </div></details>`;
 }
 
 function caixaGabarito(q, ultima, tentativas) {
@@ -195,7 +187,7 @@ function caixaGabarito(q, ultima, tentativas) {
   const acertou = ultima && ultima.m === q.gabarito;
   const historico = tentativas.filter((t) => typeof t.c === 'boolean');
   return `<div class="gabarito-caixa ${acertou ? 'certa' : 'errada'}">
-    <div class="gabarito-titulo">${acertou ? '✓ Você acertou' : '✗ Você errou'}</div>
+    <div class="gabarito-titulo">${acertou ? 'Você acertou' : `Você errou${ui.explicacaoDe(q.id) ? '. Vamos entender?' : ''}`}</div>
     <div class="gabarito-linha">Gabarito ${q.fonte && q.fonte.gabarito_definitivo === false ? 'preliminar' : 'oficial'}: <b>${esc(q.gabarito)}</b>${ultima && ultima.m ? ` · sua resposta: <b>${esc(ultima.m)}</b>` : ' · você deixou em branco'}</div>
     ${q.fonte && q.fonte.gabarito_definitivo === false ? `<div class="gabarito-linha aviso-preliminar">
       A banca não publicou o gabarito definitivo desta prova. Esta resposta é a do gabarito
@@ -206,7 +198,7 @@ function caixaGabarito(q, ultima, tentativas) {
   </div>`;
 }
 
-function resumoLateral() {
+function resumoSessao() {
   const st = ui.estado.status;
   let certas = 0, erradas = 0, feitas = 0;
   for (const id of sessao.ids) {
@@ -216,12 +208,7 @@ function resumoLateral() {
     if (u === true) certas++; else if (u === false) erradas++;
   }
   const total = certas + erradas;
-  return `<div class="cartao" style="text-align:center">
-    <div class="cartao-cabeca"><h3 style="margin:0 auto">Nesta sessão</h3></div>
-    ${ui.anelHTML(total ? certas / total : 0, { rotulo: 'Aproveitamento' })}
-    <p style="margin:10px 0 0;font-size:.85rem;color:var(--tinta-3)">
-      ${num(feitas)} de ${num(sessao.ids.length)} resolvidas<br>${num(certas)} certas · ${num(erradas)} erradas</p>
-  </div>`;
+  return `<p class="sessao-resumo">${num(feitas)} de ${num(sessao.ids.length)} resolvidas<br>${num(certas)} certas · ${num(erradas)} erradas${total ? ` · aproveitamento ${pct(certas / total)}` : ''}</p>`;
 }
 
 function mapaHTML() {
@@ -244,6 +231,8 @@ function mapaHTML() {
 
 // ---------------- Interação ----------------
 async function onClique(e) {
+  const painel = ui.$('.sessao-painel', el);
+  if (painel && painel.open && !e.target.closest('.sessao-painel')) painel.open = false;
   const b = e.target.closest('[data-e]');
   if (!b) return;
   const acao = b.dataset.e;
@@ -304,9 +293,11 @@ async function responder() {
   refazendo = false;
   revelado = true;
   desenhar();
-  // O resultado fica acima das alternativas: se estiver fora da tela, traz para a vista.
-  const caixa = ui.$('.gabarito-caixa', el);
-  if (caixa) caixa.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  // Tela estreita: o tutor vem abaixo da questão, então a tela desce até ele. Nas demais, só garante o resultado à vista.
+  const estreita = window.matchMedia && window.matchMedia('(max-width: 1099px)').matches;
+  const [alvo, block] = estreita && ui.explicacaoDe(q.id) ? ['.tutor', 'start'] : ['.gabarito-caixa', 'nearest'];
+  const no = ui.$(alvo, el);
+  if (no) no.scrollIntoView({ block, behavior: 'smooth' });
   if (correta === true) ui.toast('Acertou!', 'ok', 1400);
 }
 
@@ -318,7 +309,7 @@ function irPara(i) {
   refazendo = false;
   salvarSessao();
   desenhar();
-  ui.$('.questao', el).scrollIntoView({ block: 'start', behavior: 'smooth' });
+  ui.$('.sessao-info', el).scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 async function avancar() {
@@ -441,7 +432,8 @@ function teclado(e) {
   if (/^[A-E]$/.test(letra) && q.alternativas.some((a) => a.letra === letra)) {
     e.preventDefault(); selecionar(letra); return;
   }
-  if (e.key === 'ArrowLeft') { e.preventDefault(); irPara(sessao.indice - 1); }
+  if (e.key === 'Escape') { const p = ui.$('.sessao-painel', el); if (p) p.open = false; }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); irPara(sessao.indice - 1); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); irPara(sessao.indice + 1); }
   else if (e.key === 'Enter') {
     e.preventDefault();

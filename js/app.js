@@ -15,7 +15,7 @@ const ROTAS = {
 
 const TITULOS = {
   '/inicio': 'Início',
-  '/filtrar': 'Filtrar questões',
+  '/filtrar': 'Questões',
   '/cadernos': 'Cadernos',
   '/resolver': 'Resolvendo',
   '/revisao': 'Revisão',
@@ -33,7 +33,7 @@ function aplicarTema(tema) {
   document.body.classList.toggle('escuro', escuro);
   document.body.dataset.tema = tema;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = escuro ? '#050a13' : '#0b1220';
+  if (meta) meta.content = escuro ? '#0a1428' : '#10203f';
 }
 
 async function alternarTema() {
@@ -47,9 +47,11 @@ async function alternarTema() {
 
 // ---------------- Shell ----------------
 function marcarNavegacao(rota) {
-  for (const a of ui.$$('[data-rota]')) a.classList.toggle('ativo', a.dataset.rota === rota);
-  const t = ui.$('#topo-titulo');
-  if (t) t.textContent = TITULOS[rota] || 'Banco de Questões';
+  const secao = rota === '/resolver' ? '/filtrar' : rota; // resolver faz parte de Questões
+  for (const a of ui.$$('[data-rota]')) {
+    a.classList.toggle('ativo', a.dataset.rota === secao);
+    if (a.dataset.rota === secao) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
   document.title = `${TITULOS[rota] || 'Banco'} · Banco de Questões`;
 }
 
@@ -65,23 +67,12 @@ export function atualizarBadges() {
   const br = ui.$('#badge-revisao');
   br.hidden = !devidas.length;
   br.textContent = devidas.length;
-
-  const total = estado.questoes.length;
-  const resolvidas = [...estado.status.resolvidas].filter((id) => estado.porId.has(id)).length;
-  ui.$('#lateral-stat').innerHTML =
-    `<b>${ui.num(total)}</b> questões no banco<br><b>${ui.num(resolvidas)}</b> já resolvidas`;
 }
-
-function fecharMenu() { document.body.classList.remove('menu-aberto'); }
 
 function ligarShell() {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-acao]');
     if (b && b.dataset.acao === 'alternar-tema') { alternarTema(); return; }
-    if (b && b.dataset.acao === 'abrir-menu') { document.body.classList.add('menu-aberto'); return; }
-    if (e.target.id === 'veu') fecharMenu();
-    const link = e.target.closest('a[href^="#/"]');
-    if (link) fecharMenu();
     const img = e.target.closest('[data-ampliar]');
     if (img) ui.abrirImagem(img.dataset.ampliar, 'Imagem da questão ampliada');
   });

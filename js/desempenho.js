@@ -117,7 +117,7 @@ function evolucaoHTML(ev) {
   const pontos = ev.pontos.slice(-30);
   return `<div class="colunas-evolucao">${pontos.map((p) => {
     const alt = Math.max(4, Math.round(p.pct * 100));
-    const cor = p.pct >= 0.7 ? 'var(--marca)' : p.pct >= 0.5 ? '#d19a00' : 'var(--vermelho)';
+    const cor = p.pct >= 0.7 ? 'var(--certo)' : p.pct >= 0.5 ? 'var(--medio)' : 'var(--vermelho)';
     return `<div class="coluna-ev" title="${ui.fmtData(p.inicio)} · ${p.acertos}/${p.total} (${pct(p.pct)})">
       <i style="height:${alt}%;background:${cor}"></i>
       <span>${new Date(p.inicio).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span>

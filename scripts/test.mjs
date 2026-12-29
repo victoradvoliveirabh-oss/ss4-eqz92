@@ -4,17 +4,25 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as N from '../js/nucleo.js';
 import * as S from '../js/storage.js';
 import { validarQuestao, montarReferencia } from './validar-questao.mjs';
 import { validarExplicacao } from './verificar-explicacoes.mjs';
-import { explicacaoAlternativaHTML, explicacaoGeralHTML } from '../js/explicacoes.js';
+import { tutorHTML } from '../js/explicacoes.js';
 import * as ui from '../js/ui.js';
 import * as estudo from '../js/estudo.js';
+import { falaInicio, progressoPorArea } from '../js/inicio.js';
 import { CAMINHOS_DO_SITE } from './publicar.mjs';
+
+// Sem opção roda tudo. "--parte 2/4" divide os testes de publicação (lentos e independentes entre si)
+// para rodar em processos ao mesmo tempo; os demais, que dividem estado, ficam juntos na parte 1.
+const [PARTE, PARTES] = (process.argv[process.argv.indexOf('--parte') + 1] || '').match(/^\d+\/\d+$/) ? process.argv[process.argv.indexOf('--parte') + 1].split('/').map(Number) : [1, 1];
+let publicacao = -1; // índice do teste de publicação; -1 antes de chegar neles
 
 let ok = 0, falhas = 0;
 async function teste(nome, fn) {
+  if (publicacao >= 0 ? publicacao++ % PARTES !== PARTE - 1 : PARTE !== 1) return;
   try { await fn(); ok++; console.log('  ok  ' + nome); }
   catch (e) { falhas++; console.log('FALHOU ' + nome + '\n      ' + (e.stack || e).toString().split('\n').slice(0, 3).join('\n      ')); }
 }
@@ -369,38 +377,35 @@ await teste('verificador barra conteúdo incompleto', () => {
   erro({ mudanca: { na_prova: 'x' } }, /mudança incompleta/);
   erro({ conferencia: { nome: '', data: '' } }, /conferência sem nome ou data/);
 });
-await teste('HTML da explicação', () => {
-  assert.equal(explicacaoAlternativaHTML(null, 'A'), '');
-  assert.equal(explicacaoGeralHTML(null), '');
-  const a = explicacaoAlternativaHTML({ ...E, alternativas: { A: 'PA < 90 & "choque"', B: 'y' } }, 'A');
-  assert.match(a, /PA &lt; 90 &amp;/);
-  assert.match(a, /Resposta certa/);
-  assert.doesNotMatch(explicacaoAlternativaHTML(E, 'B'), /Resposta certa/);
-  assert.match(explicacaoGeralHTML(E), /Feita por IA, ainda não conferida/);
-  assert.match(explicacaoGeralHTML({ ...E, conferencia: { nome: 'Dra. Teste', data: '2027-01-10' } }), /Conferida por Dra\. Teste em 10\/01\/2027/);
-  assert.match(explicacaoGeralHTML({ ...E, divergencia: 'motivo' }), /Há divergência/);
-  assert.match(explicacaoGeralHTML({ ...E, mudanca: { na_prova: 'antes', hoje: 'agora' } }), /Na época da prova[\s\S]*Hoje/);
+await teste('tutor explica primeiro a resposta dela, depois a certa e por fim as demais', () => {
+  const tres = { ...E, gabarito: 'C', alternativas: { A: 'Errada. PA < 90 & "choque"', B: 'Errada em parte.', C: 'motivo da certa' }, divergencia: 'motivo', mudanca: { na_prova: 'antes', hoje: 'agora' } };
+  assert.equal(tutorHTML(null, 'A'), '');
+  const h = tutorHTML(tres, 'A');
+  const ordem = ['Por que não é a A, sua resposta?', 'PA &lt; 90 &amp;', 'Por que é a C?', 'motivo da certa', 'E as demais?', 'Errada em parte.', 'Para guardar', 'Há divergência', 'A recomendação mudou', 'Entenda o tema', 'Fontes', 'Feita por IA, ainda não conferida'].map((x) => h.indexOf(x));
+  assert.ok(ordem.every((x) => x >= 0), String(ordem));
+  assert.deepEqual(ordem, [...ordem].sort((x, y) => x - y));
+  assert.doesNotMatch(h, /Errada\. PA/, 'não repete "Errada." depois da pergunta');
+  assert.match(h, /Na época da prova[\s\S]*Hoje/);
+  assert.doesNotMatch(h.slice(0, h.indexOf('Há divergência')), /<details/, 'divergência fica sempre aberta');
+  for (const m of ['C', null]) {
+    const x = tutorHTML(tres, m);
+    assert.doesNotMatch(x, /Por que não é/);
+    assert.match(x, /<b>A\.<\/b>[\s\S]*<b>B\.<\/b>/);
+  }
+  assert.doesNotMatch(tutorHTML(E, 'B'), /E as demais/, 'sem demais, sem título vazio');
+  assert.match(tutorHTML({ ...E, conferencia: { nome: 'Dra. Teste', data: '2027-01-10' } }, 'A'), /Conferida por Dra\. Teste em 10\/01\/2027/);
 });
-
-await teste('explicação só aparece com o gabarito revelado', () => {
-  const x = q('X');
-  assert.doesNotMatch(ui.alternativasHTML(x, { explicacao: E }), /alt-explica/);
-  assert.match(ui.alternativasHTML(x, { explicacao: E, revelar: true }), /alt-explica/);
-  assert.equal(ui.alternativasHTML(x, { revelar: true, explicacao: null }), ui.alternativasHTML(x, { revelar: true }));
-});
-await teste('"Sua resposta" aparece escrito só na alternativa marcada e só depois de responder', () => {
+await teste('certo e "sua resposta" aparecem escritos só depois de responder', () => {
   const x = q('X');
   const da = (html, letra) => html.split('<li ').find((p) => p.includes(`data-letra="${letra}"`));
-  for (const explicacao of [null, E]) {
-    assert.doesNotMatch(ui.alternativasHTML(x, { selecionada: 'B', explicacao }), /Sua resposta/);
-    const errou = ui.alternativasHTML(x, { selecionada: 'B', revelar: true, explicacao });
-    assert.match(da(errou, 'B'), /✗ Sua resposta/);
-    assert.doesNotMatch(da(errou, 'A'), /Sua resposta/);
-    const acertou = ui.alternativasHTML(x, { selecionada: 'A', revelar: true, explicacao });
-    assert.match(da(acertou, 'A'), /✓ Sua resposta/);
-    assert.doesNotMatch(da(acertou, 'B'), /Sua resposta/);
-    assert.doesNotMatch(ui.alternativasHTML(x, { revelar: true, explicacao }), /Sua resposta/, 'em branco');
-  }
+  assert.doesNotMatch(ui.alternativasHTML(x, { selecionada: 'B' }), /resposta/i);
+  const errou = ui.alternativasHTML(x, { selecionada: 'B', revelar: true });
+  assert.match(da(errou, 'B'), /✗ Sua resposta/);
+  assert.match(da(errou, 'A'), /✓ Resposta certa</);
+  const acertou = ui.alternativasHTML(x, { selecionada: 'A', revelar: true });
+  assert.match(da(acertou, 'A'), /✓ Resposta certa · sua resposta/);
+  assert.doesNotMatch(da(acertou, 'B'), /resposta/i);
+  assert.doesNotMatch(ui.alternativasHTML(x, { revelar: true }), /sua resposta/i, 'em branco');
   const anulada = da(ui.alternativasHTML(q('X', { anulada: true, gabarito: null }), { selecionada: 'B', revelar: true }), 'B');
   assert.match(anulada, /Sua resposta/);
   assert.doesNotMatch(anulada, /[✓✗]/);
@@ -439,7 +444,7 @@ console.log('Sessão de estudo');
   ui.estado.questoes = lista;
   ui.estado.porId = new Map(lista.map((x) => [x.id, x]));
   ui.estado.explicacoes = { S1: E };
-  const comExplicacao = /alt-explica|Para guardar/;
+  const comExplicacao = /Por que|Para guardar/;
   const abrir = async (idsSessao, op) => {
     await ui.iniciarSessao(idsSessao, op);
     const tela = pagina();
@@ -499,39 +504,71 @@ console.log('Sessão de estudo');
 
   await teste('na prova nada aparece antes de finalizar; no estudo, só depois de responder', async () => {
     const prova = await abrir(['S1', 'S2'], { titulo: 'Prova', modo: 'prova' });
-    assert.doesNotMatch(prova.innerHTML, /alt-explica|Para guardar|gabarito-caixa|Sua resposta/);
+    assert.doesNotMatch(prova.innerHTML, /class="tutor"|Para guardar|gabarito-caixa|resposta certa|sua resposta/i);
     marcar('b');
-    assert.doesNotMatch(prova.innerHTML, /alt-explica|Para guardar|gabarito-caixa|Sua resposta/);
+    assert.doesNotMatch(prova.innerHTML, /class="tutor"|Para guardar|gabarito-caixa|resposta certa|sua resposta/i);
     estudo.sair();
     const volta = pagina();
     await ui.sincronizarProgresso();
     await estudo.renderizar(volta);
     assert.equal(ui.estado.prefs.sessao.respostas.S1, 'B', 'a marcação sobrevive a sair e voltar');
-    assert.doesNotMatch(volta.innerHTML, /alt-explica|Para guardar|gabarito-caixa|Sua resposta/);
+    assert.doesNotMatch(volta.innerHTML, /class="tutor"|Para guardar|gabarito-caixa|resposta certa|sua resposta/i);
     estudo.sair();
     const treino = await abrir(['S1'], { titulo: 'Treino', treino: true });
     assert.doesNotMatch(treino.innerHTML, comExplicacao);
     marcar('b');
     await treino.clicar({ e: 'responder' });
-    assert.match(treino.innerHTML, /alt-explica/);
+    assert.match(treino.innerHTML, /Por que é a A\?/);
     assert.match(treino.innerHTML, /Para guardar/);
     estudo.sair();
   });
 
-  await teste('resultado vem antes das alternativas, à vista, e a explicação geral depois', async () => {
+  const posicoes = (html, trechos) => {
+    const p = trechos.map((x) => html.indexOf(x));
+    assert.ok(p.every((x) => x >= 0), `${trechos} em ${p}`);
+    assert.deepEqual(p, [...p].sort((x, y) => x - y));
+  };
+  await teste('com explicação, o tutor vem ao lado da questão e o resultado fica à vista', async () => {
     await new Promise((f) => setTimeout(f, 5)); // a resposta anterior fica antes desta sessão
-    const t = await abrir(['S1'], { titulo: 'Ordem', treino: true });
-    const rolagens = [];
-    t.querySelector = (s) => ({ ...pagina(), scrollIntoView: (o) => rolagens.push([s, o.block]) });
-    marcar('b');
-    assert.doesNotMatch(t.innerHTML, /gabarito-caixa|Sua resposta/);
-    assert.deepEqual(rolagens, []);
+    for (const [estreita, alvo] of [[false, ['.gabarito-caixa', 'nearest']], [true, ['.tutor', 'start']]]) {
+      globalThis.window.matchMedia = () => ({ matches: estreita });
+      const t = await abrir(['S1'], { titulo: 'Ordem', treino: true });
+      assert.match(t.innerHTML, /class="tutor"/);
+      assert.match(t.innerHTML, /Depois que você responder, eu explico/);
+      const rolagens = [];
+      t.querySelector = (s) => ({ ...pagina(), scrollIntoView: (o) => rolagens.push([s, o.block]) });
+      marcar('b');
+      assert.doesNotMatch(t.innerHTML, /gabarito-caixa|sua resposta/i);
+      assert.deepEqual(rolagens, []);
+      await t.clicar({ e: 'responder' });
+      posicoes(t.innerHTML, ['class="enunciado"', 'id="alts"', 'class="tutor"', 'gabarito-caixa', 'Por que não é a B', 'Para guardar']);
+      assert.equal(t.innerHTML.split('gabarito-caixa').length, 2, 'uma caixa só');
+      assert.deepEqual(rolagens, [alvo]);
+      estudo.sair();
+      await new Promise((f) => setTimeout(f, 5));
+    }
+    delete globalThis.window.matchMedia;
+  });
+  await teste('sem explicação, mostra só o resultado, sem tutor nem promessa', async () => {
+    const t = await abrir(['S2'], { titulo: 'Sem', treino: true });
+    assert.doesNotMatch(t.innerHTML, /tutor|explico/i);
+    marcar('a');
     await t.clicar({ e: 'responder' });
-    const ordem = ['class="enunciado"', 'gabarito-caixa', 'id="alts"', 'Para guardar'].map((s) => t.innerHTML.indexOf(s));
-    assert.ok(ordem[0] >= 0, 'tem enunciado');
-    assert.deepEqual(ordem, [...ordem].sort((x, y) => x - y));
-    assert.equal(t.innerHTML.split('gabarito-caixa').length, 2, 'uma caixa só');
-    assert.deepEqual(rolagens, [['.gabarito-caixa', 'nearest']]);
+    assert.doesNotMatch(t.innerHTML, /tutor|explico/i);
+    posicoes(t.innerHTML, ['class="enunciado"', 'gabarito-caixa', 'id="alts"']);
+    estudo.sair();
+    await new Promise((f) => setTimeout(f, 5));
+  });
+  await teste('o painel guarda mapa e relógio; a prova tem avançar e finalizar à mão', async () => {
+    const t = await abrir(['S1', 'S2'], { titulo: 'Prova X', modo: 'prova' });
+    const painel = () => t.innerHTML.match(/<details class="sessao-painel"[\s\S]*?<\/details>/)[0];
+    assert.match(painel(), /<summary>Questão 1 de 2/);
+    for (const x of ['id="relogio"', 'id="mapa"', 'Prova X']) assert.ok(painel().includes(x), x);
+    assert.doesNotMatch(painel(), /Aproveitamento/, 'na prova não mostra acertos');
+    assert.match(t.innerHTML, /data-e="proxima">Próxima questão/);
+    await t.clicar({ e: 'proxima' });
+    assert.match(painel(), /<summary>Questão 2 de 2/);
+    assert.match(t.innerHTML, /data-e="proxima">Finalizar prova/);
     estudo.sair();
   });
 
@@ -539,7 +576,7 @@ console.log('Sessão de estudo');
     await S.salvarResposta('S1', { marcada: 'B', correta: false, data: Date.now() - 86400000 });
     await new Promise((f) => setTimeout(f, 5)); // as respostas dos testes acima ficam antes desta sessão
     const t = await abrir(['S1', 'S2'], { titulo: 'Revisão de hoje', treino: true });
-    assert.doesNotMatch(t.innerHTML, /gabarito-caixa|alt-explica/);
+    assert.doesNotMatch(t.innerHTML, /gabarito-caixa|Por que/);
     marcar('a');
     await t.clicar({ e: 'responder' });
     assert.match(t.innerHTML, /Você acertou/);
@@ -647,6 +684,51 @@ console.log('Sessão de estudo');
   Object.assign(globalThis, antes);
 }
 
+console.log('Início e aparência');
+await teste('tutor do início diz onde ela parou e quantas revisões há', () => {
+  const porId = new Map([['A', 1], ['B', 1], ['C', 1]]);
+  const sessao = { ids: ['A', 'B', 'C'], indice: 1, titulo: 'Asma', modo: 'estudo' };
+  assert.deepEqual(falaInicio({ sessao, porId, revisoes: 8 }), { texto: 'Você parou na questão 2 de 3, em “Asma”. Há 8 revisões para hoje.', continuar: true });
+  assert.match(falaInicio({ sessao: { ...sessao, modo: 'prova' }, porId, revisoes: 1 }).texto, /no modo prova\. Há 1 revisão para hoje\./);
+  assert.match(falaInicio({ sessao: { ...sessao, indice: 9 }, porId, revisoes: 0 }).texto, /questão 3 de 3.*Nenhuma revisão para hoje\./);
+  for (const vazia of [null, undefined, {}, { ids: [] }, { ids: ['sumiu'] }]) {
+    const f = falaInicio({ sessao: vazia, porId, revisoes: 0 });
+    assert.equal(f.continuar, false);
+    assert.doesNotMatch(f.texto, /parou/);
+  }
+});
+await teste('progresso por grande área conta só questões do banco', () => {
+  const qs = [q('1'), q('2'), q('3', { grande_area: 'Pediatria' })];
+  assert.deepEqual(progressoPorArea([{ nome: 'Clínica Médica', total: 2 }, { nome: 'Pediatria', total: 1 }], qs, new Set(['1', 'sumiu'])),
+    [{ nome: 'Clínica Médica', total: 2, feitas: 1 }, { nome: 'Pediatria', total: 1, feitas: 0 }]);
+});
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+await teste('os dois menus levam às cinco seções, e todo ícone usado existe', () => {
+  const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
+  for (const classe of ['menu', 'nav-baixo']) {
+    const nav = html.match(new RegExp(`<nav class="${classe}"[\\s\\S]*?</nav>`))[0];
+    assert.deepEqual([...nav.matchAll(/data-rota="([^"]+)"/g)].map((m) => m[1]), ['/inicio', '/filtrar', '/cadernos', '/revisao', '/desempenho']);
+  }
+  assert.match(html, /href="#\/ajustes"/);
+  const js = fs.readdirSync(path.join(RAIZ, 'js')).map((f) => fs.readFileSync(path.join(RAIZ, 'js', f), 'utf8')).join('\n');
+  const usados = [...html.matchAll(/href="#ic-([\w-]+)"/g), ...js.matchAll(/icone\('([\w-]+)'\)/g)].map((m) => m[1]);
+  assert.ok(usados.length > 10);
+  for (const n of usados) assert.ok(html.includes(`id="ic-${n}"`), `ícone ${n}`);
+});
+await teste('letras legíveis nos temas claro e escuro (contraste 4,5)', () => {
+  const css = fs.readFileSync(path.join(RAIZ, 'css', 'estilo.css'), 'utf8');
+  const cores = (seletor) => Object.fromEntries([...css.match(new RegExp(`(?:^|\\n)${seletor} \\{([\\s\\S]*?)\\n\\}`))[1].matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)].map((m) => [m[1], m[2]]));
+  const claro = cores(':root'), escuro = { ...claro, ...cores('body\\.escuro') };
+  const luz = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((t, c, i) => t + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const pares = [['tinta', 'papel'], ['tinta', 'fundo'], ['tinta', 'marca-clara'], ['tinta', 'certo-claro'], ['tinta', 'vermelho-claro'], ['tinta', 'ambar-claro'], ['tinta-2', 'papel'], ['tinta-2', 'ambar-claro'], ['tinta-3', 'papel'], ['tinta-3', 'fundo'], ['marca', 'papel'], ['marca', 'marca-clara'], ['certo', 'certo-claro'], ['vermelho', 'vermelho-claro'], ['ambar', 'ambar-claro'], ['sobre', 'marca'], ['sobre', 'certo'], ['sobre', 'vermelho'], ['sobre', 'ambar'], ['sobre-acao', 'acao'], ['sobre-acao', 'nav-fundo']];
+  for (const [tema, c] of Object.entries({ claro, escuro })) for (const [a, b] of pares) {
+    assert.ok(c[a] && c[b], `${a}/${b} definidos`);
+    assert.ok(contraste(c[a], c[b]) >= 4.5, `${tema}: ${a} em ${b} = ${contraste(c[a], c[b]).toFixed(2)}`);
+  }
+});
+
+publicacao = 0;
 console.log('Publicação');
 await teste('publicação leva só os arquivos do site', () => {
   assert.deepEqual(CAMINHOS_DO_SITE, ['.gitignore', '.nojekyll', 'artifact.html', 'css', 'data', 'img', 'index.html', 'js', 'package.json', 'provas', 'robots.txt', 'scripts']);

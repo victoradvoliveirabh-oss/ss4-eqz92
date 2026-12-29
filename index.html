@@ -4,62 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#10203f">
 <title>Banco de Questões — Samanta</title>
 <link rel="stylesheet" href="css/estilo.css?v=mu0h7c8q">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300875a'/><path d='M20 34h24M32 22v24' stroke='white' stroke-width='7' stroke-linecap='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f5aa8'/><path d='M20 34h24M32 22v24' stroke='white' stroke-width='7' stroke-linecap='round'/></svg>">
 </head>
 <body data-tema="auto">
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="layout">
+<svg class="sprite" aria-hidden="true"><defs>
+  <symbol id="ic-casa" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="ic-folha" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="ic-caderno" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9 5v14"/></symbol>
+  <symbol id="ic-volta" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 8-8 8 8 0 0 0-6 3M5 3v4h4M12 8v4l3 2"/></symbol>
+  <symbol id="ic-grafico" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></symbol>
+  <symbol id="ic-esteto" viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-3"/><circle cx="18" cy="11" r="2"/></symbol>
+  <symbol id="ic-tutor" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5M9 13h.01M15 13h.01M3 12v3M21 12v3"/></symbol>
+  <symbol id="ic-tema" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16" fill="currentColor"/></symbol>
+  <symbol id="ic-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="ic-xis" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ic-estrela" viewBox="0 0 24 24"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2l-5.6 3.1L7.6 14 3 9.6l6.3-.8z"/></symbol>
+  <symbol id="ic-lapis" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></symbol>
+</defs></svg>
 
-  <!-- Barra lateral (desktop) -->
-  <aside class="lateral" id="lateral">
-    <div class="marca">
-      <span class="marca-logo" aria-hidden="true">+</span>
-      <span class="marca-txt">Banco de Questões<small>Samanta · residência médica</small></span>
-    </div>
+<header class="topo">
+  <a class="topo-marca" href="#/inicio"><svg class="ic" aria-hidden="true"><use href="#ic-esteto"/></svg>Banco de Questões</a>
+  <button type="button" class="btn-icone" data-acao="alternar-tema" aria-label="Alternar tema claro ou escuro" title="Tema"><svg class="ic" aria-hidden="true"><use href="#ic-tema"/></svg></button>
+  <a class="btn-icone" href="#/ajustes" data-rota="/ajustes" aria-label="Ajustes" title="Ajustes"><svg class="ic" aria-hidden="true"><use href="#ic-ajustes"/></svg></a>
+</header>
 
-    <nav class="nav" aria-label="Seções">
-      <a class="nav-item" href="#/inicio"     data-rota="/inicio"><span class="nav-ico" aria-hidden="true">◆</span>Início</a>
-      <a class="nav-item" href="#/filtrar"    data-rota="/filtrar"><span class="nav-ico" aria-hidden="true">⚲</span>Filtrar questões</a>
-      <a class="nav-item" href="#/cadernos"   data-rota="/cadernos"><span class="nav-ico" aria-hidden="true">▤</span>Cadernos<span class="nav-badge" id="badge-cadernos" hidden></span></a>
-      <a class="nav-item" href="#/revisao"    data-rota="/revisao"><span class="nav-ico" aria-hidden="true">↻</span>Revisão<span class="nav-badge" id="badge-revisao" hidden></span></a>
-      <a class="nav-item" href="#/desempenho" data-rota="/desempenho"><span class="nav-ico" aria-hidden="true">▧</span>Desempenho</a>
-      <a class="nav-item" href="#/ajustes"    data-rota="/ajustes"><span class="nav-ico" aria-hidden="true">⚙</span>Ajustes</a>
-    </nav>
+<!-- Computador: menu em cima. Tablet e celular: menu embaixo. -->
+<nav class="menu" aria-label="Seções">
+  <a href="#/inicio" data-rota="/inicio"><svg class="ic" aria-hidden="true"><use href="#ic-casa"/></svg>Início</a>
+  <a href="#/filtrar" data-rota="/filtrar"><svg class="ic" aria-hidden="true"><use href="#ic-folha"/></svg>Questões</a>
+  <a href="#/cadernos" data-rota="/cadernos"><svg class="ic" aria-hidden="true"><use href="#ic-caderno"/></svg>Cadernos<span class="nav-badge" id="badge-cadernos" hidden></span></a>
+  <a href="#/revisao" data-rota="/revisao"><svg class="ic" aria-hidden="true"><use href="#ic-volta"/></svg>Revisão<span class="nav-badge" id="badge-revisao" hidden></span></a>
+  <a href="#/desempenho" data-rota="/desempenho"><svg class="ic" aria-hidden="true"><use href="#ic-grafico"/></svg>Desempenho</a>
+</nav>
 
-    <div class="lateral-rodape">
-      <div class="lateral-stat" id="lateral-stat"></div>
-      <button type="button" class="btn btn-fantasma btn-bloco" data-acao="alternar-tema">Tema</button>
-    </div>
-  </aside>
+<main class="conteudo" id="conteudo" tabindex="-1">
+  <div class="carregando" id="carregando"><span class="girando" aria-hidden="true"></span> Carregando o banco de questões…</div>
+  <div id="view" hidden></div>
+</main>
 
-  <!-- Topo (mobile) -->
-  <header class="topo">
-    <button type="button" class="btn-icone" data-acao="abrir-menu" aria-label="Abrir menu">☰</button>
-    <span class="topo-titulo" id="topo-titulo">Banco de Questões</span>
-    <button type="button" class="btn-icone" data-acao="alternar-tema" aria-label="Alternar tema">◐</button>
-  </header>
-
-  <main class="conteudo" id="conteudo" tabindex="-1">
-    <div class="carregando" id="carregando"><span class="girando" aria-hidden="true"></span> Carregando o banco de questões…</div>
-    <div id="view" hidden></div>
-  </main>
-
-  <!-- Navegação inferior (mobile) -->
-  <nav class="nav-baixo" aria-label="Seções">
-    <a class="nav-baixo-item" href="#/inicio"     data-rota="/inicio"><span aria-hidden="true">◆</span>Início</a>
-    <a class="nav-baixo-item" href="#/filtrar"    data-rota="/filtrar"><span aria-hidden="true">⚲</span>Filtrar</a>
-    <a class="nav-baixo-item" href="#/cadernos"   data-rota="/cadernos"><span aria-hidden="true">▤</span>Cadernos</a>
-    <a class="nav-baixo-item" href="#/revisao"    data-rota="/revisao"><span aria-hidden="true">↻</span>Revisão</a>
-    <a class="nav-baixo-item" href="#/desempenho" data-rota="/desempenho"><span aria-hidden="true">▧</span>Desempenho</a>
-  </nav>
-
-  <div class="veu" id="veu" hidden></div>
-</div>
+<nav class="nav-baixo" aria-label="Seções">
+  <a href="#/inicio" data-rota="/inicio"><svg class="ic" aria-hidden="true"><use href="#ic-casa"/></svg>Início</a>
+  <a href="#/filtrar" data-rota="/filtrar"><svg class="ic" aria-hidden="true"><use href="#ic-folha"/></svg>Questões</a>
+  <a href="#/cadernos" data-rota="/cadernos"><svg class="ic" aria-hidden="true"><use href="#ic-caderno"/></svg>Cadernos</a>
+  <a href="#/revisao" data-rota="/revisao"><svg class="ic" aria-hidden="true"><use href="#ic-volta"/></svg>Revisão</a>
+  <a href="#/desempenho" data-rota="/desempenho"><svg class="ic" aria-hidden="true"><use href="#ic-grafico"/></svg>Desempenho</a>
+</nav>
 
 <div id="toasts" aria-live="polite"></div>
 

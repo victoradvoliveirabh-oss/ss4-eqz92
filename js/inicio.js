@@ -6,54 +6,70 @@ import { estatisticas, listasRevisao, filtroVazio, resumoIds } from './nucleo.js
 const { esc, num, pct } = ui;
 let el = null;
 
+/** O que o tutor diz na abertura, e se há sessão para continuar. */
+export function falaInicio({ sessao, porId, revisoes }) {
+  const ids = ((sessao && sessao.ids) || []).filter((id) => porId.has(id));
+  const fila = revisoes ? `Há ${ui.plural(revisoes, 'revisão', 'revisões')} para hoje.` : 'Nenhuma revisão para hoje.';
+  if (!ids.length) return { texto: `Escolha um assunto para começar. ${fila}`, continuar: false };
+  const atual = Math.min(Math.max(0, sessao.indice || 0), ids.length - 1) + 1;
+  return { texto: `Você parou na questão ${atual} de ${num(ids.length)}, em “${sessao.titulo}”${sessao.modo === 'prova' ? ', no modo prova' : ''}. ${fila}`, continuar: true };
+}
+
+export function progressoPorArea(areas, questoes, resolvidas) {
+  const feitas = new Map();
+  for (const q of questoes) if (resolvidas.has(q.id)) feitas.set(q.grande_area, (feitas.get(q.grande_area) || 0) + 1);
+  return areas.map((a) => ({ nome: a.nome, total: a.total, feitas: feitas.get(a.nome) || 0 }));
+}
+
+const revisoesDeHoje = () => listasRevisao(ui.estado.progresso, Date.now(), new Set(ui.estado.porId.keys())).devidas.map((d) => d.id);
+
 export async function renderizar(raiz) {
   el = raiz;
   const { estado } = ui;
-  const est = estatisticas(estado.porId, estado.progresso, { modo: 'ultima' });
-  const { devidas } = listasRevisao(estado.progresso, Date.now(), new Set(estado.porId.keys()));
-  const sessao = estado.prefs.sessao;
+  const { status, porId } = estado;
+  const est = estatisticas(porId, estado.progresso, { modo: 'ultima' });
+  const revisoes = revisoesDeHoje().length;
+  const abertura = falaInicio({ sessao: estado.prefs.sessao, porId, revisoes });
   const cadernos = [...(estado.progresso.cadernos || [])].sort((a, b) => b.atualizadoEm - a.atualizadoEm).slice(0, 3);
-  const resolvidas = [...estado.status.resolvidas].filter((id) => estado.porId.has(id)).length;
+  const contar = (teste) => estado.questoes.filter((q) => teste(q.id)).length;
+  const erradas = contar((id) => status.ultima.get(id) === false);
 
   el.innerHTML = `
     ${ui.avisoExemploHTML()}
-    ${ui.cabecalhoHTML('Bom estudo, Samanta', 'Só provas oficiais: ENAMED, ENARE (Acesso Direto) e PSU-MG.')}
-
-    ${sessao && sessao.ids && sessao.ids.length ? `
-      <section class="cartao" style="border-color:var(--marca-borda);background:var(--marca-clara)">
-        <div class="caderno-cabeca">
-          <div>
-            <div class="caderno-nome">Você parou em: ${esc(sessao.titulo)}</div>
-            <div class="caderno-meta">Questão ${(sessao.indice || 0) + 1} de ${num(sessao.ids.length)} · ${sessao.modo === 'prova' ? 'modo prova' : 'modo estudo'} · ${ui.fmtDuracao(sessao.tempoMs)} de estudo</div>
+    <div class="inicio">
+      <div>
+        <section class="cartao abertura">
+          <div class="fala"><span class="fala-rosto">${ui.icone('tutor')}</span>
+            <div class="fala-balao"><h1>Bom estudo, Samanta</h1><p>${esc(abertura.texto)}</p></div></div>
+          <div class="abertura-acoes">
+            <a class="btn btn-g btn-primario" href="${abertura.continuar ? '#/resolver' : '#/filtrar'}">${abertura.continuar ? 'Continuar de onde parei' : 'Escolher questões'}</a>
+            ${revisoes ? `<button type="button" class="btn btn-g" data-i="revisoes">${revisoes === 1 ? 'Fazer a revisão de hoje' : `Fazer as ${num(revisoes)} revisões`}</button>` : ''}
           </div>
-          <a class="btn btn-primario" href="#/resolver">Continuar</a>
-        </div>
-      </section>` : ''}
+        </section>
 
-    <div class="grade grade-4" style="margin-top:14px">
-      ${ui.kpiHTML('Questões no banco', num(estado.questoes.length), `${num(estado.meta.provas.length)} provas`)}
-      ${ui.kpiHTML('Já resolvidas', num(resolvidas), `${pct(estado.questoes.length ? resolvidas / estado.questoes.length : 0)} do banco`)}
-      ${ui.kpiHTML('Aproveitamento', pct(est.pct), `${num(est.acertos)} certas · ${num(est.erros)} erradas`, true)}
-      ${ui.kpiHTML('Revisões para hoje', num(devidas.length), devidas.length ? 'clique em Revisão' : 'nada pendente')}
+        <section class="cartao treinar">
+          <h2>Treinar</h2>
+          ${treino('erradas', ui.icone('xis'), 'Minhas erradas', 'As que você errou na última vez', erradas)}
+          ${treino('nao_resolvidas', ui.icone('folha'), 'Nunca resolvidas', 'Questões que você ainda não viu', contar((id) => !status.resolvidas.has(id)))}
+          ${treino('favoritas', ui.icone('estrela'), 'Favoritas', 'As que você marcou com estrela', contar((id) => status.favoritas.has(id)))}
+          ${treino('anotadas', ui.icone('lapis'), 'Com anotação', 'Onde você deixou um lembrete', contar((id) => status.anotadas.has(id)))}
+          <details>
+            <summary>${ui.icone('caderno')}<span class="treino-txt">Prova inteira<small>O gabarito só aparece no fim, no modo prova</small></span></summary>
+            <div class="chips">${estado.meta.provas.map((p) => `<button type="button" class="chip" data-i="prova" data-valor="${esc(p.chave)}">${esc(p.banca)} ${esc(p.ciclo || p.ano)} · ${num(p.total)}</button>`).join('')}</div>
+          </details>
+        </section>
+      </div>
+
+      <section class="cartao">
+        <h2>Progresso nas grandes áreas</h2>
+        ${progressoPorArea(estado.meta.areas, estado.questoes, status.resolvidas).map((a) => {
+          const p = pct(a.total ? a.feitas / a.total : 0);
+          return `<button type="button" class="area" data-i="area" data-valor="${esc(a.nome)}">
+            <b>${esc(a.nome)}</b><span>${p}</span><small>${num(a.feitas)} de ${num(a.total)} questões resolvidas</small>
+            <span class="barra" aria-hidden="true"><span class="barra-preench" style="width:${p}"></span></span></button>`;
+        }).join('')}
+      </section>
     </div>
-
-    <section class="cartao">
-      <div class="cartao-cabeca"><h2>Começar rápido</h2><a class="btn btn-p" href="#/filtrar">Filtro completo</a></div>
-      <div class="grade grade-3">
-        ${atalho('erradas', 'Minhas erradas', 'Questões em que você errou na última tentativa')}
-        ${atalho('nao_resolvidas', 'Nunca resolvidas', 'Questões que você ainda não viu')}
-        ${atalho('favoritas', 'Favoritas', 'Marcadas com estrela')}
-        ${atalho('anotadas', 'Com anotação', 'Onde você deixou um lembrete')}
-      </div>
-      <div class="cartao-cabeca" style="margin-top:18px"><h3>Por grande área</h3></div>
-      <div class="chips">
-        ${estado.meta.areas.map((a) => `<button type="button" class="chip" data-i="area" data-valor="${esc(a.nome)}">${esc(a.nome)} · ${num(a.total)}</button>`).join('')}
-      </div>
-      <div class="cartao-cabeca" style="margin-top:18px"><h3>Prova inteira (modo prova)</h3></div>
-      <div class="chips">
-        ${estado.meta.provas.slice(0, 12).map((p) => `<button type="button" class="chip" data-i="prova" data-valor="${esc(p.chave)}">${esc(p.banca)} ${esc(p.ciclo || p.ano)} · ${num(p.total)}</button>`).join('')}
-      </div>
-    </section>
 
     ${cadernos.length ? `<section class="cartao">
       <div class="cartao-cabeca"><h2>Cadernos recentes</h2><a class="btn btn-p" href="#/cadernos">Ver todos</a></div>
@@ -90,17 +106,26 @@ export async function renderizar(raiz) {
 
 export function sair() { el = null; }
 
-function atalho(status, titulo, texto) {
-  return `<button type="button" class="cartao" style="text-align:left;cursor:pointer;box-shadow:none" data-i="status" data-valor="${status}">
-    <div class="caderno-nome">${esc(titulo)}</div>
-    <div class="caderno-meta">${esc(texto)}</div>
-  </button>`;
+function treino(status, icone, titulo, texto, n) {
+  return `<button type="button" class="treino" data-i="status" data-valor="${status}" ${n ? '' : 'disabled'}>
+    ${icone}<span class="treino-txt">${esc(titulo)}<small>${esc(texto)}</small></span><span class="treino-n">${num(n)}</span></button>`;
+}
+
+/** As revisões abrem no lugar da sessão atual: só pergunta se isso descartaria uma prova já começada. */
+async function fazerRevisoes() {
+  const s = ui.estado.prefs.sessao;
+  if (s && s.modo === 'prova' && Object.keys(s.respostas || {}).length) {
+    const ok = await ui.confirmar('Você tem uma prova em andamento. Se abrir as revisões agora, o que já marcou nela será perdido.', { titulo: 'Trocar a prova pelas revisões?', ok: 'Abrir as revisões', cancelar: 'Voltar' });
+    if (!ok) return;
+  }
+  await ui.iniciarSessao(revisoesDeHoje(), { titulo: 'Revisão de hoje', treino: true });
 }
 
 async function onClique(e) {
   const b = e.target.closest('[data-i]');
   if (!b) return;
   const tipo = b.dataset.i, valor = b.dataset.valor;
+  if (tipo === 'revisoes') return fazerRevisoes();
   const filtro = filtroVazio();
 
   if (tipo === 'caderno') {
