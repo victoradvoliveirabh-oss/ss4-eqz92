@@ -17,19 +17,22 @@ let cronometro = null;
 let inicioTela = 0;
 let resultadoProva = null;
 let refazendo = false;   // usuário pediu para responder de novo uma questão já respondida
+let respondidaEm = 0;    // instante da última resposta, para o toque duplo não pular o resultado
 let naTela = null;       // id da questão desenhada, para saber se é a mesma ao redesenhar
 
 export async function renderizar(raiz) {
   el = raiz;
   sessao = (ui.estado.prefs && ui.estado.prefs.sessao) || null;
-  if (!sessao || !Array.isArray(sessao.ids) || !sessao.ids.length) {
+  const ids = sessao && Array.isArray(sessao.ids) ? sessao.ids.filter((id) => ui.estado.porId.has(id)) : [];
+  if (!ids.length) {
+    sessao = null;
     el.innerHTML = ui.vazioHTML('Nenhuma sessão aberta',
       'Escolha um caderno ou monte um filtro para começar a resolver.',
       `<p style="margin-top:14px"><a class="btn btn-primario" href="#/filtrar">Filtrar questões</a>
        <a class="btn" href="#/cadernos">Meus cadernos</a></p>`);
     return;
   }
-  sessao.ids = sessao.ids.filter((id) => ui.estado.porId.has(id));
+  sessao.ids = ids;
   sessao.indice = Math.min(Math.max(0, sessao.indice || 0), sessao.ids.length - 1);
   sessao.respostas = sessao.respostas || {};
   inicioTela = Date.now();
@@ -57,6 +60,7 @@ function esquecerSessao() {
   marcada = null;
   revelado = false;
   refazendo = false;
+  respondidaEm = 0;
   naTela = null;
 }
 
@@ -239,6 +243,7 @@ async function onClique(e) {
   const q = questaoAtual();
   if (acao === 'ir') irPara(+b.dataset.i);
   else if (acao === 'anterior') irPara(sessao.indice - 1);
+  else if (acao === 'proxima' && Date.now() - respondidaEm < 400) return;
   else if (acao === 'seguinte' || acao === 'proxima') avancar();
   else if (acao === 'responder') await responder();
   else if (acao === 'refazer') { refazendo = true; revelado = false; marcada = null; desenhar(); }
@@ -292,6 +297,7 @@ async function responder() {
   await ui.sincronizarProgresso();
   refazendo = false;
   revelado = true;
+  respondidaEm = Date.now();
   desenhar();
   // Tela estreita: o tutor vem abaixo da questão, então a tela desce até ele. Nas demais, só garante o resultado à vista.
   const estreita = window.matchMedia && window.matchMedia('(max-width: 1099px)').matches;
@@ -307,6 +313,7 @@ function irPara(i) {
   marcada = null;
   revelado = false;
   refazendo = false;
+  respondidaEm = 0;
   salvarSessao();
   desenhar();
   ui.$('.sessao-info', el).scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -427,12 +434,15 @@ function teclado(e) {
   const q = questaoAtual();
   if (!q) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === 'Enter' && alvo instanceof Element && alvo.closest('a, summary')) return;
+  if (e.key === 'Enter' && alvo instanceof Element && alvo.closest('a, summary, button')) return;
   const letra = e.key.toUpperCase();
   if (/^[A-E]$/.test(letra) && q.alternativas.some((a) => a.letra === letra)) {
     e.preventDefault(); selecionar(letra); return;
   }
-  if (e.key === 'Escape') { const p = ui.$('.sessao-painel', el); if (p) p.open = false; }
+  if (e.key === 'Escape') {
+    const p = ui.$('.sessao-painel', el);
+    if (p && p.open) { p.open = false; ui.$('summary', p).focus(); }
+  }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); irPara(sessao.indice - 1); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); irPara(sessao.indice + 1); }
   else if (e.key === 'Enter') {
@@ -444,17 +454,11 @@ function teclado(e) {
 }
 
 /**
- * Avisos da extração (figura que faltou, gabarito preliminar, etc.).
- * Ficam gravados em revisao.observacoes pelas ferramentas do banco — é honesto
- * mostrá-los a quem está resolvendo, em vez de deixar a questão parecer completa.
+ * Avisa quando faltou algo do enunciado (ex.: imagem citada que não veio).
+ * As demais observações são notas internas de classificação, e várias entregam a resposta: não vão para a tela.
  */
 function avisoRevisaoHTML(q) {
   const r = q.revisao;
-  if (!r) return '';
-  const obs = String(r.observacoes || '').trim();
-  if (!obs) return '';
-  const grave = r.extracao_ok === false;
-  return `<div class="aviso-extracao${grave ? ' grave' : ''}">
-    <b>${grave ? 'Atenção' : 'Nota da extração'}:</b> ${esc(obs)}
-  </div>`;
+  if (!r || r.extracao_ok !== false || !r.observacoes) return '';
+  return `<div class="aviso-extracao"><b>Atenção:</b> ${esc(r.observacoes)}</div>`;
 }

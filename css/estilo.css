@@ -107,7 +107,6 @@ small { font-size: .86em; }
 }
 .pular:focus { left: 0; }
 
-.oculto { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Layout ---------- */
@@ -200,7 +199,6 @@ details[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
 .btn-perigo:hover { background: var(--vermelho-claro); border-color: var(--vermelho); }
 .btn-fantasma { background: transparent; border-color: transparent; color: inherit; }
 .btn-fantasma:hover { background: rgba(127,145,170,.16); border-color: transparent; }
-.btn-bloco { width: 100%; }
 .btn-p { min-height: 36px; padding: 5px 11px; font-size: .82rem; border-radius: var(--r-p); }
 .btn-g { min-height: 48px; padding: 10px 20px; font-size: 1rem; }
 
@@ -218,7 +216,6 @@ details[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
 
 .grade { display: grid; gap: 14px; }
 .grade-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.grade-3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .grade-4 { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
 
 .vazio {
@@ -295,14 +292,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--marca); }
 
 /* ---------- Página de filtro (2 colunas) ---------- */
 .filtro-layout { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
-@media (max-width: 1050px) { .filtro-layout { grid-template-columns: 1fr; } }
+@media (max-width: 1099px) { .filtro-layout { grid-template-columns: 1fr; } }
 
 .painel-filtros {
   background: var(--papel); border: 1px solid var(--linha); border-radius: var(--r-g);
   overflow: hidden; position: sticky; top: 16px;
   max-height: calc(100vh - 32px); display: flex; flex-direction: column;
 }
-@media (max-width: 1050px) { .painel-filtros { position: static; max-height: none; } }
+@media (max-width: 1099px) { .painel-filtros { position: static; max-height: none; } }
 .painel-cabeca {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 12px 14px; border-bottom: 1px solid var(--linha); background: var(--papel-2);
@@ -604,13 +601,11 @@ body.escuro .arvore mark { background: #5a4a12; color: #ffe9a8; }
   .questao, .cartao { box-shadow: none; border-color: #ccc; }
 }
 
-/* Aviso de extração dentro da questão (figura pendente, gabarito preliminar…) */
+/* Aviso de que faltou algo do enunciado (ex.: imagem) */
 .aviso-extracao {
-  border: 1px solid var(--linha-forte); border-left: 4px solid var(--tinta-3);
-  background: var(--papel-2); border-radius: var(--r-p);
-  padding: 9px 12px; margin-bottom: 14px; font-size: .82rem; color: var(--tinta-2);
+  border: 1px solid var(--ambar-borda); background: var(--ambar-claro); color: var(--ambar);
+  border-radius: var(--r-p); padding: 9px 12px; margin-bottom: 14px; font-size: .88rem;
 }
-.aviso-extracao.grave { border-color: var(--ambar-borda); border-left-color: var(--ambar); background: var(--ambar-claro); color: var(--ambar); }
 
 /* Links para os PDFs oficiais na caixa de gabarito */
 .links-fonte { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-left: 4px; }

@@ -446,6 +446,8 @@ console.log('Sessão de estudo');
   ui.estado.explicacoes = { S1: E };
   const comExplicacao = /Por que|Para guardar/;
   const abrir = async (idsSessao, op) => {
+    await S.salvarPreferencias({ sessao: null });
+    await ui.sincronizarProgresso();
     await ui.iniciarSessao(idsSessao, op);
     const tela = pagina();
     await estudo.renderizar(tela);
@@ -634,6 +636,73 @@ console.log('Sessão de estudo');
       await sessaoNova();
       assert.equal(tema.open, false, 'outra sessão abre fechado');
     } finally { estudo.sair(); ui.estado.explicacoes = explicacoesAntes; }
+  });
+
+  await teste('nota interna do banco nunca aparece; aviso de imagem que faltou aparece sempre', async () => {
+    const [a, b] = [ui.estado.porId.get('S1'), ui.estado.porId.get('S2')];
+    a.revisao = { extracao_ok: true, observacoes: 'Gabarito preliminar: D; definitivo: E.' };
+    b.revisao = { extracao_ok: false, observacoes: 'o enunciado cita imagem que não veio' };
+    try {
+      for (const modo of ['prova', 'estudo']) {
+        const t = await abrir(['S1', 'S2'], { titulo: 'Notas', modo, treino: true });
+        assert.doesNotMatch(t.innerHTML, /definitivo: E/);
+        await t.clicar({ e: 'seguinte' });
+        assert.match(t.innerHTML, /cita imagem que não veio/);
+        estudo.sair();
+      }
+    } finally { delete a.revisao; delete b.revisao; }
+  });
+
+  await teste('Enter num botão com foco não responde a questão', async () => {
+    const t = await abrir(['S1'], { titulo: 'Foco', treino: true });
+    marcar('b');
+    let impedido = false;
+    const botao = new globalThis.Element();
+    botao.matches = () => false;
+    botao.closest = (s) => (s.split(', ').includes('button') ? botao : null);
+    tecla({ key: 'Enter', target: botao, preventDefault() { impedido = true; } });
+    await new Promise((f) => setTimeout(f, 5));
+    assert.equal(impedido, false);
+    assert.doesNotMatch(t.innerHTML, /gabarito-caixa/);
+    estudo.sair();
+  });
+
+  await teste('toque duplo em "Responder" não pula o resultado', async () => {
+    const t = await abrir(['S1', 'S2'], { titulo: 'Duplo', treino: true });
+    marcar('b');
+    await t.clicar({ e: 'responder' });
+    await t.clicar({ e: 'proxima' });
+    assert.match(t.innerHTML, /Questão 1 de 2/);
+    await new Promise((f) => setTimeout(f, 450));
+    await t.clicar({ e: 'proxima' });
+    assert.match(t.innerHTML, /Questão 2 de 2/);
+    estudo.sair();
+  });
+
+  await teste('prova começada só é trocada por outra sessão com confirmação', async () => {
+    await abrir(['S1'], { titulo: 'Minha prova', modo: 'prova' });
+    marcar('b');
+    estudo.sair();
+    await ui.sincronizarProgresso();
+    const tentar = async (botao) => {
+      aberto = null;
+      const fim = ui.iniciarSessao(['S2'], { titulo: 'Outra' });
+      assert.ok(aberto, 'perguntou');
+      await aberto.clicar({ i: botao });
+      await fim;
+      return ui.estado.prefs.sessao.titulo;
+    };
+    assert.equal(await tentar(0), 'Minha prova');
+    assert.equal(await tentar(1), 'Outra');
+  });
+
+  await teste('sessão com questões que não existem mais oferece uma saída', async () => {
+    await S.salvarPreferencias({ sessao: { ids: ['SUMIU'], indice: 0, titulo: 'Velha', modo: 'estudo' } });
+    await ui.sincronizarProgresso();
+    const t = pagina();
+    await estudo.renderizar(t);
+    assert.match(t.innerHTML, /href="#\/filtrar"/);
+    estudo.sair();
   });
 
   await teste('voltar com o aviso de finalizar aberto fecha o aviso e guarda a prova', async () => {

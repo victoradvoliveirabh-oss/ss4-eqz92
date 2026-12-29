@@ -111,21 +111,11 @@ function treino(status, icone, titulo, texto, n) {
     ${icone}<span class="treino-txt">${esc(titulo)}<small>${esc(texto)}</small></span><span class="treino-n">${num(n)}</span></button>`;
 }
 
-/** As revisões abrem no lugar da sessão atual: só pergunta se isso descartaria uma prova já começada. */
-async function fazerRevisoes() {
-  const s = ui.estado.prefs.sessao;
-  if (s && s.modo === 'prova' && Object.keys(s.respostas || {}).length) {
-    const ok = await ui.confirmar('Você tem uma prova em andamento. Se abrir as revisões agora, o que já marcou nela será perdido.', { titulo: 'Trocar a prova pelas revisões?', ok: 'Abrir as revisões', cancelar: 'Voltar' });
-    if (!ok) return;
-  }
-  await ui.iniciarSessao(revisoesDeHoje(), { titulo: 'Revisão de hoje', treino: true });
-}
-
 async function onClique(e) {
   const b = e.target.closest('[data-i]');
   if (!b) return;
   const tipo = b.dataset.i, valor = b.dataset.valor;
-  if (tipo === 'revisoes') return fazerRevisoes();
+  if (tipo === 'revisoes') return ui.iniciarSessao(revisoesDeHoje(), { titulo: 'Revisão de hoje', treino: true });
   const filtro = filtroVazio();
 
   if (tipo === 'caderno') {

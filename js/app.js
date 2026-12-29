@@ -71,6 +71,7 @@ export function atualizarBadges() {
 
 function ligarShell() {
   document.addEventListener('click', (e) => {
+    if (e.target.closest('.pular')) { e.preventDefault(); ui.$('#conteudo').focus(); return; } // o endereço com # é das telas
     const b = e.target.closest('[data-acao]');
     if (b && b.dataset.acao === 'alternar-tema') { alternarTema(); return; }
     const img = e.target.closest('[data-ampliar]');

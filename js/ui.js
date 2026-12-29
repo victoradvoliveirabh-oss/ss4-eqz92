@@ -226,6 +226,12 @@ export function navegar(hash) {
 /** treino: true faz a questão já respondida antes abrir em branco, para tentar de novo. */
 export async function iniciarSessao(ids, { titulo = 'Estudo', modo = 'estudo', indice = 0, cadernoId = null, treino = false } = {}) {
   if (!ids || !ids.length) { toast('Nenhuma questão para resolver.', 'aviso'); return; }
+  // Só uma sessão fica aberta por vez: trocar uma prova já começada apagaria o que foi marcado nela.
+  const atual = estado.prefs.sessao;
+  if (atual && atual.modo === 'prova' && Object.keys(atual.respostas || {}).length) {
+    const ok = await confirmar('Você tem uma prova em andamento. Se abrir outra sessão agora, o que já marcou nela será perdido.', { titulo: 'Deixar a prova?', ok: 'Abrir a outra', cancelar: 'Voltar' });
+    if (!ok) return;
+  }
   await storage.salvarPreferencias({
     sessao: { ids, indice, titulo, modo, cadernoId, treino, respostas: {}, criadaEm: Date.now(), tempoMs: 0 },
   });
