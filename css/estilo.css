@@ -22,7 +22,7 @@
   --ambar:        #8a5200;
   --ambar-claro:  #fdf2dc;
   --ambar-borda:  #ecd09a;
-  --medio:        var(--medio);
+  --medio:        #d19a00;
   --sobre:        #ffffff;   /* letra sobre cor cheia */
   --sobre-acao:   #ffffff;
 
@@ -209,7 +209,7 @@ details[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
   background: var(--papel); border: 1px solid var(--linha); border-radius: var(--r-g);
   padding: 18px;
 }
-.cartao + .cartao { margin-top: 14px; }
+.cartao + .cartao, .grade + .cartao { margin-top: 14px; }
 .cartao-cabeca {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin: -4px 0 12px;

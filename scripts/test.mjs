@@ -715,6 +715,13 @@ await teste('os dois menus levam às cinco seções, e todo ícone usado existe'
   assert.ok(usados.length > 10);
   for (const n of usados) assert.ok(html.includes(`id="ic-${n}"`), `ícone ${n}`);
 });
+await teste('toda cor usada nas telas tem valor de verdade', () => {
+  const css = fs.readFileSync(path.join(RAIZ, 'css', 'estilo.css'), 'utf8');
+  const js = fs.readdirSync(path.join(RAIZ, 'js')).map((f) => fs.readFileSync(path.join(RAIZ, 'js', f), 'utf8')).join('\n');
+  const definidas = new Map([...css.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]));
+  for (const [, v] of (css + js).matchAll(/var\((--[\w-]+)/g)) assert.ok(v === '--nivel' || definidas.has(v), `${v} sem valor`);
+  for (const [v, valor] of definidas) assert.ok(!valor.includes(`var(${v})`), `${v} aponta para si mesma`);
+});
 await teste('letras legíveis nos temas claro e escuro (contraste 4,5)', () => {
   const css = fs.readFileSync(path.join(RAIZ, 'css', 'estilo.css'), 'utf8');
   const cores = (seletor) => Object.fromEntries([...css.match(new RegExp(`(?:^|\\n)${seletor} \\{([\\s\\S]*?)\\n\\}`))[1].matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})\b/gi)].map((m) => [m[1], m[2]]));
