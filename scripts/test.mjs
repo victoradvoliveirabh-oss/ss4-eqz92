@@ -776,6 +776,15 @@ await teste('o caderno pronto não oferece refazer pelo filtro, que o trocaria p
   assert.ok(!botoes(S.CADERNO_RESOLUCOES).includes('atualizar') && !botoes(S.CADERNO_RESOLUCOES).includes('editar'));
   assert.ok(botoes(S.CADERNO_RESOLUCOES).includes('continuar'));
 });
+await teste('questão que cita figura traz a figura ou avisa que ela falta', () => {
+  const banco = JSON.parse(fs.readFileSync(new URL('../data/questoes.json', import.meta.url), 'utf8'));
+  const meta = JSON.parse(fs.readFileSync(new URL('../data/meta.json', import.meta.url), 'utf8'));
+  for (const x of banco) for (const nome of x.imagens) assert.ok(fs.existsSync(new URL('../img/' + nome, import.meta.url)), x.id + ' sem ' + nome);
+  const citam = banco.filter((x) => /seguinte (traçado|partograma|ECG|gráfico|imagem)|\(ECG\) é o seguinte|ritmo mostrado a seguir|A seguir está o eletro|apresentado em seguida|imagem a seguir|radiografia do tórax:\s*assinale/i.test(x.enunciado));
+  assert.ok(citam.length >= 12);
+  assert.deepEqual(citam.filter((x) => !x.imagens.length && x.revisao?.extracao_ok !== false).map((x) => x.id), []);
+  assert.equal(meta.comImagem, banco.filter((x) => x.imagens.length).length);
+});
 await teste('questões com resolução saem agrupadas por grande área', () => {
   const lista = [q('1', { grande_area: 'Pediatria' }), q('2'), q('3', { grande_area: 'Pediatria' }), q('4')];
   assert.deepEqual(ui.idsComResolucao(lista, { 1: E, 3: E, 4: E }), ['4', '1', '3']);
