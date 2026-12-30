@@ -7033,6 +7033,440 @@
         "hoje": "O protocolo aprovado em outubro de 2026 recomenda margem de 0,5 a 1 cm e consulta anual no estádio 0. Ele substituiu a diretriz de 2022, que dispensava o seguimento nesse estádio. A resposta da questão não muda: 1 cm com margens livres é suficiente nas duas épocas."
       },
       "conferencia": null
+    },
+    "ENARE-2020-007": {
+      "gabarito": "E",
+      "alternativas": {
+        "A": "Errada. Resposta orientada vale 5 pontos. A soma daria 3 + 6 + 5 = 14, e não 12.",
+        "B": "Errada. Sons incompreensíveis valem 2 pontos. O total seria 11.",
+        "C": "Errada. Sem nenhuma resposta verbal, o paciente marca 1 ponto nesse item. O total seria 10.",
+        "D": "Errada. É a pegadinha mais próxima: a conversa confusa vale 4 pontos e levaria o total a 13.",
+        "E": "Abrir os olhos à voz vale 3 e obedecer a ordens vale 6, o que soma 9. Para chegar a 12 faltam 3 pontos, que correspondem a palavras inapropriadas."
+      },
+      "guardar": "Verbal no Glasgow: orientado 5, confuso 4, palavras inapropriadas 3, sons 2, nenhuma 1.",
+      "tema": "A escala de Glasgow soma três respostas: ocular (até 4), verbal (até 5) e motora (até 6). Quando a questão dá o total e dois itens, basta subtrair: 12 - 3 - 6 = 3. A dúvida costuma ficar entre confuso e palavras inapropriadas. O paciente confuso conversa e responde às perguntas, mas erra dados como tempo e lugar. Nas palavras inapropriadas, dá para entender as palavras, mas elas não formam uma resposta adequada. Nos sons incompreensíveis, não há palavra reconhecível.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Escala de coma de Glasgow (Manual MSD, versão para profissionais)",
+          "url": "https://www.msdmanuals.com/pt/profissional/multimedia/table/escala-de-coma-de-glasgow",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Protocolos de Suporte Básico de Vida, SAMU 192 (Ministério da Saúde, 2016)",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolo_suporte_basico_vida.pdf",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2021-028": {
+      "gabarito": "D",
+      "alternativas": {
+        "A": "Correta, por isso não é a resposta. A tala ou o realinhamento podem mudar a perfusão e a função dos nervos. Por isso, pulso, perfusão, sensibilidade e movimento são checados antes e depois.",
+        "B": "Correta, por isso não é a resposta. Deformidade com ferida profunda no mesmo segmento deve ser tratada como fratura exposta, e a profilaxia do tétano faz parte do cuidado.",
+        "C": "Correta, por isso não é a resposta. Com o paciente estável, a perna é imobilizada na avaliação secundária. A tala deve pegar a articulação acima e a abaixo da fratura.",
+        "D": "É a afirmação errada, por isso é a resposta. A avaliação primária procura e trata ameaças imediatas à vida. A radiografia da perna fica para o segundo tempo e nunca deve atrasar a reanimação."
+      },
+      "guardar": "Radiografia de membro é da avaliação secundária; a primária cuida do que mata agora.",
+      "tema": "Deformidade com ferida no mesmo segmento é fratura exposta até prova em contrário. Como o paciente está estável e sem sangramento importante, a perna espera a avaliação primária, que segue a sequência ABCDE. As radiografias de rotina dessa fase são as de tórax, pelve e coluna cervical, além do FAST, o ultrassom rápido do trauma. A imagem do membro vem depois, em duas incidências e com as articulações vizinhas. Na perna, faz-se curativo estéril e imobilização, e o antibiótico na veia começa cedo (cefalosporina de primeira geração nos tipos I e II de Gustilo-Anderson), junto com a profilaxia do tétano. A lavagem com desbridamento vem depois, no centro cirúrgico. A armadilha é deixar a lesão mais visível passar à frente do ABCDE.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Diagnóstico e manejo das lesões ortopédicas em pacientes politraumatizados (Revista HCPA, 2009)",
+          "url": "https://seer.ufrgs.br/index.php/hcpa/article/download/2984/5806/32265",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Abordagem ao paciente com trauma (Manual MSD, versão para profissionais)",
+          "url": "https://www.msdmanuals.com/pt/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/abordagem-ao-paciente-com-trauma/abordagem-ao-paciente-com-trauma",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Protocolos de Suporte Básico de Vida, SAMU 192 (Ministério da Saúde, 2016)",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolo_suporte_basico_vida.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Visão geral das fraturas (Manual MSD, versão para profissionais)",
+          "url": "https://www.msdmanuals.com/pt/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/fraturas/vis%C3%A3o-geral-das-fraturas",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Fraturas expostas: classificação e manejo (Berg e colaboradores, BVS)",
+          "url": "https://docs.bvsalud.org/biblioref/2018/04/882666/fraturas-expostas-classificacao-e-manejo.pdf",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2022-006": {
+      "gabarito": "D",
+      "alternativas": {
+        "A": "Errada. A sequência está boa, mas o antibiótico não é o de escolha. A ceftriaxona é de terceira geração, e na fratura tipo I a primeira opção é uma cefalosporina de primeira geração.",
+        "B": "Errada. A profilaxia que o caso pede é contra o tétano, não contra a raiva. Além disso, a limpeza e o desbridamento devem ser feitos no centro cirúrgico, e não trocados por uma redução local.",
+        "C": "Errada. O antibiótico deve começar o quanto antes, sem esperar a indução anestésica. A vancomicina não é a primeira escolha no tipo I, e faltou a profilaxia do tétano.",
+        "D": "Reúne os passos na ordem certa: cefalosporina de primeira geração, proteção contra o tétano e, depois, lavagem com desbridamento e redução no centro cirúrgico.",
+        "E": "Errada. O problema principal é a ordem: a redução definitiva não vem antes da limpeza, para não levar contaminação aos tecidos profundos. A ciprofloxacina também não é a primeira escolha."
+      },
+      "guardar": "Exposta tipo I: cefalosporina de 1ª geração, tétano, lavagem e desbridamento, depois redução.",
+      "tema": "No tipo I de Gustilo-Anderson, a ferida tem menos de 1 cm e há pouca lesão de partes moles. Mesmo pequena, ela liga o osso ao meio externo e traz risco de infecção. O antibiótico é iniciado logo na chegada: cefalosporina de primeira geração nos tipos I e II, com aminoglicosídeo somado no tipo III. A situação vacinal contra o tétano é checada, e a imunoglobulina entra quando indicada. Na emergência, retira-se só a sujeira grosseira, cobre-se a ferida e imobiliza-se o membro. Uma deformidade grave pode ser alinhada, sem buscar a redução anatômica. A lavagem abundante e o desbridamento são feitos no centro cirúrgico, sob anestesia.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Fraturas expostas: classificação e manejo (Berg e colaboradores, BVS)",
+          "url": "https://docs.bvsalud.org/biblioref/2018/04/882666/fraturas-expostas-classificacao-e-manejo.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Fratura exposta da diáfise da tíbia no adulto (Projeto Diretrizes, AMB/CFM, 2007)",
+          "url": "https://www.saudedireta.com.br/docsupload/133132975518-Fratura_Ex.Dia.Tib.Ad.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Diretriz Fratura Exposta, DIR-UUE-19 (Círculo Saúde, 2024)",
+          "url": "https://circulosaude.com.br/download/downloads/c3b91be4d0b45a5665aa8b164599c27f.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Visão geral das fraturas (Manual MSD, versão para profissionais)",
+          "url": "https://www.msdmanuals.com/pt/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/fraturas/vis%C3%A3o-geral-das-fraturas",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": "O ponto discutível é o antibiótico. A diretriz da AMB/CFM de 2007 recomenda cefalosporina nos tipos I e II, mas também cita a ciprofloxacina ao falar de antibiótico único nesses casos. Já o Manual MSD dá como exemplo um esquema mais amplo, com cefalosporina de segunda geração e aminoglicosídeo. Assim, o antibiótico sozinho não basta para descartar a alternativa E. O que a afasta com mais segurança é propor a redução imediata antes da lavagem e do desbridamento.",
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENAMED-2025-053": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Errada. O hematoma subdural agudo costuma ter forma de crescente, e a imagem mostra uma lente. Aguardar também seria perigoso, porque o paciente rebaixou e tem uma pupila dilatada.",
+        "B": "Errada. A tomografia mostra uma coleção densa e bem delimitada, encostada no osso. A contusão seria uma lesão dentro do próprio tecido cerebral.",
+        "C": "A imagem mostra uma coleção branca em forma de lente, junto ao osso, do lado esquerdo. O paciente estava lúcido, piorou de repente e dilatou a pupila do mesmo lado, sinal de herniação. A conduta é evacuar o hematoma com urgência.",
+        "D": "Errada. O sangue está entre o osso e o cérebro, não dentro do parênquima. Anticonvulsivante e espera não resolvem a compressão que está causando a herniação."
+      },
+      "guardar": "Lente na TC + piora após período lúcido + anisocoria = hematoma epidural e cirurgia já.",
+      "tema": "O hematoma epidural fica entre o osso e a dura-máter. A causa clássica é a ruptura da artéria meníngea média. O paciente pode passar por um intervalo lúcido e piorar em minutos ou horas, como aconteceu aqui. Na tomografia, o epidural tem forma de lente, e o subdural agudo tem forma de crescente. A pupila dilatada do mesmo lado da lesão indica herniação. Coma (Glasgow até 8) com anisocoria pede evacuação cirúrgica o mais rápido possível, e volume acima de 30 cm³ indica cirurgia com qualquer Glasgow. Só dá para observar se o hematoma for pequeno (menos de 30 cm³, menos de 15 mm de espessura e desvio da linha média menor que 5 mm), com Glasgow acima de 8 e sem déficit focal.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Traumatismo cranioencefálico (Manual MSD, versão para profissionais)",
+          "url": "https://www.msdmanuals.com/pt/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/traumatismo-cranioencef%C3%A1lico-tce/traumatismo-cranioencef%C3%A1lico-tce",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Surgical management of acute epidural hematomas, resumo da diretriz (Neurosurgery, 2006; página da Weill Cornell)",
+          "url": "https://cbic.weill.cornell.edu/publications/surgical-management-acute-epidural-hematomas",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Análise epidemiológica de 210 casos de hematoma extradural traumático tratados cirurgicamente (Revista do Colégio Brasileiro de Cirurgiões, SciELO, 2012)",
+          "url": "https://www.scielo.br/j/rcbc/a/MLmTrw6TdKjPrtztgTBGLWK/?lang=en",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENAMED-2025-067": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Errada. Procurar e pinçar o vaso no meio do sangramento pode lesar o nervo que corre ao lado da artéria. A compressão vem antes, e a albumina não é a escolha para a reposição inicial.",
+        "B": "Errada. O erro principal é dissecar e pinçar o vaso na rua, em vez de comprimir. Para repor volume, usa-se cristaloide como o soro fisiológico, sem necessidade de solução com glicose.",
+        "C": "Primeiro se comprime a ferida. Se não parar, o torniquete vai acima dela e fora da articulação. Há sinais de choque e não há sangue disponível, então o soro fisiológico é a opção para iniciar a reposição.",
+        "D": "Errada. O controle do sangramento está correto, mas a albumina estraga a alternativa. Na fase inicial do choque hemorrágico, a reposição é feita com cristaloides."
+      },
+      "guardar": "Sangramento de membro: comprimir; se não parar, torniquete proximal e fora da articulação.",
+      "tema": "Sangue pulsátil e em grande volume sugere lesão de artéria. Palidez, pele fria, suor, taquicardia e pressão de 90 x 50 mmHg mostram choque hemorrágico. O primeiro passo é a compressão direta da ferida. Se ela falhar, aplica-se o torniquete acima da lesão, sem pegar a articulação, apertado até o sangramento parar, e anota-se o horário. O soro fisiológico ajuda a manter a circulação, mas em volume restrito e sem atrasar o transporte. Quem resolve é o controle definitivo do vaso no hospital. A armadilha das alternativas é misturar uma parte certa, como o torniquete, com um líquido inadequado.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Protocolos de Suporte Básico de Vida, SAMU 192 (Ministério da Saúde, 2016)",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolo_suporte_basico_vida.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Manual de protocolos operacionais do SAMU 192 São Paulo para as equipes de URAM, SBV e SBV-E, procedimento 091 (Secretaria Municipal da Saúde de São Paulo, 2026)",
+          "url": "https://prefeitura.sp.gov.br/documents/d/saude/manual-sbv-sbv-e-2026-atualizado-10-03-2026-pdf-1",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition (Critical Care, 2023)",
+          "url": "https://ccforum.biomedcentral.com/articles/10.1186/s13054-023-04327-7",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Abordagem ao paciente com trauma (Manual MSD, versão para profissionais)",
+          "url": "https://www.msdmanuals.com/pt/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/abordagem-ao-paciente-com-trauma/abordagem-ao-paciente-com-trauma",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Trauma! Extremity Arterial Hemorrhage (Life in the Fast Lane)",
+          "url": "https://litfl.com/trauma-extremity-arterial-hemorrhage/",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2022-074": {
+      "gabarito": "D",
+      "alternativas": {
+        "A": "Correta, por isso não é a resposta. O sangramento externo aparece no exame físico. O interno costuma precisar de imagem, como ultrassom ou tomografia.",
+        "B": "Correta, por isso não é a resposta. Soro e sangue ganham tempo, mas não fecham o vaso. Quanto antes o sangramento for controlado, maior a chance de sobreviver.",
+        "C": "Correta, por isso não é a resposta. Pinçar sem enxergar o vaso é desaconselhado, porque estruturas vizinhas podem ser lesadas. Muitas vezes há um nervo ao lado da artéria.",
+        "D": "É a afirmação errada, por isso é a resposta. Em regra, a primeira medida é a compressão direta da ferida. O torniquete entra quando ela não controla o sangramento do membro ou não pode ser feita."
+      },
+      "guardar": "Hemorragia externa: compressão direta primeiro; torniquete se ela falhar ou for inviável.",
+      "tema": "No sangramento externo de um membro, a compressão direta é a primeira opção e controla a maioria dos casos. Se o sangue continuar, usa-se o torniquete acima da ferida, com o horário anotado. O protocolo do SAMU sugere não passar de duas horas. Pinçar às cegas deve ser evitado. A reposição de volume acontece em paralelo, sem substituir o controle do vaso. A armadilha é a expressão \"primeira medida\": o torniquete é útil, mas a questão cobra a ordem.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Protocolos de Suporte Básico de Vida, SAMU 192 (Ministério da Saúde, 2016)",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolo_suporte_basico_vida.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Abordagem ao paciente com trauma (Manual MSD, versão para profissionais)",
+          "url": "https://www.msdmanuals.com/pt/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/abordagem-ao-paciente-com-trauma/abordagem-ao-paciente-com-trauma",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition (Critical Care, 2023)",
+          "url": "https://ccforum.biomedcentral.com/articles/10.1186/s13054-023-04327-7",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Trauma! Extremity Arterial Hemorrhage (Life in the Fast Lane)",
+          "url": "https://litfl.com/trauma-extremity-arterial-hemorrhage/",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Approach to Extremity Vascular Injury (Vanderbilt, Open Manual of Surgery)",
+          "url": "https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Approach%20to%20Extremity%20Vascular%20Injury.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Tourniquet Use Recommendations from the American College of Surgeons (ACEP Now, 2015)",
+          "url": "https://acepnow.com/article/tourniquet-use-recommendations-from-the-american-college-of-surgeons/2",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Effectiveness and safety of tourniquet utilization for civilian vascular extremity trauma in the pre-hospital settings: a systematic review and meta-analysis (World Journal of Emergency Surgery, 2024)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10949629/",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": "O gabarito segue a sequência clássica, a mesma do SAMU: comprimir e, se falhar, usar o torniquete. Há exceções. O Colégio Americano de Cirurgiões recomenda o torniquete quando a compressão é ineficaz ou impraticável, e no ambiente militar ele costuma ser a primeira medida. A diretriz europeia de 2023 o considera necessário para o controle completo em membro muito destruído, amputação traumática, ferida penetrante ou explosão. Como o enunciado fala em sangramento intenso, a alternativa D pode gerar discussão, mas não descreve nada que impeça a compressão.",
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2020-008": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Errada. É o contrário: o estômago é lesado com mais frequência no trauma penetrante. Em uma série brasileira de pacientes operados, foram 23% dos casos penetrantes e 5% dos fechados.",
+        "B": "Errada. Grau II é a laceração com menos de 50% da circunferência. Acima disso, já é pelo menos grau III.",
+        "C": "Amilase alta depois de um trauma fechado levanta a suspeita de lesão do duodeno ou do pâncreas. Ela não confirma o diagnóstico, porque é pouco específica, mas pede investigação.",
+        "D": "Errada. A lesão do pâncreas é rara e costuma vir acompanhada de outras lesões. Quando é leve e o paciente está estável, pode ser tratada sem cirurgia.",
+        "E": "Errada. No trauma penetrante, o intestino delgado é o órgão mais atingido, e não o quarto."
+      },
+      "guardar": "Amilase alta no trauma fechado: procure lesão de duodeno. Amilase normal não exclui.",
+      "tema": "Duodeno e pâncreas ficam em posição profunda, e a lesão pode dar poucos sinais no começo. Suspeite quando houver golpe direto na parte alta do abdome, marca de cinto acima do umbigo ou dor que surge horas depois. A amilase ajuda a levantar a suspeita, mas é pouco específica e pode estar normal, por isso medidas repetidas a cada 6 horas informam mais do que um valor isolado. No paciente estável, o exame principal é a tomografia com contraste. Instabilidade ou peritonite indicam cirurgia imediata. Guarde também a ordem dos órgãos: no trauma fechado, baço, fígado e depois vísceras ocas, em geral o delgado; no penetrante, o delgado vem primeiro.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Duodeno-pancreatic and extrahepatic biliary tree trauma: WSES-AAST guidelines (World Journal of Emergency Surgery, 2019)",
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-019-0278-6",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Perfil epidemiológico de trauma abdominal submetido à laparotomia exploradora (ABCD, Arquivos Brasileiros de Cirurgia Digestiva, 2007)",
+          "url": "https://scielo.br/pdf/abcd/v20n2/09.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "The spectrum and outcome of blunt trauma related enteric hollow visceral injury (Annals of the Royal College of Surgeons of England, 2018)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958856/",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Retrospective Analysis of Duodenal Injuries: A Comprehensive Overview (Saudi Journal of Gastroenterology, 2011)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3099062/",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Visão geral do trauma abdominal (Manual MSD, versão para profissionais)",
+          "url": "https://www.msdmanuals.com/pt/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/trauma-abdominal/vis%C3%A3o-geral-do-trauma-abdominal",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Assessment of abdominal trauma in adults (BMJ Best Practice)",
+          "url": "https://bestpractice.bmj.com/topics/en-gb/1187",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": "O valor da amilase é discutido. A diretriz WSES-AAST de 2019 usa a amilase e a lipase repetidas para apoiar a suspeita de lesão de duodeno e pâncreas. Já o Manual MSD não recomenda dosar enzimas pancreáticas no trauma abdominal, por serem pouco sensíveis e pouco específicas. Para a prova, vale a ideia do gabarito: amilase alta aumenta a suspeita, mas não fecha nem afasta o diagnóstico.",
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2024-066": {
+      "gabarito": "A",
+      "alternativas": {
+        "A": "A fase ebb começa minutos após o trauma. É o período do choque, com instabilidade hemodinâmica, queda da temperatura e menor consumo de oxigênio.",
+        "B": "Errada. O hormônio do crescimento já sobe nas primeiras horas após o trauma. Só que o corpo fica resistente a ele e o IGF-1, que faria o efeito anabólico, cai. Na fase de fluxo predomina a quebra de proteínas.",
+        "C": "Errada. Leucina e lisina são os dois aminoácidos exclusivamente cetogênicos. O esqueleto de carbono delas não serve para produzir glicose.",
+        "D": "Errada. A interleucina-10 é anti-inflamatória. Entre as pró-inflamatórias estão TNF, IL-1, IL-6 e IL-8."
+      },
+      "guardar": "Ebb: precoce, frio e hipodinâmico. Flow: depois, quente, hipermetabólico e catabólico.",
+      "tema": "A resposta ao trauma tem duas fases clássicas. A ebb surge em minutos e dura horas: o corpo economiza energia, esfria e consome menos oxigênio, em meio à instabilidade do choque. A flow vem depois da compensação do choque, com aumento do metabolismo, do consumo de oxigênio e do catabolismo. Cortisol e catecolaminas fazem o músculo liberar aminoácidos, que o fígado usa para produzir glicose. Leucina e lisina não entram nessa conta, por serem só cetogênicas. As armadilhas são trocar as características das fases e chamar a IL-10 de inflamatória.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Metabolic changes after polytrauma: an imperative for early nutritional support (World Journal of Emergency Surgery, 2006)",
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/1749-7922-1-29",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "A review of metabolic staging in severely injured patients (Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine, 2010)",
+          "url": "https://sjtrem.biomedcentral.com/articles/10.1186/1757-7241-18-27",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Resposta metabólica ao trauma (Journal of Surgical and Clinical Research, UFRN, 2017)",
+          "url": "https://periodicos.ufrn.br/jscr/article/download/13036/8923/39350",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Elevations in growth hormone and glucagon-like peptide-2 levels on admission are associated with increased mortality in trauma patients (Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine, 2016)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5050752/",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Amino Acids: Degradation and Synthesis (Lippincott Illustrated Reviews: Biochemistry, 8ª ed., página da Washington State University)",
+          "url": "https://learning.medicine.wsu.edu/wp-content/uploads/sites/4/2024/08/2024-20a-aminoacids-degred.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Anterior pituitary function in critical illness (Endocrine Connections, 2019)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6709544/",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": "A alternativa B pode gerar dúvida. Uma revisão brasileira de 2017 descreve o hormônio do crescimento como anabólico para as proteínas, com estímulo à síntese no músculo e no fígado. O que pesa contra a alternativa é o momento (ele sobe logo após o trauma) e a resistência à sua ação na fase aguda, com IGF-1 baixo e predomínio de catabolismo.",
+      "mudanca": null,
+      "conferencia": null
+    },
+    "ENARE-2024-023": {
+      "gabarito": "C",
+      "alternativas": {
+        "A": "Errada. A cirurgia de Warren é uma derivação entre a veia esplênica e a renal, usada na hipertensão portal com varizes. Não trata um baço rompido e sangrando.",
+        "B": "Errada. A embolização é um recurso para o paciente estável ou que responde rápido à reposição. Com queda rápida da pressão e irritação peritoneal, o caminho é a cirurgia.",
+        "C": "O tratamento conservador falhou: há queda da pressão, taquicardia, irritação peritoneal e mais sangue no abdome. É preciso operar já e retirar o baço para parar o sangramento.",
+        "D": "Errada. Vigiar mais de perto não controla o sangramento. O tratamento conservador só vale enquanto o paciente está estável e sem peritonite.",
+        "E": "Errada. Líquidos e sangue dão suporte a caminho da cirurgia, mas não substituem o controle da hemorragia. O erro é manter o paciente em observação."
+      },
+      "guardar": "Trauma de baço: quem decide é a hemodinâmica. Instável ou com peritonite, opera.",
+      "tema": "Uma lesão esplênica grau II em paciente estável pode ser tratada sem cirurgia, com monitorização. Por isso a conduta inicial estava correta. O plano muda quando surgem instabilidade, peritonite ou falha do tratamento conservador. Este adolescente tem os três sinais, com aumento do hemoperitônio na nova tomografia. A embolização ajuda no paciente estável, em especial quando a tomografia mostra extravasamento de contraste. A armadilha é se prender ao grau da lesão: mesmo uma lesão pequena pede cirurgia se o paciente ficar instável.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Splenic trauma: WSES classification and guidelines for adult and pediatric patients (World Journal of Emergency Surgery, 2017)",
+          "url": "https://wjes.biomedcentral.com/articles/10.1186/s13017-017-0151-4",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Venous drainage from the tail of the pancreas to the lienal vein and its relationship with the distal splenorenal shunt selectivity (Acta Cirúrgica Brasileira, SciELO, 2010)",
+          "url": "https://scielo.br/j/acb/a/kxJgWJtpD5byD83RXZ7Ksrx/?lang=en",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": null,
+      "mudanca": null,
+      "conferencia": null
+    },
+    "PSU-MG-2021-029": {
+      "gabarito": "B",
+      "alternativas": {
+        "A": "Errada. O omento para fora prova que a faca entrou na cavidade. Fechar a pele e observar pode esconder uma víscera perfurada, ainda mais com dor abdominal difusa.",
+        "B": "A evisceração mostra que o peritônio foi atravessado, e a dor difusa sugere irritação peritoneal. O risco de lesão interna é alto, por isso se indica explorar o abdome com urgência.",
+        "C": "Errada. O lavado ajuda quando há dúvida sobre a necessidade de operar. Aqui a indicação já existe, e o exame só atrasaria a cirurgia.",
+        "D": "Errada. A tomografia pode deixar passar lesão de intestino. Um resultado normal não afastaria a cirurgia neste caso."
+      },
+      "guardar": "Facada com evisceração e dor abdominal difusa: laparotomia de urgência.",
+      "tema": "Na ferida abdominal por arma branca, três achados costumam levar direto à cirurgia: instabilidade, peritonite e evisceração. Quando só o omento sai, alguns serviços observam casos selecionados, mas não com dor difusa como aqui. O tamanho do omento exposto não tranquiliza: a sua saída já mostra que a cavidade foi aberta, e o risco de lesão interna fica em torno de 70%. Até a cirurgia, o conteúdo não deve ser empurrado para dentro: cobre-se com compressa estéril úmida. A armadilha é a palavra \"discreta\", que tenta fazer a lesão parecer simples.",
+      "fontes": [
+        {
+          "tipo": "medica",
+          "titulo": "Mandatory Laparotomy in Penetrating Abdominal Injuries with Omental Evisceration: Experience in a Major Trauma Center in the Philippines (Cureus, 2019)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823020/",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Approach to Penetrating Abdominal Trauma (Vanderbilt, Open Manual of Surgery)",
+          "url": "https://www.vumc.org/global-surgical-atlas/sites/default/files/public_files/PDF/Approach%20to%20Penetrating%20Abdominal%20Trauma.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Do patients with penetrating abdominal stab wounds require laparotomy? (Archives of Trauma Research, 2013)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3876513/",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Protocolos de Suporte Básico de Vida, SAMU 192 (Ministério da Saúde, 2016)",
+          "url": "https://bvsms.saude.gov.br/bvs/publicacoes/protocolo_suporte_basico_vida.pdf",
+          "lida_em": "2026-12-30"
+        },
+        {
+          "tipo": "medica",
+          "titulo": "Visão geral do trauma abdominal (Manual MSD, versão para profissionais)",
+          "url": "https://www.msdmanuals.com/pt/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/trauma-abdominal/vis%C3%A3o-geral-do-trauma-abdominal",
+          "lida_em": "2026-12-30"
+        }
+      ],
+      "divergencia": "A saída isolada de omento não é indicação absoluta de cirurgia para todos os autores. Alguns serviços aceitam observação em pacientes selecionados, estáveis e com exame abdominal sem alterações. Este paciente tem dor abdominal difusa, o que favorece a laparotomia indicada no gabarito.",
+      "mudanca": null,
+      "conferencia": null
     }
   }
 }
