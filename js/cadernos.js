@@ -33,7 +33,8 @@ function desenhar() {
   el.addEventListener('click', onClique);
 }
 
-function cartao(c) {
+export function cartao(c) {
+  const pronto = c.id === storage.CADERNO_RESOLUCOES; // mantido pelo site, não vem de filtro
   const ids = (c.ids || []).filter((id) => ui.estado.porId.has(id));
   const r = resumoIds(ids, ui.estado.status);
   const pos = Math.min(c.indice || 0, Math.max(0, ids.length - 1));
@@ -42,7 +43,7 @@ function cartao(c) {
     <div class="caderno-cabeca">
       <div>
         <div class="caderno-nome">${esc(c.nome)}</div>
-        <div class="caderno-meta">${num(ids.length)} questões · ${criterios} ${criterios === 1 ? 'critério' : 'critérios'} · atualizado em ${ui.fmtData(c.atualizadoEm)}</div>
+        <div class="caderno-meta">${num(ids.length)} questões · ${pronto ? 'novas resoluções entram sozinhas' : `${criterios} ${criterios === 1 ? 'critério' : 'critérios'}`} · atualizado em ${ui.fmtData(c.atualizadoEm)}</div>
       </div>
       <span class="selo">${r.resolvidas ? pct(r.andamento) + ' feito' : 'novo'}</span>
     </div>
@@ -59,8 +60,8 @@ function cartao(c) {
       <button type="button" class="btn btn-p" data-c="pendentes" data-id="${esc(c.id)}" ${r.pendentes ? '' : 'disabled'}>Só as ${num(r.pendentes)} pendentes</button>
       <button type="button" class="btn btn-p" data-c="erradas" data-id="${esc(c.id)}" ${r.erros ? '' : 'disabled'}>Só as erradas</button>
       <button type="button" class="btn btn-p" data-c="renomear" data-id="${esc(c.id)}">Renomear</button>
-      <button type="button" class="btn btn-p" data-c="editar" data-id="${esc(c.id)}">Editar filtro</button>
-      <button type="button" class="btn btn-p" data-c="atualizar" data-id="${esc(c.id)}" title="Refaz a seleção com o filtro salvo">Atualizar questões</button>
+      ${pronto ? '' : `<button type="button" class="btn btn-p" data-c="editar" data-id="${esc(c.id)}">Editar filtro</button>
+      <button type="button" class="btn btn-p" data-c="atualizar" data-id="${esc(c.id)}" title="Refaz a seleção com o filtro salvo">Atualizar questões</button>`}
       <button type="button" class="btn btn-p" data-c="reiniciar" data-id="${esc(c.id)}">Voltar ao início</button>
       <button type="button" class="btn btn-p btn-perigo" data-c="excluir" data-id="${esc(c.id)}">Excluir</button>
     </div>

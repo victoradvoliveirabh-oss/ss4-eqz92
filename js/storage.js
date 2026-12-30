@@ -192,9 +192,25 @@ export async function atualizarCaderno(id, parcial) {
   return c;
 }
 
+/** Caderno que o site mantém com todas as questões que já têm resolução. */
+export const CADERNO_RESOLUCOES = 'com-resolucao';
+
+/** Cria o caderno ou põe as resoluções novas no fim dele, sem mexer no lugar onde ela parou. Se ela excluiu, não volta. */
+export async function sincronizarCadernoResolucoes(ids) {
+  garantir();
+  const c = doc.cadernos.find((x) => x.id === CADERNO_RESOLUCOES);
+  const novos = ids.filter((id) => !c || !(c.ids || []).includes(id));
+  if (!novos.length || (!c && doc.preferencias.semCadernoResolucoes)) return;
+  const agora = Date.now();
+  if (c) { c.ids = [...(c.ids || []), ...novos]; c.atualizadoEm = agora; }
+  else doc.cadernos.push({ id: CADERNO_RESOLUCOES, nome: 'Questões com resolução', filtro: null, ids: novos, ordem: 'prova', modo: 'estudo', indice: 0, criadoEm: agora, atualizadoEm: agora });
+  gravar();
+}
+
 export async function removerCaderno(id) {
   garantir();
   doc.cadernos = doc.cadernos.filter((c) => c.id !== id);
+  if (id === CADERNO_RESOLUCOES) doc.preferencias = { ...doc.preferencias, semCadernoResolucoes: true };
   gravar();
 }
 

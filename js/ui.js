@@ -1,7 +1,7 @@
 // ui.js — estado compartilhado + utilidades e blocos de interface reaproveitados
 // por todas as telas (filtro, cadernos, player, desempenho).
 import * as storage from './storage.js';
-import { SEP, indiceStatus, prepararQuestoes } from './nucleo.js';
+import { AREAS, SEP, indiceStatus, prepararQuestoes } from './nucleo.js';
 
 export const estado = {
   questoes: [],     // lista completa, já preparada (campos _busca, _esp, _tema, _prova)
@@ -98,6 +98,12 @@ export function itensValidos(doc, porId) {
     const q = porId.get(id);
     return exp && q && q.gabarito && exp.gabarito === q.gabarito && Array.isArray(exp.fontes);
   }));
+}
+
+/** Questões que já têm resolução, juntas por grande área. */
+export function idsComResolucao(questoes, explicacoes) {
+  return questoes.filter((q) => explicacoes[q.id])
+    .sort((a, b) => AREAS.indexOf(a.grande_area) - AREAS.indexOf(b.grande_area)).map((q) => q.id);
 }
 
 export const explicacaoDe = (id) => estado.explicacoes[id] || null;

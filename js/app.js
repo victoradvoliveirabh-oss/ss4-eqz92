@@ -118,6 +118,8 @@ async function iniciar() {
   ligarShell();
   try {
     await ui.carregarDados();
+    await storage.sincronizarCadernoResolucoes(ui.idsComResolucao(ui.estado.questoes, ui.estado.explicacoes));
+    await ui.sincronizarProgresso();
   } catch (e) {
     ui.$('#carregando').innerHTML = `<div class="vazio"><h3>Não encontrei os dados do banco</h3>
       <p>Rode <code>npm run dados</code> na pasta <code>app/</code> para gerar

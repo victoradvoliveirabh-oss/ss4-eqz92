@@ -12,6 +12,7 @@ import { validarExplicacao } from './verificar-explicacoes.mjs';
 import { tutorHTML } from '../js/explicacoes.js';
 import * as ui from '../js/ui.js';
 import * as estudo from '../js/estudo.js';
+import { cartao as cartaoCaderno } from '../js/cadernos.js';
 import { falaInicio, progressoPorArea } from '../js/inicio.js';
 import { CAMINHOS_DO_SITE } from './publicar.mjs';
 
@@ -754,6 +755,31 @@ console.log('Sessão de estudo');
 }
 
 console.log('Início e aparência');
+await teste('caderno pronto reúne as questões com resolução, cresce sem perder o lugar e respeita quem excluiu', async () => {
+  await S.importar({ respostas: {} }, { modo: 'substituir' });
+  const nosso = async () => (await S.listarCadernos()).filter((c) => c.id === S.CADERNO_RESOLUCOES);
+  await S.sincronizarCadernoResolucoes([]);
+  assert.equal((await nosso()).length, 0, 'sem resoluções, sem caderno');
+  await S.sincronizarCadernoResolucoes(['A', 'B']);
+  await S.atualizarCaderno(S.CADERNO_RESOLUCOES, { indice: 1, nome: 'Meu nome' });
+  await S.sincronizarCadernoResolucoes(['C', 'B', 'A']);
+  const [c, ...outros] = await nosso();
+  assert.equal(outros.length, 0, 'um só');
+  assert.deepEqual([c.ids, c.indice, c.nome], [['A', 'B', 'C'], 1, 'Meu nome']);
+  await S.removerCaderno(S.CADERNO_RESOLUCOES);
+  await S.sincronizarCadernoResolucoes(['A', 'B', 'C', 'D']);
+  assert.equal((await nosso()).length, 0, 'excluído não volta');
+});
+await teste('o caderno pronto não oferece refazer pelo filtro, que o trocaria pelo banco inteiro', () => {
+  const botoes = (id) => [...cartaoCaderno({ id, nome: 'X', ids: [], filtro: null }).matchAll(/data-c="(\w+)"/g)].map((m) => m[1]);
+  assert.ok(botoes('outro').includes('atualizar') && botoes('outro').includes('editar'));
+  assert.ok(!botoes(S.CADERNO_RESOLUCOES).includes('atualizar') && !botoes(S.CADERNO_RESOLUCOES).includes('editar'));
+  assert.ok(botoes(S.CADERNO_RESOLUCOES).includes('continuar'));
+});
+await teste('questões com resolução saem agrupadas por grande área', () => {
+  const lista = [q('1', { grande_area: 'Pediatria' }), q('2'), q('3', { grande_area: 'Pediatria' }), q('4')];
+  assert.deepEqual(ui.idsComResolucao(lista, { 1: E, 3: E, 4: E }), ['4', '1', '3']);
+});
 await teste('tutor do início diz onde ela parou e quantas revisões há', () => {
   const porId = new Map([['A', 1], ['B', 1], ['C', 1]]);
   const sessao = { ids: ['A', 'B', 'C'], indice: 1, titulo: 'Asma', modo: 'estudo' };
