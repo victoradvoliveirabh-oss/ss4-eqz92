@@ -655,7 +655,7 @@
       },
       {
        "nome": "Fibromialgia",
-       "total": 1
+       "total": 2
       },
       {
        "nome": "Gota",
@@ -675,10 +675,6 @@
       },
       {
        "nome": "Osteoporose",
-       "total": 1
-      },
-      {
-       "nome": "Síndrome de Sjögren",
        "total": 1
       },
       {
@@ -3046,6 +3042,10 @@
        "total": 1
       },
       {
+       "nome": "Crise não epiléptica psicogênica",
+       "total": 1
+      },
+      {
        "nome": "Enxaqueca em crianças",
        "total": 1
       },
@@ -3055,10 +3055,6 @@
       },
       {
        "nome": "Esclerose tuberosa",
-       "total": 1
-      },
-      {
-       "nome": "Síncope vásovagal",
        "total": 1
       },
       {
